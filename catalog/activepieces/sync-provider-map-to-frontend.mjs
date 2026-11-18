@@ -256,6 +256,7 @@ function buildProviderConfig({ indexPiece, artifact }) {
   return sortObjectKeys({
     auth_types: requiredStringArray(indexPiece.auth_types, `${packageName} auth_types`),
     display_name: requiredString(indexPiece.display_name, `${packageName} display_name`),
+    environment: requiredEnvironment(indexPiece.environment, packageName),
     logo_url: requiredLogoUrl(artifact.piece?.logo_url, packageName),
     package_name: packageName,
     package_version: requiredString(indexPiece.package_version, `${packageName} package_version`),
@@ -263,6 +264,13 @@ function buildProviderConfig({ indexPiece, artifact }) {
     runtime_status: RUNTIME_STATUS,
     source_artifact_path: artifactPath,
   });
+}
+
+function requiredEnvironment(value, packageName) {
+  if (value !== 'production' && value !== 'sandbox') {
+    throw new Error(`${packageName} environment must be production or sandbox, got ${value}.`);
+  }
+  return value;
 }
 
 function requiredLogoUrl(value, packageName) {
@@ -304,6 +312,7 @@ function validateProviderConfig(config) {
   }
   requiredString(config.source_artifact_path, `${packageName} source_artifact_path`);
   requiredString(config.display_name, `${packageName} display_name`);
+  requiredEnvironment(config.environment, packageName);
   requiredString(config.piece_slug, `${packageName} piece_slug`);
   if (config.runtime_status !== RUNTIME_STATUS) {
     throw new Error(`${packageName} runtime_status must be candidate_only.`);
@@ -314,6 +323,7 @@ function renderFrontendModule(providerMap) {
   const records = providerMap.provider_configs.map((config) => sortObjectKeys({
     authTypes: config.auth_types,
     displayName: config.display_name,
+    environment: config.environment,
     logoUrl: config.logo_url,
     packageName: config.package_name,
     packageVersion: config.package_version,

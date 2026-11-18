@@ -23,6 +23,7 @@ test('source and frontend provider maps expose exactly the committed pilot displ
     return {
       auth_types: piece.auth_types,
       display_name: piece.display_name,
+      environment: piece.environment,
       logo_url: artifact.piece.logo_url,
       package_name: piece.package_name,
       package_version: piece.package_version,
@@ -62,6 +63,7 @@ test('source and frontend provider maps expose exactly the committed pilot displ
 const displayFields = [
   ['auth_types', 'authTypes'],
   ['display_name', 'displayName'],
+  ['environment', 'environment'],
   ['logo_url', 'logoUrl'],
   ['package_name', 'packageName'],
   ['package_version', 'packageVersion'],

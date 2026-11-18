@@ -15,6 +15,8 @@ const RUNTIME_STATUS = 'candidate_only';
 const UPSTREAM_REPO = 'activepieces/activepieces';
 const UPSTREAM_COMMIT = '59c94f454ef3afed9974b41650e3d78067918328';
 const PILOT_PIECES = ['slack', 'discord', 'gmail', 'google-sheets', 'google-calendar', 'google-drive', 'hubspot', 'github', 'notion', 'microsoft-outlook', 'microsoft-outlook-calendar', 'microsoft-teams', 'microsoft-excel-365', 'microsoft-onedrive', 'microsoft-sharepoint', 'quickbooks', 'quickbooks-sandbox', 'xero'];
+// A vendor's test environment (Intuit's sandbox company): Start never lists it for a customer org (index `environment`).
+const SANDBOX_PIECES = new Set(['quickbooks-sandbox']);
 const WEBHOOK_TRIGGER_STRATEGIES = new Set(['WEBHOOK', 'APP_WEBHOOK']);
 const POLLING_TRIGGER_STRATEGIES = new Set(['POLLING']);
 
@@ -135,6 +137,7 @@ function buildIndex({ artifacts, triggerCandidates, upstreamCommit }) {
       package_name: artifact.package.name,
       package_version: artifact.package.version,
       display_name: artifact.piece.display_name,
+      environment: SANDBOX_PIECES.has(artifact.piece.slug) ? 'sandbox' : 'production',
       auth_types: artifact.auth.types,
       action_count: artifact.actions.length,
       trigger_count: artifact.triggers.length,
