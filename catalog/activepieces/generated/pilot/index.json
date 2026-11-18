@@ -10,6 +10,7 @@
         "custom_auth"
       ],
       "display_name": "Slack",
+      "environment": "production",
       "package_name": "@activepieces/piece-slack",
       "package_version": "0.21.1",
       "runtime_status": "candidate_only",
@@ -23,6 +24,7 @@
         "secret_text"
       ],
       "display_name": "Discord",
+      "environment": "production",
       "package_name": "@activepieces/piece-discord",
       "package_version": "0.7.2",
       "runtime_status": "candidate_only",
@@ -37,6 +39,7 @@
         "custom_auth"
       ],
       "display_name": "Gmail",
+      "environment": "production",
       "package_name": "@activepieces/piece-gmail",
       "package_version": "0.17.5",
       "runtime_status": "candidate_only",
@@ -51,6 +54,7 @@
         "custom_auth"
       ],
       "display_name": "Google Sheets",
+      "environment": "production",
       "package_name": "@activepieces/piece-google-sheets",
       "package_version": "0.17.2",
       "runtime_status": "candidate_only",
@@ -65,6 +69,7 @@
         "custom_auth"
       ],
       "display_name": "Google Calendar",
+      "environment": "production",
       "package_name": "@activepieces/piece-google-calendar",
       "package_version": "0.12.3",
       "runtime_status": "candidate_only",
@@ -79,6 +84,7 @@
         "custom_auth"
       ],
       "display_name": "Google Drive",
+      "environment": "production",
       "package_name": "@activepieces/piece-google-drive",
       "package_version": "0.11.3",
       "runtime_status": "candidate_only",
@@ -93,6 +99,7 @@
         "custom_auth"
       ],
       "display_name": "HubSpot",
+      "environment": "production",
       "package_name": "@activepieces/piece-hubspot",
       "package_version": "0.12.1",
       "runtime_status": "candidate_only",
@@ -107,6 +114,7 @@
         "custom_auth"
       ],
       "display_name": "GitHub",
+      "environment": "production",
       "package_name": "@activepieces/piece-github",
       "package_version": "0.9.3",
       "runtime_status": "candidate_only",
@@ -121,6 +129,7 @@
         "custom_auth"
       ],
       "display_name": "Notion",
+      "environment": "production",
       "package_name": "@activepieces/piece-notion",
       "package_version": "0.7.5",
       "runtime_status": "candidate_only",
@@ -134,6 +143,7 @@
         "oauth2"
       ],
       "display_name": "Microsoft Outlook",
+      "environment": "production",
       "package_name": "@activepieces/piece-microsoft-outlook",
       "package_version": "0.7.2",
       "runtime_status": "candidate_only",
@@ -147,6 +157,7 @@
         "oauth2"
       ],
       "display_name": "Microsoft Outlook Calendar",
+      "environment": "production",
       "package_name": "@activepieces/piece-microsoft-outlook-calendar",
       "package_version": "0.3.1",
       "runtime_status": "candidate_only",
@@ -160,6 +171,7 @@
         "oauth2"
       ],
       "display_name": "Microsoft Teams",
+      "environment": "production",
       "package_name": "@activepieces/piece-microsoft-teams",
       "package_version": "0.7.2",
       "runtime_status": "candidate_only",
@@ -173,6 +185,7 @@
         "oauth2"
       ],
       "display_name": "Microsoft Excel 365",
+      "environment": "production",
       "package_name": "@activepieces/piece-microsoft-excel-365",
       "package_version": "0.8.2",
       "runtime_status": "candidate_only",
@@ -186,6 +199,7 @@
         "oauth2"
       ],
       "display_name": "Microsoft OneDrive",
+      "environment": "production",
       "package_name": "@activepieces/piece-microsoft-onedrive",
       "package_version": "0.6.1",
       "runtime_status": "candidate_only",
@@ -199,6 +213,7 @@
         "oauth2"
       ],
       "display_name": "Microsoft SharePoint",
+      "environment": "production",
       "package_name": "@activepieces/piece-microsoft-sharepoint",
       "package_version": "0.4.2",
       "runtime_status": "candidate_only",
@@ -212,6 +227,7 @@
         "oauth2"
       ],
       "display_name": "Quickbooks Online",
+      "environment": "production",
       "package_name": "@activepieces/piece-quickbooks",
       "package_version": "0.3.3",
       "runtime_status": "candidate_only",
@@ -225,6 +241,7 @@
         "oauth2"
       ],
       "display_name": "QuickBooks Online (Sandbox)",
+      "environment": "sandbox",
       "package_name": "@activepieces/piece-quickbooks-sandbox",
       "package_version": "0.2.2",
       "runtime_status": "candidate_only",
@@ -238,6 +255,7 @@
         "oauth2"
       ],
       "display_name": "Xero",
+      "environment": "production",
       "package_name": "@activepieces/piece-xero",
       "package_version": "0.8.1",
       "runtime_status": "candidate_only",

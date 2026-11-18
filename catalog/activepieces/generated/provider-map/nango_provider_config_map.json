@@ -10,6 +10,7 @@
         "custom_auth"
       ],
       "display_name": "Slack",
+      "environment": "production",
       "logo_url": "https://cdn.activepieces.com/pieces/slack.png",
       "package_name": "@activepieces/piece-slack",
       "package_version": "0.21.1",
@@ -22,6 +23,7 @@
         "secret_text"
       ],
       "display_name": "Discord",
+      "environment": "production",
       "logo_url": "https://cdn.activepieces.com/pieces/discord.png",
       "package_name": "@activepieces/piece-discord",
       "package_version": "0.7.2",
@@ -35,6 +37,7 @@
         "custom_auth"
       ],
       "display_name": "Gmail",
+      "environment": "production",
       "logo_url": "https://cdn.activepieces.com/pieces/gmail.png",
       "package_name": "@activepieces/piece-gmail",
       "package_version": "0.17.5",
@@ -48,6 +51,7 @@
         "custom_auth"
       ],
       "display_name": "Google Sheets",
+      "environment": "production",
       "logo_url": "https://cdn.activepieces.com/pieces/google-sheets.png",
       "package_name": "@activepieces/piece-google-sheets",
       "package_version": "0.17.2",
@@ -61,6 +65,7 @@
         "custom_auth"
       ],
       "display_name": "Google Calendar",
+      "environment": "production",
       "logo_url": "https://cdn.activepieces.com/pieces/google-calendar.png",
       "package_name": "@activepieces/piece-google-calendar",
       "package_version": "0.12.3",
@@ -74,6 +79,7 @@
         "custom_auth"
       ],
       "display_name": "Google Drive",
+      "environment": "production",
       "logo_url": "https://cdn.activepieces.com/pieces/google-drive.png",
       "package_name": "@activepieces/piece-google-drive",
       "package_version": "0.11.3",
@@ -87,6 +93,7 @@
         "custom_auth"
       ],
       "display_name": "HubSpot",
+      "environment": "production",
       "logo_url": "https://cdn.activepieces.com/pieces/hubspot.png",
       "package_name": "@activepieces/piece-hubspot",
       "package_version": "0.12.1",
@@ -100,6 +107,7 @@
         "custom_auth"
       ],
       "display_name": "GitHub",
+      "environment": "production",
       "logo_url": "https://cdn.activepieces.com/pieces/github.png",
       "package_name": "@activepieces/piece-github",
       "package_version": "0.9.3",
@@ -113,6 +121,7 @@
         "custom_auth"
       ],
       "display_name": "Notion",
+      "environment": "production",
       "logo_url": "https://cdn.activepieces.com/pieces/notion.png",
       "package_name": "@activepieces/piece-notion",
       "package_version": "0.7.5",
@@ -125,6 +134,7 @@
         "oauth2"
       ],
       "display_name": "Microsoft Outlook",
+      "environment": "production",
       "logo_url": "https://cdn.activepieces.com/pieces/microsoft-outlook.png",
       "package_name": "@activepieces/piece-microsoft-outlook",
       "package_version": "0.7.2",
@@ -137,6 +147,7 @@
         "oauth2"
       ],
       "display_name": "Microsoft Outlook Calendar",
+      "environment": "production",
       "logo_url": "https://cdn.activepieces.com/pieces/microsoft-outlook.png",
       "package_name": "@activepieces/piece-microsoft-outlook-calendar",
       "package_version": "0.3.1",
@@ -149,6 +160,7 @@
         "oauth2"
       ],
       "display_name": "Microsoft Teams",
+      "environment": "production",
       "logo_url": "https://cdn.activepieces.com/pieces/microsoft-teams.png",
       "package_name": "@activepieces/piece-microsoft-teams",
       "package_version": "0.7.2",
@@ -161,6 +173,7 @@
         "oauth2"
       ],
       "display_name": "Microsoft Excel 365",
+      "environment": "production",
       "logo_url": "https://cdn.activepieces.com/pieces/microsoft-excel-365.png",
       "package_name": "@activepieces/piece-microsoft-excel-365",
       "package_version": "0.8.2",
@@ -173,6 +186,7 @@
         "oauth2"
       ],
       "display_name": "Microsoft OneDrive",
+      "environment": "production",
       "logo_url": "https://cdn.activepieces.com/pieces/oneDrive.png",
       "package_name": "@activepieces/piece-microsoft-onedrive",
       "package_version": "0.6.1",
@@ -185,6 +199,7 @@
         "oauth2"
       ],
       "display_name": "Microsoft SharePoint",
+      "environment": "production",
       "logo_url": "https://cdn.activepieces.com/pieces/microsoft-sharepoint.png",
       "package_name": "@activepieces/piece-microsoft-sharepoint",
       "package_version": "0.4.2",
@@ -197,6 +212,7 @@
         "oauth2"
       ],
       "display_name": "Quickbooks Online",
+      "environment": "production",
       "logo_url": "https://cdn.activepieces.com/pieces/quickbooks.png",
       "package_name": "@activepieces/piece-quickbooks",
       "package_version": "0.3.3",
@@ -209,6 +225,7 @@
         "oauth2"
       ],
       "display_name": "QuickBooks Online (Sandbox)",
+      "environment": "sandbox",
       "logo_url": "https://cdn.activepieces.com/pieces/quickbooks.png",
       "package_name": "@activepieces/piece-quickbooks-sandbox",
       "package_version": "0.2.2",
@@ -221,6 +238,7 @@
         "oauth2"
       ],
       "display_name": "Xero",
+      "environment": "production",
       "logo_url": "https://cdn.activepieces.com/pieces/xero.png",
       "package_name": "@activepieces/piece-xero",
       "package_version": "0.8.1",
