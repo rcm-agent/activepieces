@@ -699,6 +699,115 @@
   {
     "piece": "@activepieces/piece-google-sheets",
     "version": "0.17.2",
+    "action": "delete_row",
+    "id": "delete_row",
+    "display_name": "Delete Row",
+    "description": "Delete a specific row from the selected sheet.",
+    "auth_kinds": [
+      "OAUTH2",
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "OAUTH2",
+      "props": {}
+    },
+    "props": {
+      "spreadsheetId": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "The spreadsheet to work in.",
+        "display_name": "Spreadsheet",
+        "refreshers": [
+          "includeTeamDrives"
+        ],
+        "refresh_on_search": false
+      },
+      "sheetId": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "The tab inside that spreadsheet.",
+        "display_name": "Worksheet",
+        "refreshers": [
+          "spreadsheetId"
+        ],
+        "refresh_on_search": false
+      },
+      "includeTeamDrives": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Also include spreadsheets stored in shared drives.",
+        "display_name": "Include Shared Drives",
+        "default": false
+      },
+      "rowId": {
+        "type": "NUMBER",
+        "required": true,
+        "description": "The number of the row you want to delete.",
+        "display_name": "Row Number"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-google-sheets",
+    "version": "0.17.2",
+    "action": "clear-rows",
+    "id": "clear-rows",
+    "display_name": "Clear Row(s)",
+    "description": "Clears the contents of one or more rows without removing the rows themselves. Useful when you want to keep formatting and references stable.",
+    "auth_kinds": [
+      "OAUTH2",
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "OAUTH2",
+      "props": {}
+    },
+    "props": {
+      "spreadsheetId": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "The spreadsheet to work in.",
+        "display_name": "Spreadsheet",
+        "refreshers": [
+          "includeTeamDrives"
+        ],
+        "refresh_on_search": false
+      },
+      "sheetId": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "The tab inside that spreadsheet.",
+        "display_name": "Worksheet",
+        "refreshers": [
+          "spreadsheetId"
+        ],
+        "refresh_on_search": false
+      },
+      "includeTeamDrives": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Also include spreadsheets stored in shared drives.",
+        "display_name": "Include Shared Drives",
+        "default": false
+      },
+      "startingRow": {
+        "type": "NUMBER",
+        "required": true,
+        "description": "The first row to clear.",
+        "display_name": "Starting Row",
+        "default": 2
+      },
+      "endingRow": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "The last row to clear. Leave empty to only clear the starting row.",
+        "display_name": "Ending Row"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-google-sheets",
+    "version": "0.17.2",
     "action": "find_spreadsheets",
     "id": "find_spreadsheets",
     "display_name": "Find Spreadsheet(s)",

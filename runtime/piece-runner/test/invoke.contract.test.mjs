@@ -50,6 +50,12 @@ test('Google Sheets passes the OAuth token through its nested HTTP client', inst
   const baseUrl = 'https://sheets.googleapis.com/v4/spreadsheets/contract-sheet';
   const requests = [{ url: baseUrl, method: 'GET', body: { sheets: [{ properties: { sheetId: 0, title: 'Sheet1' } }] } }, { url: `${baseUrl}/values/Sheet1`, method: 'GET', body: {} }];
   assert.deepEqual(await run({ request, requests }), { status: 'completed', output: [] });
+  // Orchestrator's allowlist rows cite these answers: Delete Row names no record, Clear Row(s) names its clearedRange.
+  const removed = { ...request, ...requestTuple({ piece: request.piece, action: 'delete_row' }), props: { spreadsheetId: 'contract-sheet', sheetId: 0, rowId: 3 } };
+  assert.deepEqual(await run({ request: removed, body: { spreadsheetId: 'contract-sheet', replies: [{}] }, url: `${baseUrl}/:batchUpdate`, sent: '"startIndex":2,"endIndex":3' }), { status: 'completed', output: { success: true } });
+  const cleared = { ...request, ...requestTuple({ piece: request.piece, action: 'clear-rows' }), props: { spreadsheetId: 'contract-sheet', sheetId: 0, startingRow: 3 } };
+  const clears = [requests[0], { url: `${baseUrl}/values/Sheet1%21A3%3AZZZ3:clear`, body: { spreadsheetId: 'contract-sheet', clearedRange: 'Sheet1!A3:Z3' } }];
+  assert.deepEqual(await run({ request: cleared, requests: clears }), { status: 'completed', output: { success: true, startingRow: 3, endingRow: 3, clearedRange: 'Sheet1!A3:Z3' } });
 });
 test('Slack history uses the OAuth token and refuses CustomAuth', installedOptions, async () => {
   const request = { ...requestTuple({ piece: slack.piece, action: 'getChannelHistory' }), auth_type: 'OAUTH2', auth: { access_token: 'slack-history-contract-token' }, props: { channel: 'C123' }, timeout_ms: 15000 };

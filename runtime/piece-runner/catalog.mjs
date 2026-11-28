@@ -328,6 +328,8 @@ const entries = Object.freeze([
   { piece: '@activepieces/piece-google-sheets', action: 'insert_row', exportName: 'googleSheets', forkDirectory: 'google-sheets', authType: 'OAUTH2' },
   { piece: '@activepieces/piece-google-sheets', action: 'google-sheets-insert-multiple-rows', exportName: 'googleSheets', forkDirectory: 'google-sheets', authType: 'OAUTH2' },
   { piece: '@activepieces/piece-google-sheets', action: 'update_row', exportName: 'googleSheets', forkDirectory: 'google-sheets', authType: 'OAUTH2' },
+  { piece: '@activepieces/piece-google-sheets', action: 'delete_row', exportName: 'googleSheets', forkDirectory: 'google-sheets', authType: 'OAUTH2' },
+  { piece: '@activepieces/piece-google-sheets', action: 'clear-rows', exportName: 'googleSheets', forkDirectory: 'google-sheets', authType: 'OAUTH2' },
   { piece: '@activepieces/piece-google-sheets', action: 'find_spreadsheets', exportName: 'googleSheets', forkDirectory: 'google-sheets', authType: 'OAUTH2' },
   { piece: '@activepieces/piece-google-calendar', action: 'google_calendar_find_busy_free_periods', exportName: 'googleCalendar', forkDirectory: 'google-calendar', authType: 'OAUTH2' },
   { piece: '@activepieces/piece-google-calendar', action: 'google_calendar_get_events', exportName: 'googleCalendar', forkDirectory: 'google-calendar', authType: 'OAUTH2' },
