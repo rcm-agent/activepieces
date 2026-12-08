@@ -68,13 +68,28 @@ test('exports typed auth declarations and generated credential fields without in
   assert.equal(docusign.props.privateKey.type, 'SECRET_TEXT');
   assert.deepEqual(docusign.props.environment.options.map((option) => option.value), ['demo', 'www', 'eu']);
   assert.equal(exported.find((item) => item.piece === '@activepieces/piece-shippo').auth.kind, 'SECRET_TEXT');
-  for (const [piece, version, count, kind, kinds] of [['@activepieces/piece-shopify', '0.9.1', 12, 'OAUTH2', ['CUSTOM_AUTH', 'OAUTH2']], ['@activepieces/piece-onfleet', '0.2.0', 8, 'SECRET_TEXT', ['SECRET_TEXT']]]) {
+  for (const [piece, version, count, kind, kinds] of [['@activepieces/piece-shopify', '0.9.1', 16, 'OAUTH2', ['CUSTOM_AUTH', 'OAUTH2']], ['@activepieces/piece-onfleet', '0.2.0', 8, 'SECRET_TEXT', ['SECRET_TEXT']]]) {
     const records = exported.filter((record) => record.piece === piece);
     assert.equal(records.length, count);
     for (const record of records) {
       assert.deepEqual([record.version, record.auth_kinds, record.auth.kind], [version, kinds, kind]);
       assert.deepEqual(Object.keys(record.auth.props), kind === 'OAUTH2' ? ['shopName'] : []);
       if (kind === 'OAUTH2') assert.deepEqual([record.auth.props.shopName.type, record.auth.props.shopName.required], ['SHORT_TEXT', true]);
+    }
+  }
+  for (const [piece, version, count, kind, kinds, props] of [
+    ['@activepieces/piece-stripe', '0.8.1', 9, 'SECRET_TEXT', ['SECRET_TEXT'], []],
+    ['@activepieces/piece-linear', '0.9.1', 8, 'SECRET_TEXT', ['SECRET_TEXT'], []],
+    ['@activepieces/piece-airtable', '0.9.2', 7, 'SECRET_TEXT', ['SECRET_TEXT'], []],
+    ['@activepieces/piece-jira-cloud', '0.5.2', 7, 'CUSTOM_AUTH', ['CUSTOM_AUTH'], ['instanceUrl', 'email', 'apiToken']],
+    ['@activepieces/piece-hubspot', '0.12.1', 9, 'CUSTOM_AUTH', ['OAUTH2', 'CUSTOM_AUTH'], ['access_token']],
+    ['@activepieces/piece-zendesk', '0.5.1', 7, 'CUSTOM_AUTH', ['CUSTOM_AUTH', 'OAUTH2'], ['email', 'token', 'subdomain']],
+  ]) {
+    const records = exported.filter((record) => record.piece === piece);
+    assert.equal(records.length, count);
+    for (const record of records) {
+      assert.deepEqual([record.version, record.auth_kinds, record.auth.kind], [version, kinds, kind]);
+      assert.deepEqual(Object.keys(record.auth.props), props);
     }
   }
   const props = { password: { type: 'SHORT_TEXT', displayName: 'Secret API password', description: 'Secret credential', required: true }, privateKey: { type: 'SECRET_TEXT', displayName: 'Key', required: true } };
@@ -88,7 +103,7 @@ test('exports typed auth declarations and generated credential fields without in
   for (const authType of [undefined, 'BASIC_AUTH']) assert.throws(() => pieceCatalog.exportAuth({ piece: multi, authType }), { name: 'RunnerRefusal', code: 'AUTH_TYPE_MISMATCH' });
   assert.throws(() => pieceCatalog.exportAuth({ piece: { auth: [...multi.auth, multi.auth[1]] }, authType: 'OAUTH2' }), { name: 'RunnerRefusal', code: 'AUTH_TYPE_MISMATCH' });
 });
-test('exports 39 admitted finance actions and OAuth2 auth props through stubbed pieces', async () => {
+test('exports 41 admitted finance actions and OAuth2 auth props through stubbed pieces', async () => {
   const exported = JSON.parse(await readFile(resolve(packageRoot, '../../catalog/activepieces/generated/runner/actions.json'), 'utf8'));
   const companyId = { type: 'SHORT_TEXT', displayName: 'Company ID', required: true };
   const quickbooksAuth = { kind: 'OAUTH2', props: { companyId: { type: 'SHORT_TEXT', required: true, description: '', display_name: 'Company ID' } } };
@@ -103,7 +118,7 @@ test('exports 39 admitted finance actions and OAuth2 auth props through stubbed 
     record_fields: { type: 'DYNAMIC', displayName: 'Record Fields', required: true, refreshers: ['company_id', 'record_type'] },
   };
   assert.deepEqual(pieceCatalog.exportAuth({ piece: { auth: { type: 'OAUTH2', props: { companyId } } } }), quickbooksAuth);
-  for (const [piece, version, count] of [['@activepieces/piece-quickbooks', '0.3.3', 11], ['@activepieces/piece-quickbooks-sandbox', '0.2.2', 11], ['@activepieces/piece-xero', '0.8.1', 13], [businessCentralPiece, '0.3.0', 4]]) {
+  for (const [piece, version, count] of [['@activepieces/piece-quickbooks', '0.3.3', 11], ['@activepieces/piece-quickbooks-sandbox', '0.2.2', 11], ['@activepieces/piece-xero', '0.8.1', 15], [businessCentralPiece, '0.3.0', 4]]) {
     const records = exported.filter((item) => item.piece === piece);
     assert.equal(records.length, count);
     assert.deepEqual(records.map(({ action }) => action), pieceCatalog.entries.filter((entry) => entry.piece === piece).map(({ action }) => action));
@@ -176,7 +191,7 @@ test('fails closed when a pinned piece version differs from the fork', async () 
     for (const path of [...new Set(pieceCatalog.entries.map((entry) => `packages/pieces/community/${entry.forkDirectory}/package.json`))]) {
       const target = join(repositoryRoot, path); await mkdir(dirname(target), { recursive: true }); await writeFile(target, await readFile(resolve(packageRoot, '../..', path), 'utf8'));
     }
-    for (const forkDirectory of ['slack', 'google-sheets', 'google-calendar', 'google-drive', 'microsoft-outlook', 'microsoft-outlook-calendar', 'microsoft-teams', 'microsoft-excel-365', 'microsoft-onedrive', 'microsoft-sharepoint', 'service-now', 'docusign', 'shippo', 'quickbooks', 'quickbooks-sandbox', 'xero', 'microsoft-dynamics-365-business-central', 'shopify', 'onfleet']) {
+    for (const forkDirectory of ['slack', 'google-sheets', 'google-calendar', 'google-drive', 'microsoft-outlook', 'microsoft-outlook-calendar', 'microsoft-teams', 'microsoft-excel-365', 'microsoft-onedrive', 'microsoft-sharepoint', 'service-now', 'docusign', 'shippo', 'quickbooks', 'quickbooks-sandbox', 'xero', 'microsoft-dynamics-365-business-central', 'shopify', 'onfleet', 'stripe', 'linear', 'airtable', 'jira-cloud', 'hubspot', 'zendesk']) {
       const target = join(repositoryRoot, `packages/pieces/community/${forkDirectory}/package.json`), original = await readFile(target, 'utf8');
       await writeFile(target, JSON.stringify({ version: '0.0.0' }));
       assert.throws(() => pieceCatalog.verifyVersions({ repositoryRoot }), { name: 'RunnerRefusal', code: 'VERSION_MISMATCH' });

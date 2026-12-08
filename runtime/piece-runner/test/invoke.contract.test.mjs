@@ -31,8 +31,8 @@ childProcess.spawn = (command, args, options) => {
   return originalSpawn(command, ['--require', fileURLToPath(new URL('./http-intercept.cjs', import.meta.url)), ...args, JSON.stringify(fixture)], options);
 };
 syncBuiltinESMExports(); after(() => { childProcess.spawn = originalSpawn; syncBuiltinESMExports(); });
-function run({ request = discord, body = output, status = 200, mode, url, method = 'POST', requests, sent, memoryMb = request.memory_mb ?? 256 } = {}) {
-  const authorization = request.piece === discord.piece ? `Bot ${request.auth.apiKey ?? request.auth.secret_text}` : `Bearer ${request.auth.access_token}`;
+function run({ request = discord, body = output, status = 200, mode, url, method = 'POST', requests, sent, memoryMb = request.memory_mb ?? 256, authorization } = {}) {
+  authorization ??= request.piece === discord.piece ? `Bot ${request.auth.apiKey ?? request.auth.secret_text}` : `Bearer ${request.auth.access_token}`;
   fixture = { body, status, mode, method, requests, sent, memoryMb, url: url ?? (request.piece === slack.piece ? 'https://slack.com/api/conversations.history' : 'https://discord.com/api/v10/channels/C123/messages'), authorization };
   return pieceRunner.invoke(request);
 }
@@ -400,6 +400,63 @@ test('stub Shopify admits only OAuth2 shop credentials and Onfleet admits secret
   } finally { await rm(packageRoot, { recursive: true, force: true }); }
 });
 
+test('stub HubSpot and Zendesk admit only CustomAuth and Stripe admits SecretText behind egress controls', async () => {
+  const packageRoot = await mkdtemp(join(tmpdir(), 'piece-runner-gtm-auth-'));
+  try {
+    await writeFile(join(packageRoot, 'package.json'), '{}');
+    const text = { type: 'SHORT_TEXT', required: true }, secret = { type: 'SECRET_TEXT', required: true };
+    const hubspotAuth = [{ type: 'OAUTH2' }, { type: 'CUSTOM_AUTH', props: { access_token: secret } }];
+    const zendeskAuth = [{ type: 'CUSTOM_AUTH', props: { email: text, token: text, subdomain: text } }, { type: 'OAUTH2', props: { subdomain: text } }];
+    const hubspot = { ...requestTuple({ piece: '@activepieces/piece-hubspot', action: 'get-contact' }), auth_type: 'CUSTOM_AUTH', auth: { props: { access_token: 'hubspot-contract-token' } }, allowed_hosts: ['api.hubapi.com'], props: { contactId: '101' } };
+    const zendesk = { ...requestTuple({ piece: '@activepieces/piece-zendesk', action: 'zendesk_get_ticket' }), auth_type: 'CUSTOM_AUTH', auth: { props: { email: 'agent@example.test', token: 'zendesk-contract-token', subdomain: 'acme' } }, allowed_hosts: ['acme.zendesk.com'], props: { ticket_id: '42' } };
+    const stripe = { ...requestTuple({ piece: '@activepieces/piece-stripe', action: 'get_customer' }), auth_type: 'SECRET_TEXT', auth: { secret_text: 'sk_test_contract' }, allowed_hosts: ['api.stripe.com'], props: { id: 'cus_123' } };
+    const catalog = { prepare: ({ request }) => pieceCatalog.prepare({ request, packageRoot }) };
+    for (const [request, auth] of [[hubspot, hubspotAuth], [zendesk, zendeskAuth], [stripe, { type: 'SECRET_TEXT' }]]) {
+      const entry = pieceCatalog.entries.find((item) => item.piece === request.piece && item.action === request.action);
+      const target = join(packageRoot, 'node_modules', entry.piece);
+      await mkdir(target, { recursive: true });
+      await writeFile(join(target, 'package.json'), JSON.stringify({ version: entry.version, main: 'index.cjs' }));
+      const props = Object.fromEntries(Object.keys(request.props).map((name) => [name, text]));
+      await writeFile(join(target, 'index.cjs'), `const piece = { runs: 0, auth: ${JSON.stringify(auth)}, getAction: () => ({ props: ${JSON.stringify(props)}, run: ({ auth, propsValue }) => { piece.runs += 1; return { auth, props: propsValue }; } }) }; module.exports = { ${entry.exportName}: piece };`);
+      const before = spawnCount;
+      const missingHosts = await pieceRunner.invoke({ ...request, allowed_hosts: undefined });
+      assert.deepEqual([missingHosts.status, missingHosts.refusal?.code, spawnCount], ['refused', 'ALLOWED_HOSTS_REQUIRED', before]);
+    }
+    const invalid = [
+      [{ ...hubspot, auth_type: 'OAUTH2', auth: { access_token: 'hubspot-oauth-token' } }, 'AUTH_TYPE_MISMATCH'],
+      [{ ...hubspot, auth: { props: {} } }, 'INVALID_AUTH'],
+      [{ ...hubspot, auth: { props: { access_token: '' } } }, 'INVALID_AUTH'],
+      [{ ...hubspot, auth: { props: { access_token: 'hubspot-contract-token', extra: 'x' } } }, 'INVALID_AUTH'],
+      [{ ...zendesk, auth_type: 'OAUTH2', auth: { access_token: 'zendesk-oauth-token', props: { subdomain: 'acme' } } }, 'AUTH_TYPE_MISMATCH'],
+      [{ ...zendesk, auth: { props: { email: 'agent@example.test', token: 'zendesk-contract-token' } } }, 'INVALID_AUTH'],
+      [{ ...zendesk, auth: { props: { email: 'agent@example.test', token: '', subdomain: 'acme' } } }, 'INVALID_AUTH'],
+      [{ ...stripe, auth_type: 'OAUTH2', auth: { access_token: 'sk_test_contract' } }, 'AUTH_TYPE_MISMATCH'],
+      [{ ...stripe, auth: {} }, 'INVALID_AUTH'],
+      [{ ...stripe, auth: { secret_text: '' } }, 'INVALID_AUTH'],
+    ];
+    for (const [request, code] of invalid) {
+      const loaded = pieceCatalog.loadAction({ ...request, packageRoot });
+      await assert.rejects(runnerExecution.execute({ request, pieceCatalog: catalog }), { name: 'RunnerRefusal', code });
+      assert.equal(loaded.piece.runs, 0);
+    }
+    assert.deepEqual(await runnerExecution.execute({ request: hubspot, pieceCatalog: catalog }), { auth: { type: 'CUSTOM_AUTH', props: hubspot.auth.props }, props: hubspot.props });
+    assert.deepEqual(await runnerExecution.execute({ request: zendesk, pieceCatalog: catalog }), { auth: { type: 'CUSTOM_AUTH', props: zendesk.auth.props }, props: zendesk.props });
+    for (const auth_type of ['SECRET_TEXT', 'API_KEY']) assert.deepEqual(await runnerExecution.execute({ request: { ...stripe, auth_type }, pieceCatalog: catalog }), { auth: { type: 'SECRET_TEXT', secret_text: stripe.auth.secret_text }, props: stripe.props });
+  } finally { await rm(packageRoot, { recursive: true, force: true }); }
+});
+
+test('Stripe SecretText and Zendesk CustomAuth actions run behind egress controls and refuse OAuth2', installedOptions, async () => {
+  const stripe = { ...requestTuple({ piece: '@activepieces/piece-stripe', action: 'get_customer' }), auth_type: 'SECRET_TEXT', auth: { secret_text: 'sk_test_contract' }, allowed_hosts: ['api.stripe.com'], props: { id: 'cus_123' }, timeout_ms: 15000 };
+  const customer = { id: 'cus_123', email: 'buyer@example.test' };
+  assert.deepEqual(await run({ request: stripe, body: customer, method: 'GET', url: 'https://api.stripe.com/v1/customers/cus_123', authorization: 'Bearer sk_test_contract' }), { status: 'completed', output: customer });
+  const zendesk = { ...requestTuple({ piece: '@activepieces/piece-zendesk', action: 'zendesk_get_ticket' }), auth_type: 'CUSTOM_AUTH', auth: { props: { email: 'agent@example.test', token: 'zendesk-contract-token', subdomain: 'acme' } }, allowed_hosts: ['acme.zendesk.com'], props: { ticket_id: '42' }, timeout_ms: 15000 };
+  const ticket = { id: 42, subject: 'Contract ticket' };
+  const basic = `Basic ${Buffer.from('agent@example.test/token:zendesk-contract-token').toString('base64')}`;
+  assert.deepEqual(await run({ request: zendesk, body: { ticket }, method: 'GET', url: 'https://acme.zendesk.com/api/v2/tickets/42.json', authorization: basic }), { status: 'completed', output: ticket });
+  const refused = await run({ request: { ...zendesk, auth_type: 'OAUTH2', auth: { access_token: 'zendesk-oauth-token', props: { subdomain: 'acme' } } } });
+  assert.deepEqual([refused.status, refused.refusal?.code], ['refused', 'AUTH_TYPE_MISMATCH']);
+});
+
 test('stub egress guards DNS and sockets with public-address controls and no real DNS', async () => {
   const script = `
     import assert from 'node:assert/strict';
@@ -466,7 +523,7 @@ test('stub egress guards DNS and sockets with public-address controls and no rea
     await import(${JSON.stringify(new URL('../worker.mjs', import.meta.url).href)});
     process.stdin.emit('data', process.argv[1]); process.stdin.emit('end');
   `;
-  for (const auth_type of ['API_KEY', 'SECRET_TEXT', 'OAUTH2']) {
+  for (const auth_type of ['API_KEY', 'SECRET_TEXT', 'CUSTOM_AUTH', 'OAUTH2']) {
     const request = { auth_type, ...(auth_type !== 'OAUTH2' ? { allowed_hosts: ['api.example.com'] } : {}) };
     const { stdout } = await promisify(childProcess.execFile)(process.execPath, ['--input-type=module', '-e', workerScript, JSON.stringify(request)], { env: {}, timeout: 10000 });
     const result = JSON.parse(stdout);

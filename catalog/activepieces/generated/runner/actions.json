@@ -99,6 +99,151 @@
     }
   },
   {
+    "piece": "@activepieces/piece-slack",
+    "version": "0.21.1",
+    "action": "get-message",
+    "id": "get-message",
+    "display_name": "Get Message by Timestamp",
+    "description": "Retrieves a specific message from a channel history using the message's timestamp.",
+    "auth_kinds": [
+      "OAUTH2",
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "OAUTH2",
+      "props": {}
+    },
+    "props": {
+      "info": {
+        "type": "MARKDOWN",
+        "required": false,
+        "description": "The list shows the first 2000 channels. Can't find yours? Invite the bot: type **/invite** in the channel, choose **Add apps** and pick the bot. Or click **ƒ** and paste the channel ID.",
+        "display_name": "Markdown"
+      },
+      "onlyBotChannels": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Show only channels the bot is a member of.",
+        "display_name": "Only Channels the Bot Is In",
+        "default": true
+      },
+      "channel": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Private channels appear only after the bot is added to them.",
+        "display_name": "Channel",
+        "refreshers": [
+          "onlyBotChannels"
+        ],
+        "refresh_on_search": false
+      },
+      "ts": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Timestamp of the target message, from its link or a trigger output.",
+        "display_name": "Message Timestamp"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-slack",
+    "version": "0.21.1",
+    "action": "slack_get_thread_replies",
+    "id": "slack_get_thread_replies",
+    "display_name": "Get Thread Replies",
+    "description": "Retrieve the replies in a Slack thread.",
+    "auth_kinds": [
+      "OAUTH2",
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "OAUTH2",
+      "props": {}
+    },
+    "props": {
+      "channel": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Channel ID containing the thread (e.g. C0123ABCD). Resolve a #name with Find Channel.",
+        "display_name": "Channel"
+      },
+      "threadTs": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Timestamp (ts) of the parent message, e.g. 1710304378.475129. Use the parent ts, not a reply ts.",
+        "display_name": "Thread Timestamp"
+      },
+      "cursor": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Next Cursor from a previous run whose Has More was true.",
+        "display_name": "Continue From Cursor"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-slack",
+    "version": "0.21.1",
+    "action": "slack_find_channel",
+    "id": "slack_find_channel",
+    "display_name": "Find Channel",
+    "description": "Finds a channel by name and returns its ID.",
+    "auth_kinds": [
+      "OAUTH2",
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "OAUTH2",
+      "props": {}
+    },
+    "props": {
+      "name": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The channel name to find, with or without the leading '#', e.g. 'general'. Matched case-insensitively after Slack's normalization (lowercase, spaces to hyphens).",
+        "display_name": "Channel Name"
+      },
+      "excludeArchived": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Skip archived channels when searching.",
+        "display_name": "Exclude Archived",
+        "default": true
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-slack",
+    "version": "0.21.1",
+    "action": "slack_get_channel_info",
+    "id": "slack_get_channel_info",
+    "display_name": "Get Channel Info",
+    "description": "Gets details about a single channel.",
+    "auth_kinds": [
+      "OAUTH2",
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "OAUTH2",
+      "props": {}
+    },
+    "props": {
+      "channel": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Channel ID (e.g. 'C0123456789'). Pass a channel ID, or resolve a #name to an ID first with Find Channel.",
+        "display_name": "Channel"
+      },
+      "includeNumMembers": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Include the number of members in the channel in the result.",
+        "display_name": "Include Member Count",
+        "default": false
+      }
+    }
+  },
+  {
     "piece": "@activepieces/piece-discord",
     "version": "0.7.2",
     "action": "sendMessageWithBot",
@@ -844,6 +989,111 @@
     }
   },
   {
+    "piece": "@activepieces/piece-google-sheets",
+    "version": "0.17.2",
+    "action": "sheets_get_spreadsheet",
+    "id": "sheets_get_spreadsheet",
+    "display_name": "Get Spreadsheet Info",
+    "description": "Fetch a spreadsheet's title and the list of its worksheets (tabs).",
+    "auth_kinds": [
+      "OAUTH2",
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "OAUTH2",
+      "props": {}
+    },
+    "props": {
+      "spreadsheet_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The ID of the spreadsheet (the Drive file id). Resolve from a name with sheets_search_spreadsheets.",
+        "display_name": "Spreadsheet ID"
+      },
+      "include_grid_data": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "When true, also returns the cell data for every worksheet. Leave off (default) for a lightweight metadata-only response.",
+        "display_name": "Include Grid Data",
+        "default": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-google-sheets",
+    "version": "0.17.2",
+    "action": "sheets_get_values",
+    "id": "sheets_get_values",
+    "display_name": "Read Cell Range",
+    "description": "Read cell values from a worksheet using A1 notation.",
+    "auth_kinds": [
+      "OAUTH2",
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "OAUTH2",
+      "props": {}
+    },
+    "props": {
+      "spreadsheet_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The ID of the spreadsheet (the Drive file id). Resolve from a name with sheets_search_spreadsheets.",
+        "display_name": "Spreadsheet ID"
+      },
+      "worksheet_title": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The exact tab title to read from. Must match the tab name exactly (including spacing/case). Resolve via sheets_get_spreadsheet or sheets_find_worksheet.",
+        "display_name": "Worksheet Title"
+      },
+      "range": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "The cell range to read, e.g. A1:D10. Leave empty to read the entire worksheet.",
+        "display_name": "Range (A1 Notation)"
+      },
+      "major_dimension": {
+        "type": "STATIC_DROPDOWN",
+        "required": true,
+        "description": "Whether to return rows (default) or columns. \"ROWS\" returns one array per row; \"COLUMNS\" returns one array per column.",
+        "display_name": "Major Dimension",
+        "default": "ROWS",
+        "options": [
+          {
+            "label": "Rows",
+            "value": "ROWS"
+          },
+          {
+            "label": "Columns",
+            "value": "COLUMNS"
+          }
+        ]
+      },
+      "value_render_option": {
+        "type": "STATIC_DROPDOWN",
+        "required": true,
+        "description": "How values should be represented in the output.",
+        "display_name": "Value Render Option",
+        "default": "FORMATTED_VALUE",
+        "options": [
+          {
+            "label": "Formatted Value",
+            "value": "FORMATTED_VALUE"
+          },
+          {
+            "label": "Unformatted Value",
+            "value": "UNFORMATTED_VALUE"
+          },
+          {
+            "label": "Formula",
+            "value": "FORMULA"
+          }
+        ]
+      }
+    }
+  },
+  {
     "piece": "@activepieces/piece-google-calendar",
     "version": "0.12.3",
     "action": "google_calendar_find_busy_free_periods",
@@ -1255,6 +1505,79 @@
     }
   },
   {
+    "piece": "@activepieces/piece-google-calendar",
+    "version": "0.12.3",
+    "action": "google_calendar_list_calendars",
+    "id": "google_calendar_list_calendars",
+    "display_name": "List Calendars",
+    "description": "List every calendar in the user's calendar list, returning each calendar's id, summary, access role, time zone, and whether it is primary.",
+    "auth_kinds": [
+      "OAUTH2",
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "OAUTH2",
+      "props": {}
+    },
+    "props": {}
+  },
+  {
+    "piece": "@activepieces/piece-google-calendar",
+    "version": "0.12.3",
+    "action": "google_calendar_find_free_slots",
+    "id": "google_calendar_find_free_slots",
+    "display_name": "Find Free Time Slots",
+    "description": "Computes open time slots shared across one or more calendars within a window, by inverting their busy blocks.",
+    "auth_kinds": [
+      "OAUTH2",
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "OAUTH2",
+      "props": {}
+    },
+    "props": {
+      "calendar_ids": {
+        "type": "MULTI_SELECT_DROPDOWN",
+        "required": true,
+        "description": "The calendars whose schedules must all be free. A slot is returned only when it is open on every selected calendar.",
+        "display_name": "Calendars",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "start_date": {
+        "type": "DATE_TIME",
+        "required": true,
+        "description": "Start of the search window, as an absolute ISO 8601 timestamp (e.g. \"2026-06-01T09:00:00Z\"). Prefer absolute times over relative ones.",
+        "display_name": "Window Start"
+      },
+      "end_date": {
+        "type": "DATE_TIME",
+        "required": true,
+        "description": "End of the search window, as an absolute ISO 8601 timestamp (e.g. \"2026-06-05T18:00:00Z\").",
+        "display_name": "Window End"
+      },
+      "min_duration_minutes": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Discard any open slot shorter than this many minutes. Leave empty to return every open slot regardless of length.",
+        "display_name": "Minimum Slot Duration (minutes)"
+      },
+      "working_hours_start": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "If set together with Working Hours End, each day's open slots are clipped to this hour range, interpreted in UTC (not the calendar's local time zone). Example: 9 for 09:00 UTC. Leave both unset to return slots across the full window.",
+        "display_name": "Working Hours Start (hour 0-23)"
+      },
+      "working_hours_end": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Upper bound of the daily working-hours window. Example: 17 for 5 PM. Ignored unless Working Hours Start is also set.",
+        "display_name": "Working Hours End (hour 0-23)"
+      }
+    }
+  },
+  {
     "piece": "@activepieces/piece-google-drive",
     "version": "0.11.3",
     "action": "search-folder",
@@ -1507,6 +1830,156 @@
         "description": "Also include shared drives, not only My Drive.",
         "display_name": "Include Team Drives",
         "default": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-google-drive",
+    "version": "0.11.3",
+    "action": "drive_get_file",
+    "id": "drive_get_file",
+    "display_name": "Get File or Folder",
+    "description": "Get a file folder for files/sub-folders",
+    "auth_kinds": [
+      "OAUTH2",
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "OAUTH2",
+      "props": {}
+    },
+    "props": {
+      "file_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The ID of the file/folder to fetch. Resolve it via `drive_search_files` or `drive_list_files`.",
+        "display_name": "File / Folder ID"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-google-drive",
+    "version": "0.11.3",
+    "action": "drive_search_files",
+    "id": "drive_search_files",
+    "display_name": "Search Files and Folders",
+    "description": "Search a Google Drive folder for files/sub-folders",
+    "auth_kinds": [
+      "OAUTH2",
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "OAUTH2",
+      "props": {}
+    },
+    "props": {
+      "query_term": {
+        "type": "STATIC_DROPDOWN",
+        "required": true,
+        "description": "The Query term or field of file/folder to search upon.",
+        "display_name": "Query Term",
+        "default": "name",
+        "options": [
+          {
+            "label": "File name",
+            "value": "name"
+          },
+          {
+            "label": "Full text search",
+            "value": "fullText"
+          },
+          {
+            "label": "Content type",
+            "value": "mimeType"
+          }
+        ]
+      },
+      "operator": {
+        "type": "STATIC_DROPDOWN",
+        "required": true,
+        "description": "The operator to create criteria.",
+        "display_name": "Operator",
+        "default": "contains",
+        "options": [
+          {
+            "label": "Contains",
+            "value": "contains"
+          },
+          {
+            "label": "Equals",
+            "value": "="
+          }
+        ]
+      },
+      "value": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Value of the field of file/folder to search for.",
+        "display_name": "Value"
+      },
+      "type": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "(Optional) Choose between files and folders.",
+        "display_name": "File Type",
+        "default": "all",
+        "options": [
+          {
+            "label": "All",
+            "value": "all"
+          },
+          {
+            "label": "Files",
+            "value": "file"
+          },
+          {
+            "label": "Folders",
+            "value": "folder"
+          }
+        ]
+      },
+      "parent_folder_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "(Optional) Restrict the search to files/folders inside this folder ID.",
+        "display_name": "Parent Folder ID"
+      },
+      "include_team_drives": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Determines if folders from Team Drives should be included in the results.",
+        "display_name": "Include Team Drives",
+        "default": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-google-drive",
+    "version": "0.11.3",
+    "action": "drive_list_shared_drives",
+    "id": "drive_list_shared_drives",
+    "display_name": "List Shared Drives",
+    "description": "List the shared drives the account can access.",
+    "auth_kinds": [
+      "OAUTH2",
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "OAUTH2",
+      "props": {}
+    },
+    "props": {
+      "query": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Optional search query to filter shared drives, e.g. name contains 'marketing'. See https://developers.google.com/drive/api/guides/search-shareddrives",
+        "display_name": "Query"
+      },
+      "page_size": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Maximum number of shared drives to return (1-100). Defaults to 100.",
+        "display_name": "Page Size"
       }
     }
   },
@@ -2295,6 +2768,157 @@
     }
   },
   {
+    "piece": "@activepieces/piece-microsoft-outlook",
+    "version": "0.7.2",
+    "action": "outlook_list_mail_folders",
+    "id": "outlook_list_mail_folders",
+    "display_name": "List Mail Folders",
+    "description": "Lists the top-level mail folders of the mailbox.",
+    "auth_kinds": [
+      "OAUTH2"
+    ],
+    "auth": {
+      "kind": "OAUTH2",
+      "props": {
+        "cloud": {
+          "type": "STATIC_DROPDOWN",
+          "required": true,
+          "description": "Select your Microsoft cloud environment.",
+          "display_name": "Cloud Environment",
+          "default": "login.microsoftonline.com",
+          "options": [
+            {
+              "label": "Commercial (Global)",
+              "value": "login.microsoftonline.com"
+            },
+            {
+              "label": "US Government (GCC High)",
+              "value": "login.microsoftonline.us"
+            }
+          ]
+        },
+        "accessMode": {
+          "type": "STATIC_DROPDOWN",
+          "required": true,
+          "description": "Pick the option matching your Grant Type. Use a Delegated option with the Authorization Code grant (acts as the signed-in user). Use an App-only option with the Client Credentials grant (acts as the application — also set Tenant ID and Mailbox), choosing the one that matches your Cloud Environment.",
+          "display_name": "Access Mode",
+          "default": "Mail.ReadWrite Mail.Send Calendars.Read offline_access User.Read openid email profile",
+          "options": [
+            {
+              "label": "Delegated — Commercial (Global)",
+              "value": "Mail.ReadWrite Mail.Send Calendars.Read offline_access User.Read openid email profile"
+            },
+            {
+              "label": "App-only — Commercial (Global)",
+              "value": "https://graph.microsoft.com/.default"
+            },
+            {
+              "label": "App-only — US Government (GCC High)",
+              "value": "https://graph.microsoft.us/.default"
+            }
+          ]
+        },
+        "tenant": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "Use \"common\" for the default delegated multi-tenant flow. For app-only (Client Credentials), set this to your Directory (tenant) ID.",
+          "display_name": "Tenant ID",
+          "default": "common"
+        },
+        "mailbox": {
+          "type": "SHORT_TEXT",
+          "required": false,
+          "description": "Email/UPN or user object ID of the mailbox to act on. Required for app-only (Client Credentials). Leave blank for delegated access (acts as the signed-in user).",
+          "display_name": "Mailbox (App-only)"
+        }
+      }
+    },
+    "props": {
+      "maxResults": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Maximum number of folders to return (1-100).",
+        "display_name": "Max Results",
+        "default": 50
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-microsoft-outlook",
+    "version": "0.7.2",
+    "action": "outlook_list_message_attachments",
+    "id": "outlook_list_message_attachments",
+    "display_name": "List Message Attachments",
+    "description": "Lists the attachments of a message without downloading them.",
+    "auth_kinds": [
+      "OAUTH2"
+    ],
+    "auth": {
+      "kind": "OAUTH2",
+      "props": {
+        "cloud": {
+          "type": "STATIC_DROPDOWN",
+          "required": true,
+          "description": "Select your Microsoft cloud environment.",
+          "display_name": "Cloud Environment",
+          "default": "login.microsoftonline.com",
+          "options": [
+            {
+              "label": "Commercial (Global)",
+              "value": "login.microsoftonline.com"
+            },
+            {
+              "label": "US Government (GCC High)",
+              "value": "login.microsoftonline.us"
+            }
+          ]
+        },
+        "accessMode": {
+          "type": "STATIC_DROPDOWN",
+          "required": true,
+          "description": "Pick the option matching your Grant Type. Use a Delegated option with the Authorization Code grant (acts as the signed-in user). Use an App-only option with the Client Credentials grant (acts as the application — also set Tenant ID and Mailbox), choosing the one that matches your Cloud Environment.",
+          "display_name": "Access Mode",
+          "default": "Mail.ReadWrite Mail.Send Calendars.Read offline_access User.Read openid email profile",
+          "options": [
+            {
+              "label": "Delegated — Commercial (Global)",
+              "value": "Mail.ReadWrite Mail.Send Calendars.Read offline_access User.Read openid email profile"
+            },
+            {
+              "label": "App-only — Commercial (Global)",
+              "value": "https://graph.microsoft.com/.default"
+            },
+            {
+              "label": "App-only — US Government (GCC High)",
+              "value": "https://graph.microsoft.us/.default"
+            }
+          ]
+        },
+        "tenant": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "Use \"common\" for the default delegated multi-tenant flow. For app-only (Client Credentials), set this to your Directory (tenant) ID.",
+          "display_name": "Tenant ID",
+          "default": "common"
+        },
+        "mailbox": {
+          "type": "SHORT_TEXT",
+          "required": false,
+          "description": "Email/UPN or user object ID of the mailbox to act on. Required for app-only (Client Credentials). Leave blank for delegated access (acts as the signed-in user).",
+          "display_name": "Mailbox (App-only)"
+        }
+      }
+    },
+    "props": {
+      "messageId": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Outlook message ID. Resolve one with List Messages, Search Messages or Get Message.",
+        "display_name": "Message ID"
+      }
+    }
+  },
+  {
     "piece": "@activepieces/piece-microsoft-outlook-calendar",
     "version": "0.3.1",
     "action": "list_events",
@@ -2788,6 +3412,135 @@
         "required": false,
         "description": "Provide to fetch a specific reply under the message.",
         "display_name": "Reply ID (optional)"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-microsoft-teams",
+    "version": "0.7.2",
+    "action": "microsoft_teams_get_chat_message",
+    "id": "microsoft_teams_get_chat_message",
+    "display_name": "Get Chat Message",
+    "description": "Fetch a specific chat message by chat and message ID.",
+    "auth_kinds": [
+      "OAUTH2"
+    ],
+    "auth": {
+      "kind": "OAUTH2",
+      "props": {
+        "cloud": {
+          "type": "STATIC_DROPDOWN",
+          "required": true,
+          "description": "Select your Microsoft cloud environment.",
+          "display_name": "Cloud Environment",
+          "default": "login.microsoftonline.com",
+          "options": [
+            {
+              "label": "Commercial (Global)",
+              "value": "login.microsoftonline.com"
+            },
+            {
+              "label": "US Government (GCC High)",
+              "value": "login.microsoftonline.us"
+            }
+          ]
+        },
+        "tenantId": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "Use \"common\" for the default multi-tenant flow, or your Directory (tenant) ID (a GUID) / \"<name>.onmicrosoft.com\" domain for a single-tenant app registration.",
+          "display_name": "Tenant ID",
+          "default": "common"
+        }
+      }
+    },
+    "props": {
+      "chatId": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Chat ID",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "messageId": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The ID of the message to retrieve.",
+        "display_name": "Message ID"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-microsoft-teams",
+    "version": "0.7.2",
+    "action": "microsoft_teams_find_team_member",
+    "id": "microsoft_teams_find_team_member",
+    "display_name": "Find Team Member",
+    "description": "Finds a team member by email or display name.",
+    "auth_kinds": [
+      "OAUTH2"
+    ],
+    "auth": {
+      "kind": "OAUTH2",
+      "props": {
+        "cloud": {
+          "type": "STATIC_DROPDOWN",
+          "required": true,
+          "description": "Select your Microsoft cloud environment.",
+          "display_name": "Cloud Environment",
+          "default": "login.microsoftonline.com",
+          "options": [
+            {
+              "label": "Commercial (Global)",
+              "value": "login.microsoftonline.com"
+            },
+            {
+              "label": "US Government (GCC High)",
+              "value": "login.microsoftonline.us"
+            }
+          ]
+        },
+        "tenantId": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "Use \"common\" for the default multi-tenant flow, or your Directory (tenant) ID (a GUID) / \"<name>.onmicrosoft.com\" domain for a single-tenant app registration.",
+          "display_name": "Tenant ID",
+          "default": "common"
+        }
+      }
+    },
+    "props": {
+      "teamId": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Team ID",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "searchBy": {
+        "type": "STATIC_DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Search By",
+        "default": "email",
+        "options": [
+          {
+            "label": "Email",
+            "value": "email"
+          },
+          {
+            "label": "Name",
+            "value": "name"
+          }
+        ]
+      },
+      "searchValue": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Email address or name to search for.",
+        "display_name": "searchValue"
       }
     }
   },
@@ -3515,6 +4268,242 @@
     }
   },
   {
+    "piece": "@activepieces/piece-microsoft-excel-365",
+    "version": "0.8.2",
+    "action": "find_row",
+    "id": "find_row",
+    "display_name": "Find Row",
+    "description": "Locate a row by specifying a lookup column and value (e.g. find a row where “ID” = 123).",
+    "auth_kinds": [
+      "OAUTH2"
+    ],
+    "auth": {
+      "kind": "OAUTH2",
+      "props": {
+        "cloud": {
+          "type": "STATIC_DROPDOWN",
+          "required": true,
+          "description": "Select your Microsoft cloud environment.",
+          "display_name": "Cloud Environment",
+          "default": "login.microsoftonline.com",
+          "options": [
+            {
+              "label": "Commercial (Global)",
+              "value": "login.microsoftonline.com"
+            },
+            {
+              "label": "US Government (GCC High)",
+              "value": "login.microsoftonline.us"
+            }
+          ]
+        }
+      }
+    },
+    "props": {
+      "storageSource": {
+        "type": "STATIC_DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Excel File Source",
+        "default": "onedrive",
+        "options": [
+          {
+            "label": "OneDrive",
+            "value": "onedrive"
+          },
+          {
+            "label": "SharePoint",
+            "value": "sharepoint"
+          }
+        ]
+      },
+      "siteId": {
+        "type": "DROPDOWN",
+        "required": false,
+        "description": "",
+        "display_name": "Sharepoint Site",
+        "refreshers": [
+          "storageSource"
+        ],
+        "refresh_on_search": false
+      },
+      "documentId": {
+        "type": "DROPDOWN",
+        "required": false,
+        "description": "",
+        "display_name": "Sharepoint Document Library",
+        "refreshers": [
+          "storageSource",
+          "siteId"
+        ],
+        "refresh_on_search": false
+      },
+      "workbookId": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Workbook",
+        "refreshers": [
+          "storageSource",
+          "siteId",
+          "documentId"
+        ],
+        "refresh_on_search": false
+      },
+      "worksheetId": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Worksheet",
+        "refreshers": [
+          "storageSource",
+          "siteId",
+          "documentId",
+          "workbookId"
+        ],
+        "refresh_on_search": false
+      },
+      "tableId": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Table",
+        "refreshers": [
+          "storageSource",
+          "siteId",
+          "documentId",
+          "workbookId",
+          "worksheetId"
+        ],
+        "refresh_on_search": false
+      },
+      "lookup_column": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "The column to search in.",
+        "display_name": "Lookup Column",
+        "refreshers": [
+          "storageSource",
+          "siteId",
+          "documentId",
+          "workbookId",
+          "tableId"
+        ],
+        "refresh_on_search": false
+      },
+      "lookup_value": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The value to find in the lookup column.",
+        "display_name": "Lookup Value"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-microsoft-excel-365",
+    "version": "0.8.2",
+    "action": "get_range",
+    "id": "get_range",
+    "display_name": "Get Cells in Range",
+    "description": "Retrieve the values in a given cell range (e.g., “A1:C10”).",
+    "auth_kinds": [
+      "OAUTH2"
+    ],
+    "auth": {
+      "kind": "OAUTH2",
+      "props": {
+        "cloud": {
+          "type": "STATIC_DROPDOWN",
+          "required": true,
+          "description": "Select your Microsoft cloud environment.",
+          "display_name": "Cloud Environment",
+          "default": "login.microsoftonline.com",
+          "options": [
+            {
+              "label": "Commercial (Global)",
+              "value": "login.microsoftonline.com"
+            },
+            {
+              "label": "US Government (GCC High)",
+              "value": "login.microsoftonline.us"
+            }
+          ]
+        }
+      }
+    },
+    "props": {
+      "storageSource": {
+        "type": "STATIC_DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Excel File Source",
+        "default": "onedrive",
+        "options": [
+          {
+            "label": "OneDrive",
+            "value": "onedrive"
+          },
+          {
+            "label": "SharePoint",
+            "value": "sharepoint"
+          }
+        ]
+      },
+      "siteId": {
+        "type": "DROPDOWN",
+        "required": false,
+        "description": "",
+        "display_name": "Sharepoint Site",
+        "refreshers": [
+          "storageSource"
+        ],
+        "refresh_on_search": false
+      },
+      "documentId": {
+        "type": "DROPDOWN",
+        "required": false,
+        "description": "",
+        "display_name": "Sharepoint Document Library",
+        "refreshers": [
+          "storageSource",
+          "siteId"
+        ],
+        "refresh_on_search": false
+      },
+      "workbookId": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Workbook",
+        "refreshers": [
+          "storageSource",
+          "siteId",
+          "documentId"
+        ],
+        "refresh_on_search": false
+      },
+      "worksheetId": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Worksheet",
+        "refreshers": [
+          "storageSource",
+          "siteId",
+          "documentId",
+          "workbookId"
+        ],
+        "refresh_on_search": false
+      },
+      "range": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The range of cells to retrieve, in A1 notation (e.g., \"A1:C10\").",
+        "display_name": "Range"
+      }
+    }
+  },
+  {
     "piece": "@activepieces/piece-microsoft-onedrive",
     "version": "0.6.1",
     "action": "onedrive_search_items",
@@ -3888,6 +4877,47 @@
         "required": false,
         "description": "Optional new name for the item. Leave empty to keep its current name.",
         "display_name": "New Name"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-microsoft-onedrive",
+    "version": "0.6.1",
+    "action": "onedrive_list_drives",
+    "id": "onedrive_list_drives",
+    "display_name": "List My Drives",
+    "description": "List the drives available to the signed-in user.",
+    "auth_kinds": [
+      "OAUTH2"
+    ],
+    "auth": {
+      "kind": "OAUTH2",
+      "props": {
+        "cloud": {
+          "type": "STATIC_DROPDOWN",
+          "required": true,
+          "description": "Select your Microsoft cloud environment.",
+          "display_name": "Cloud Environment",
+          "default": "login.microsoftonline.com",
+          "options": [
+            {
+              "label": "Commercial (Global)",
+              "value": "login.microsoftonline.com"
+            },
+            {
+              "label": "US Government (GCC High)",
+              "value": "login.microsoftonline.us"
+            }
+          ]
+        }
+      }
+    },
+    "props": {
+      "pageToken": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "nextPageToken from the previous call. Empty for the first page.",
+        "display_name": "Page Token"
       }
     }
   },
@@ -5046,6 +6076,105 @@
         "required": false,
         "description": "Optional list of article field names to include in the response",
         "display_name": "Fields"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-service-now",
+    "version": "0.3.1",
+    "action": "get_knowledge_article",
+    "id": "get_knowledge_article",
+    "display_name": "Get Knowledge Article",
+    "description": "Retrieve the full content of a knowledge article by sys_id",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "instanceUrl": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "Your ServiceNow instance URL without trailing slash (e.g., https://dev12345.service-now.com)",
+          "display_name": "Instance URL"
+        },
+        "username": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "Your ServiceNow username (not email)",
+          "display_name": "Username"
+        },
+        "password": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "Your ServiceNow password (not API token)",
+          "display_name": "Password"
+        }
+      }
+    },
+    "props": {
+      "article_sys_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "sys_id of the article. Use \"Search Knowledge Articles\" first if you only have a KB number.",
+        "display_name": "Article Sys ID"
+      },
+      "update_view": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Whether to increment the article view counter when fetching",
+        "display_name": "Increment View Count",
+        "default": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-service-now",
+    "version": "0.3.1",
+    "action": "get_catalog_item",
+    "id": "get_catalog_item",
+    "display_name": "Get Catalog Item",
+    "description": "Retrieve full details of a catalog item including its variable definitions. Use this before \"Submit Catalog Request\" to discover the variables expected by the item.",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "instanceUrl": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "Your ServiceNow instance URL without trailing slash (e.g., https://dev12345.service-now.com)",
+          "display_name": "Instance URL"
+        },
+        "username": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "Your ServiceNow username (not email)",
+          "display_name": "Username"
+        },
+        "password": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "Your ServiceNow password (not API token)",
+          "display_name": "Password"
+        }
+      }
+    },
+    "props": {
+      "item_sys_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Select a catalog item to order",
+        "display_name": "Catalog Item",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "manual_item_sys_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Provide the catalog item sys_id directly if it is not in the dropdown",
+        "display_name": "Or Enter Catalog Item Sys ID Manually"
       }
     }
   },
@@ -8429,6 +9558,62 @@
     }
   },
   {
+    "piece": "@activepieces/piece-xero",
+    "version": "0.8.1",
+    "action": "xero_get_contact",
+    "id": "xero_get_contact",
+    "display_name": "Get Contact",
+    "description": "Gets one contact by ID, with addresses and phone numbers.",
+    "auth_kinds": [
+      "OAUTH2"
+    ],
+    "auth": {
+      "kind": "OAUTH2",
+      "props": {}
+    },
+    "props": {
+      "tenant_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Organization",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "contact_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The Xero ContactID (a GUID). Use Find Contact to get it.",
+        "display_name": "Contact ID"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-xero",
+    "version": "0.8.1",
+    "action": "xero_get_organisation",
+    "id": "xero_get_organisation",
+    "display_name": "Get Organisation Details",
+    "description": "Gets the settings of a Xero organisation, such as base currency, tax settings and financial year end.",
+    "auth_kinds": [
+      "OAUTH2"
+    ],
+    "auth": {
+      "kind": "OAUTH2",
+      "props": {}
+    },
+    "props": {
+      "tenant_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Organization",
+        "refreshers": [],
+        "refresh_on_search": false
+      }
+    }
+  },
+  {
     "piece": "@activepieces/piece-microsoft-dynamics-365-business-central",
     "version": "0.3.0",
     "action": "get-record",
@@ -9886,6 +11071,182 @@
     }
   },
   {
+    "piece": "@activepieces/piece-shopify",
+    "version": "0.9.1",
+    "action": "get_fulfillment_details",
+    "id": "get_fulfillment_details",
+    "display_name": "Get Fulfillment Details",
+    "description": "Get one fulfillment with its tracking, origin address and shipped line items.",
+    "auth_kinds": [
+      "CUSTOM_AUTH",
+      "OAUTH2"
+    ],
+    "auth": {
+      "kind": "OAUTH2",
+      "props": {
+        "shopName": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The part before .myshopify.com in your store URL. For https://example.myshopify.com, enter example.",
+          "display_name": "Shop Name"
+        }
+      }
+    },
+    "props": {
+      "fulfillment_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The fulfillment id, numeric or \"gid://shopify/Fulfillment/…\". Find it with list_order_fulfillments.",
+        "display_name": "Fulfillment ID"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-shopify",
+    "version": "0.9.1",
+    "action": "search_customers",
+    "id": "search_customers",
+    "display_name": "Search Customers",
+    "description": "Search customers with Shopify search syntax, one page at a time.",
+    "auth_kinds": [
+      "CUSTOM_AUTH",
+      "OAUTH2"
+    ],
+    "auth": {
+      "kind": "OAUTH2",
+      "props": {
+        "shopName": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The part before .myshopify.com in your store URL. For https://example.myshopify.com, enter example.",
+          "display_name": "Shop Name"
+        }
+      }
+    },
+    "props": {
+      "query": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Shopify customer search syntax, for example \"email:jane@example.com\", \"country:Canada\" or \"orders_count:>5\". Leave empty to list all customers.",
+        "display_name": "Search Query"
+      },
+      "sort_key": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Field to sort by. Defaults to the customer id.",
+        "display_name": "Sort By",
+        "options": [
+          {
+            "label": "Created at",
+            "value": "CREATED_AT"
+          },
+          {
+            "label": "Updated at",
+            "value": "UPDATED_AT"
+          },
+          {
+            "label": "Name",
+            "value": "NAME"
+          },
+          {
+            "label": "Location",
+            "value": "LOCATION"
+          },
+          {
+            "label": "Relevance (with a query)",
+            "value": "RELEVANCE"
+          },
+          {
+            "label": "ID",
+            "value": "ID"
+          }
+        ]
+      },
+      "reverse": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Return results in reverse sort order (for example newest first).",
+        "display_name": "Reverse Order",
+        "default": false
+      },
+      "first": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "How many records to return, 1 to 130. Defaults to 50.",
+        "display_name": "Page Size",
+        "default": 50
+      },
+      "after": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "The end_cursor from the previous page. Leave empty for the first page; pass it only while has_next_page is true.",
+        "display_name": "Cursor"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-shopify",
+    "version": "0.9.1",
+    "action": "get_customer_profile",
+    "id": "get_customer_profile",
+    "display_name": "Get Customer",
+    "description": "Get one customer with contact details, marketing state and default address.",
+    "auth_kinds": [
+      "CUSTOM_AUTH",
+      "OAUTH2"
+    ],
+    "auth": {
+      "kind": "OAUTH2",
+      "props": {
+        "shopName": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The part before .myshopify.com in your store URL. For https://example.myshopify.com, enter example.",
+          "display_name": "Shop Name"
+        }
+      }
+    },
+    "props": {
+      "customer_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The customer id, numeric such as \"207119551\" or \"gid://shopify/Customer/207119551\". Find it with search_customers.",
+        "display_name": "Customer ID"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-shopify",
+    "version": "0.9.1",
+    "action": "list_order_fulfillments",
+    "id": "list_order_fulfillments",
+    "display_name": "List Order Fulfillments",
+    "description": "List the fulfillments (shipments) of an order with their tracking.",
+    "auth_kinds": [
+      "CUSTOM_AUTH",
+      "OAUTH2"
+    ],
+    "auth": {
+      "kind": "OAUTH2",
+      "props": {
+        "shopName": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The part before .myshopify.com in your store URL. For https://example.myshopify.com, enter example.",
+          "display_name": "Shop Name"
+        }
+      }
+    },
+    "props": {
+      "order_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The order id, numeric or \"gid://shopify/Order/…\". Find it with search_orders.",
+        "display_name": "Order ID"
+      }
+    }
+  },
+  {
     "piece": "@activepieces/piece-onfleet",
     "version": "0.2.0",
     "action": "create_task",
@@ -10211,5 +11572,3170 @@
       "props": {}
     },
     "props": {}
+  },
+  {
+    "piece": "@activepieces/piece-stripe",
+    "version": "0.8.1",
+    "action": "get_customer",
+    "id": "get_customer",
+    "display_name": "Get Customer (Agent)",
+    "description": "Retrieve a Stripe customer by its ID.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The Stripe customer ID (e.g., cus_...). Obtain it from Search Customers or List Customers.",
+        "display_name": "Customer ID"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-stripe",
+    "version": "0.8.1",
+    "action": "search_customers",
+    "id": "search_customers",
+    "display_name": "Search Customers (Agent)",
+    "description": "Search for Stripe customers by email or a raw search query.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "email": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Match customers with this exact email. Ignored if a raw Query is provided.",
+        "display_name": "Email"
+      },
+      "query": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "A raw Stripe search query (e.g. email:'a@b.com', name:'Jane'). Overrides the Email field when set.",
+        "display_name": "Query"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-stripe",
+    "version": "0.8.1",
+    "action": "list_customers",
+    "id": "list_customers",
+    "display_name": "List Customers (Agent)",
+    "description": "List Stripe customers, optionally filtered by email.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "email": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Filter to customers with this exact email.",
+        "display_name": "Email"
+      },
+      "limit": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Number of customers to return (1-100, default 10).",
+        "display_name": "Limit"
+      },
+      "starting_after": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "A customer ID; returns the page of results after this cursor for pagination.",
+        "display_name": "Starting After"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-stripe",
+    "version": "0.8.1",
+    "action": "get_invoice",
+    "id": "get_invoice",
+    "display_name": "Get Invoice (Agent)",
+    "description": "Retrieve a Stripe invoice by its ID.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "invoice_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The Stripe invoice ID (e.g., in_...). Obtain it from List Invoices or Search Invoices.",
+        "display_name": "Invoice ID"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-stripe",
+    "version": "0.8.1",
+    "action": "list_invoices",
+    "id": "list_invoices",
+    "display_name": "List Invoices (Agent)",
+    "description": "List Stripe invoices.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "customer": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Filter to invoices for this customer (cus_...).",
+        "display_name": "Customer ID"
+      },
+      "status": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Filter by invoice status.",
+        "display_name": "Status",
+        "options": [
+          {
+            "label": "Draft",
+            "value": "draft"
+          },
+          {
+            "label": "Open",
+            "value": "open"
+          },
+          {
+            "label": "Paid",
+            "value": "paid"
+          },
+          {
+            "label": "Uncollectible",
+            "value": "uncollectible"
+          },
+          {
+            "label": "Void",
+            "value": "void"
+          }
+        ]
+      },
+      "subscription": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Filter to invoices for this subscription (sub_...).",
+        "display_name": "Subscription ID"
+      },
+      "limit": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Number to return (1-100, default 10).",
+        "display_name": "Limit"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-stripe",
+    "version": "0.8.1",
+    "action": "list_subscriptions",
+    "id": "list_subscriptions",
+    "display_name": "List Subscriptions (Agent)",
+    "description": "List Stripe subscriptions.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "customer": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Filter to subscriptions for this customer (cus_...).",
+        "display_name": "Customer ID"
+      },
+      "status": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "",
+        "display_name": "Status",
+        "options": [
+          {
+            "label": "All",
+            "value": "all"
+          },
+          {
+            "label": "Active",
+            "value": "active"
+          },
+          {
+            "label": "Past Due",
+            "value": "past_due"
+          },
+          {
+            "label": "Unpaid",
+            "value": "unpaid"
+          },
+          {
+            "label": "Canceled",
+            "value": "canceled"
+          },
+          {
+            "label": "Incomplete",
+            "value": "incomplete"
+          },
+          {
+            "label": "Incomplete Expired",
+            "value": "incomplete_expired"
+          },
+          {
+            "label": "Trialing",
+            "value": "trialing"
+          },
+          {
+            "label": "Paused",
+            "value": "paused"
+          }
+        ]
+      },
+      "price": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Filter to subscriptions containing this price (price_...).",
+        "display_name": "Price ID"
+      },
+      "limit": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Number to return (1-100, default 10).",
+        "display_name": "Limit"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-stripe",
+    "version": "0.8.1",
+    "action": "retrieve_balance",
+    "id": "retrieve_balance",
+    "display_name": "Retrieve Balance (Agent)",
+    "description": "Get the current Stripe account balance.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {}
+  },
+  {
+    "piece": "@activepieces/piece-stripe",
+    "version": "0.8.1",
+    "action": "create_customer_ai",
+    "id": "create_customer_ai",
+    "display_name": "Create Customer (Agent)",
+    "description": "Create a customer in Stripe.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "email": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "",
+        "display_name": "Email"
+      },
+      "name": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "",
+        "display_name": "Name"
+      },
+      "description": {
+        "type": "LONG_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Description"
+      },
+      "phone": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Phone"
+      },
+      "line1": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Address Line 1"
+      },
+      "postal_code": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Postal Code"
+      },
+      "city": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "City"
+      },
+      "state": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "State"
+      },
+      "country": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Country"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-stripe",
+    "version": "0.8.1",
+    "action": "create_invoice_ai",
+    "id": "create_invoice_ai",
+    "display_name": "Create Invoice (Agent)",
+    "description": "Create a draft invoice in Stripe.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "customer_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The Stripe customer ID (e.g., cus_...). Obtain it from Search Customers or List Customers.",
+        "display_name": "Customer ID"
+      },
+      "currency": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The three-letter ISO currency code (e.g., usd).",
+        "display_name": "Currency"
+      },
+      "description": {
+        "type": "LONG_TEXT",
+        "required": false,
+        "description": "Description for the invoice.",
+        "display_name": "Description"
+      },
+      "collection_method": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "How to collect payment. 'charge_automatically' (default) charges the customer's default payment method when finalized; 'send_invoice' emails the customer a payable invoice (requires Days Until Due) and is the only method that lets you later call Send Invoice.",
+        "display_name": "Collection Method",
+        "options": [
+          {
+            "label": "Charge automatically",
+            "value": "charge_automatically"
+          },
+          {
+            "label": "Send invoice (email)",
+            "value": "send_invoice"
+          }
+        ]
+      },
+      "days_until_due": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Number of days until the invoice is due. Required when Collection Method is 'send_invoice'.",
+        "display_name": "Days Until Due"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-linear",
+    "version": "0.9.1",
+    "action": "linear_issue_get",
+    "id": "linear_issue_get",
+    "display_name": "Get Issue (AI)",
+    "description": "Get one issue by UUID or identifier.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "issue_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "UUID or identifier of the issue, for example ENG-123.",
+        "display_name": "Issue"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-linear",
+    "version": "0.9.1",
+    "action": "linear_issues_list",
+    "id": "linear_issues_list",
+    "display_name": "List Issues (AI)",
+    "description": "List issues with structured filters (team, project, assignee, status, label, cycle, priority, updated since).",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "team_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Only issues of this team (UUID from List Teams).",
+        "display_name": "Team ID"
+      },
+      "project_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Only issues in this project (UUID from List Projects).",
+        "display_name": "Project ID"
+      },
+      "assignee_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Only issues assigned to this user (UUID from List Users).",
+        "display_name": "Assignee ID"
+      },
+      "state_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Only issues in this workflow state (UUID from List Workflow States).",
+        "display_name": "Status ID"
+      },
+      "state_type": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Only issues whose status is of this type, across teams.",
+        "display_name": "Status Type",
+        "options": [
+          {
+            "label": "Triage",
+            "value": "triage"
+          },
+          {
+            "label": "Backlog",
+            "value": "backlog"
+          },
+          {
+            "label": "Unstarted (Todo)",
+            "value": "unstarted"
+          },
+          {
+            "label": "Started (In progress)",
+            "value": "started"
+          },
+          {
+            "label": "Completed",
+            "value": "completed"
+          },
+          {
+            "label": "Canceled",
+            "value": "canceled"
+          }
+        ]
+      },
+      "label_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Only issues that have this label (UUID from List Issue Labels).",
+        "display_name": "Label ID"
+      },
+      "cycle_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Only issues in this cycle (UUID from List Cycles).",
+        "display_name": "Cycle ID"
+      },
+      "priority": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Only issues with this priority: 0 none, 1 urgent, 2 high, 3 medium, 4 low.",
+        "display_name": "Priority"
+      },
+      "updated_after": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Only issues updated after this ISO 8601 time, for example 2026-09-01T00:00:00Z.",
+        "display_name": "Updated After"
+      },
+      "include_archived": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "",
+        "display_name": "Include Archived",
+        "default": false
+      },
+      "order_by": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Sort order. Default: newest created first.",
+        "display_name": "Order By",
+        "options": [
+          {
+            "label": "Created at",
+            "value": "createdAt"
+          },
+          {
+            "label": "Updated at",
+            "value": "updatedAt"
+          }
+        ]
+      },
+      "limit": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "How many records to return in this page, 1 to 250. Default 50.",
+        "display_name": "Limit",
+        "default": 50
+      },
+      "cursor": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Pass end_cursor from the previous call to get the next page. Leave empty for the first page.",
+        "display_name": "Page Cursor"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-linear",
+    "version": "0.9.1",
+    "action": "linear_issues_search",
+    "id": "linear_issues_search",
+    "display_name": "Search Issues (AI)",
+    "description": "Full-text and semantic search over issues, best matches first.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "term": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Words to search for, for example \"login timeout safari\".",
+        "display_name": "Search Text"
+      },
+      "team_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Only return issues of this team (UUID from List Teams).",
+        "display_name": "Team ID"
+      },
+      "include_comments": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "",
+        "display_name": "Search Comments Too",
+        "default": false
+      },
+      "include_archived": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "",
+        "display_name": "Include Archived",
+        "default": false
+      },
+      "limit": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "How many records to return in this page, 1 to 100. Default 25.",
+        "display_name": "Limit",
+        "default": 25
+      },
+      "cursor": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Pass end_cursor from the previous call to get the next page. Leave empty for the first page.",
+        "display_name": "Page Cursor"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-linear",
+    "version": "0.9.1",
+    "action": "linear_teams_list",
+    "id": "linear_teams_list",
+    "display_name": "List Teams (AI)",
+    "description": "List the teams the connected user can access, with IDs and keys.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "include_archived": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "",
+        "display_name": "Include Archived Teams",
+        "default": false
+      },
+      "limit": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "How many records to return in this page, 1 to 250. Default 100.",
+        "display_name": "Limit",
+        "default": 100
+      },
+      "cursor": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Pass end_cursor from the previous call to get the next page. Leave empty for the first page.",
+        "display_name": "Page Cursor"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-linear",
+    "version": "0.9.1",
+    "action": "linear_workflow_states_list",
+    "id": "linear_workflow_states_list",
+    "display_name": "List Workflow States (AI)",
+    "description": "List the issue statuses (Backlog, Todo, In Progress, Done...) of a team.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "team_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "UUID of the team (from List Teams). Leave empty for every team.",
+        "display_name": "Team ID"
+      },
+      "limit": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "How many records to return in this page, 1 to 250. Default 100.",
+        "display_name": "Limit",
+        "default": 100
+      },
+      "cursor": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Pass end_cursor from the previous call to get the next page. Leave empty for the first page.",
+        "display_name": "Page Cursor"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-linear",
+    "version": "0.9.1",
+    "action": "linear_issue_create",
+    "id": "linear_issue_create",
+    "display_name": "Create Issue (AI)",
+    "description": "Create an issue from IDs, with optional project, cycle, parent, due date and estimate.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "team_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "UUID of the team that owns the issue. Get it from List Teams.",
+        "display_name": "Team ID"
+      },
+      "title": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Issue title, for example \"Login page times out on Safari\".",
+        "display_name": "Title"
+      },
+      "description": {
+        "type": "LONG_TEXT",
+        "required": false,
+        "description": "Issue body in Markdown.",
+        "display_name": "Description"
+      },
+      "assignee_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "UUID of the user to assign. Get it from List Users or Get Current User.",
+        "display_name": "Assignee ID"
+      },
+      "state_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "UUID of a workflow state of this team. Get it from List Workflow States. Leave empty for the team's default status.",
+        "display_name": "Status ID"
+      },
+      "priority": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "0 none, 1 urgent, 2 high, 3 medium, 4 low.",
+        "display_name": "Priority"
+      },
+      "label_ids": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "UUIDs of team or workspace labels. Get them from List Issue Labels.",
+        "display_name": "Label IDs"
+      },
+      "project_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "UUID of a project the team belongs to. Get it from List Projects.",
+        "display_name": "Project ID"
+      },
+      "project_milestone_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "UUID of a milestone of that project. Get it from Get Project.",
+        "display_name": "Project Milestone ID"
+      },
+      "cycle_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "UUID of a cycle of this team. Get it from List Cycles.",
+        "display_name": "Cycle ID"
+      },
+      "parent_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "UUID or identifier (for example ENG-123) of the parent issue, to create a sub-issue.",
+        "display_name": "Parent Issue"
+      },
+      "due_date": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Date in YYYY-MM-DD format, for example 2026-10-15.",
+        "display_name": "Due Date"
+      },
+      "estimate": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Whole number of estimate points in the team's scale, for example 3.",
+        "display_name": "Estimate"
+      },
+      "template_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "UUID of an issue template of this team. Leave empty for none.",
+        "display_name": "Template ID"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-linear",
+    "version": "0.9.1",
+    "action": "linear_issue_update",
+    "id": "linear_issue_update",
+    "display_name": "Update Issue (AI)",
+    "description": "Change only the fields you pass on an issue; labels can be replaced, added or removed.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "issue_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "UUID or identifier of the issue, for example ENG-123.",
+        "display_name": "Issue"
+      },
+      "title": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "New title.",
+        "display_name": "Title"
+      },
+      "description": {
+        "type": "LONG_TEXT",
+        "required": false,
+        "description": "New body in Markdown. Replaces the current description.",
+        "display_name": "Description"
+      },
+      "assignee_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "UUID of the new assignee. Get it from List Users.",
+        "display_name": "Assignee ID"
+      },
+      "state_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "UUID of a workflow state of the issue's team. Get it from List Workflow States.",
+        "display_name": "Status ID"
+      },
+      "priority": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "0 none, 1 urgent, 2 high, 3 medium, 4 low.",
+        "display_name": "Priority"
+      },
+      "label_ids": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Replaces every label on the issue with exactly these label UUIDs. Cannot be combined with Add or Remove Label IDs.",
+        "display_name": "Label IDs (replace all)"
+      },
+      "add_label_ids": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Label UUIDs to add, keeping the current labels.",
+        "display_name": "Add Label IDs"
+      },
+      "remove_label_ids": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Label UUIDs to remove, keeping the other labels.",
+        "display_name": "Remove Label IDs"
+      },
+      "team_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "UUID of another team to move the issue to. Leave empty to keep the team.",
+        "display_name": "Move to Team ID"
+      },
+      "project_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "UUID of the project to move the issue into.",
+        "display_name": "Project ID"
+      },
+      "project_milestone_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "UUID of a milestone of the project.",
+        "display_name": "Project Milestone ID"
+      },
+      "cycle_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "UUID of a cycle of the team. Get it from List Cycles.",
+        "display_name": "Cycle ID"
+      },
+      "parent_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "UUID or identifier of the new parent issue.",
+        "display_name": "Parent Issue"
+      },
+      "due_date": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Date in YYYY-MM-DD format, for example 2026-10-15.",
+        "display_name": "Due Date"
+      },
+      "estimate": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Whole number of estimate points.",
+        "display_name": "Estimate"
+      },
+      "clear_fields": {
+        "type": "STATIC_MULTI_SELECT_DROPDOWN",
+        "required": false,
+        "description": "Fields to empty on the issue. A field listed here must not also be given a new value.",
+        "display_name": "Clear Fields",
+        "options": [
+          {
+            "label": "Assignee",
+            "value": "assigneeId"
+          },
+          {
+            "label": "Description",
+            "value": "description"
+          },
+          {
+            "label": "Due date",
+            "value": "dueDate"
+          },
+          {
+            "label": "Estimate",
+            "value": "estimate"
+          },
+          {
+            "label": "Project",
+            "value": "projectId"
+          },
+          {
+            "label": "Project milestone",
+            "value": "projectMilestoneId"
+          },
+          {
+            "label": "Cycle",
+            "value": "cycleId"
+          },
+          {
+            "label": "Parent issue",
+            "value": "parentId"
+          },
+          {
+            "label": "All labels",
+            "value": "labelIds"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-linear",
+    "version": "0.9.1",
+    "action": "linear_comment_create",
+    "id": "linear_comment_create",
+    "display_name": "Create Comment (AI)",
+    "description": "Post a comment on an issue, or reply inside an existing comment thread.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "issue_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "UUID or identifier of the issue, for example ENG-123.",
+        "display_name": "Issue"
+      },
+      "body": {
+        "type": "LONG_TEXT",
+        "required": true,
+        "description": "Comment text in Markdown.",
+        "display_name": "Body"
+      },
+      "parent_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "UUID of a comment on the same issue to reply to (from List Comments). Leave empty for a new thread.",
+        "display_name": "Reply To Comment ID"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-airtable",
+    "version": "0.9.2",
+    "action": "list_bases",
+    "id": "list_bases",
+    "display_name": "List Bases (Agent)",
+    "description": "List all Airtable bases the token can access.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {}
+  },
+  {
+    "piece": "@activepieces/piece-airtable",
+    "version": "0.9.2",
+    "action": "get_base_schema_ai",
+    "id": "get_base_schema_ai",
+    "display_name": "Get Base Schema (Agent)",
+    "description": "Get every table and field in a base.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "base_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The Airtable base ID (e.g. \"appXXXXXXXXXXXXXX\"). Resolve it with List Bases (Agent).",
+        "display_name": "Base ID"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-airtable",
+    "version": "0.9.2",
+    "action": "list_records",
+    "id": "list_records",
+    "display_name": "List Records (Agent)",
+    "description": "List or query records in an Airtable table.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "base_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The Airtable base ID (e.g. \"appXXXXXXXXXXXXXX\"). Resolve it with List Bases (Agent).",
+        "display_name": "Base ID"
+      },
+      "table_id_or_name": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The table ID (e.g. \"tblXXXXXXXXXXXXXX\") or its exact name. Resolve it with Get Base Schema (Agent).",
+        "display_name": "Table ID or Name"
+      },
+      "filter_by_formula": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Optional Airtable formula to filter rows, e.g. {Status}=\"Done\" or AND({Score}>5, FIND(\"ace\", LOWER({Name}))). Field names go in {curly braces}.",
+        "display_name": "Filter By Formula"
+      },
+      "view": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Optional view ID or name to restrict and order results to that view.",
+        "display_name": "View"
+      },
+      "max_records": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Optional maximum total number of records to return; the action paginates across pages up to this number. Omit to return just the first page (with an offset cursor to continue).",
+        "display_name": "Max Records"
+      },
+      "page_size": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Optional number of records per page (1-100, default 100).",
+        "display_name": "Page Size"
+      },
+      "sort": {
+        "type": "JSON",
+        "required": false,
+        "description": "Optional JSON array of sort directives, e.g. [{\"field\": \"Name\", \"direction\": \"asc\"}]. Direction is \"asc\" or \"desc\".",
+        "display_name": "Sort"
+      },
+      "fields": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Optional list of field names to return; omit to return all fields.",
+        "display_name": "Fields"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-airtable",
+    "version": "0.9.2",
+    "action": "search_records",
+    "id": "search_records",
+    "display_name": "Search Records (Agent)",
+    "description": "Find records where a field matches a value.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "base_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The Airtable base ID (e.g. \"appXXXXXXXXXXXXXX\"). Resolve it with List Bases (Agent).",
+        "display_name": "Base ID"
+      },
+      "table_id_or_name": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The table ID (e.g. \"tblXXXXXXXXXXXXXX\") or its exact name. Resolve it with Get Base Schema (Agent).",
+        "display_name": "Table ID or Name"
+      },
+      "search_field": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The exact name of the field to match against. Resolve names with Get Base Schema (Agent).",
+        "display_name": "Search Field"
+      },
+      "search_value": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The value to look for in the search field.",
+        "display_name": "Search Value"
+      },
+      "match_mode": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "\"contains\" (default) does a case-sensitive substring match; \"exact\" requires the whole field to equal the value. Exact compares the field as text, so it also matches number and checkbox fields by their text value.",
+        "display_name": "Match Mode",
+        "default": "contains",
+        "options": [
+          {
+            "label": "Contains",
+            "value": "contains"
+          },
+          {
+            "label": "Exact",
+            "value": "exact"
+          }
+        ]
+      },
+      "view": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Optional view ID or name to restrict the search to.",
+        "display_name": "View"
+      },
+      "max_records": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Optional maximum number of matching records to return.",
+        "display_name": "Max Records"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-airtable",
+    "version": "0.9.2",
+    "action": "get_record",
+    "id": "get_record",
+    "display_name": "Get Record (Agent)",
+    "description": "Retrieve a single Airtable record by its ID.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "base_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The Airtable base ID (e.g. \"appXXXXXXXXXXXXXX\"). Resolve it with List Bases (Agent).",
+        "display_name": "Base ID"
+      },
+      "table_id_or_name": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The table ID (e.g. \"tblXXXXXXXXXXXXXX\") or its exact name. Resolve it with Get Base Schema (Agent).",
+        "display_name": "Table ID or Name"
+      },
+      "record_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The record ID (e.g. \"recXXXXXXXXXXXXXX\"). Resolve it with Search Records (Agent) or List Records (Agent).",
+        "display_name": "Record ID"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-airtable",
+    "version": "0.9.2",
+    "action": "create_record_ai",
+    "id": "create_record_ai",
+    "display_name": "Create Record (Agent)",
+    "description": "Adds a record to an Airtable table.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "base_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The Airtable base ID (e.g. \"appXXXXXXXXXXXXXX\"). Resolve it with List Bases (Agent).",
+        "display_name": "Base ID"
+      },
+      "table_id_or_name": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The table ID (e.g. \"tblXXXXXXXXXXXXXX\") or its exact name. Resolve it with Get Base Schema (Agent).",
+        "display_name": "Table ID or Name"
+      },
+      "fields": {
+        "type": "JSON",
+        "required": true,
+        "description": "A JSON object mapping field names to values, e.g. {\"Name\": \"Acme\", \"Status\": \"Active\"}. Use Get Base Schema (Agent) to learn field names and types. Linked-record and multi-select fields take arrays of ids/strings; attachment fields take an array of objects like [{\"url\": \"https://...\"}]. Values are sent with typecast enabled so plain strings are coerced where possible.",
+        "display_name": "Fields"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-airtable",
+    "version": "0.9.2",
+    "action": "update_record_ai",
+    "id": "update_record_ai",
+    "display_name": "Update Record (Agent)",
+    "description": "Update fields on an existing Airtable record by its ID.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "base_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The Airtable base ID (e.g. \"appXXXXXXXXXXXXXX\"). Resolve it with List Bases (Agent).",
+        "display_name": "Base ID"
+      },
+      "table_id_or_name": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The table ID (e.g. \"tblXXXXXXXXXXXXXX\") or its exact name. Resolve it with Get Base Schema (Agent).",
+        "display_name": "Table ID or Name"
+      },
+      "record_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The record ID (e.g. \"recXXXXXXXXXXXXXX\"). Resolve it with Search Records (Agent) or List Records (Agent).",
+        "display_name": "Record ID"
+      },
+      "fields": {
+        "type": "JSON",
+        "required": true,
+        "description": "A JSON object mapping field names to new values, e.g. {\"Status\": \"Done\"}. Only the keys you supply are changed; pass null to clear a field. Linked-record and multi-select fields take arrays of ids/strings; attachment fields take an array of objects like [{\"url\": \"https://...\"}]. Use Get Base Schema (Agent) to learn field names and types.",
+        "display_name": "Fields"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-jira-cloud",
+    "version": "0.5.2",
+    "action": "list_projects",
+    "id": "list_projects",
+    "display_name": "List Projects",
+    "description": "Lists or searches the projects visible to the user.",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "instanceUrl": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The link of your Jira instance (e.g https://example.atlassian.net)",
+          "display_name": "Instance URL"
+        },
+        "email": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The email you use to login to Jira",
+          "display_name": "Email"
+        },
+        "apiToken": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "Your Jira API Token",
+          "display_name": "API Token"
+        }
+      }
+    },
+    "props": {
+      "query": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Only return projects whose name or key contains this text (case-insensitive).",
+        "display_name": "Query"
+      },
+      "typeKey": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "",
+        "display_name": "Project Type",
+        "options": [
+          {
+            "label": "Software",
+            "value": "software"
+          },
+          {
+            "label": "Business",
+            "value": "business"
+          },
+          {
+            "label": "Service Management",
+            "value": "service_desk"
+          },
+          {
+            "label": "Product Discovery",
+            "value": "product_discovery"
+          }
+        ]
+      },
+      "startAt": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Zero-based index of the first item to return, for pagination.",
+        "display_name": "Start At",
+        "default": 0
+      },
+      "maxResults": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Maximum number of items to return in this page (up to 100).",
+        "display_name": "Max Results",
+        "default": 50
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-jira-cloud",
+    "version": "0.5.2",
+    "action": "search_issues_by_jql",
+    "id": "search_issues_by_jql",
+    "display_name": "Search Issues by JQL",
+    "description": "Searches issues with a JQL query, one page at a time.",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "instanceUrl": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The link of your Jira instance (e.g https://example.atlassian.net)",
+          "display_name": "Instance URL"
+        },
+        "email": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The email you use to login to Jira",
+          "display_name": "Email"
+        },
+        "apiToken": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "Your Jira API Token",
+          "display_name": "API Token"
+        }
+      }
+    },
+    "props": {
+      "jql": {
+        "type": "LONG_TEXT",
+        "required": true,
+        "description": "The JQL query. Use single quotes or escaped double quotes around values with spaces.",
+        "display_name": "JQL"
+      },
+      "fields": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Field IDs to return. Defaults to summary, status, assignee, reporter, priority, issuetype, project, created, updated. Use *all for every field.",
+        "display_name": "Fields"
+      },
+      "maxResults": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Issues per page (1-100).",
+        "display_name": "Max Results",
+        "default": 50
+      },
+      "nextPageToken": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "The next_page_token from a previous call, to fetch the following page.",
+        "display_name": "Next Page Token"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-jira-cloud",
+    "version": "0.5.2",
+    "action": "fetch_issue",
+    "id": "fetch_issue",
+    "display_name": "Fetch Issue",
+    "description": "Gets an issue by key or ID.",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "instanceUrl": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The link of your Jira instance (e.g https://example.atlassian.net)",
+          "display_name": "Instance URL"
+        },
+        "email": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The email you use to login to Jira",
+          "display_name": "Email"
+        },
+        "apiToken": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "Your Jira API Token",
+          "display_name": "API Token"
+        }
+      }
+    },
+    "props": {
+      "issueIdOrKey": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The issue key (e.g. PROJ-123) or numeric issue ID. Find it with Search Issues by JQL.",
+        "display_name": "Issue ID or Key"
+      },
+      "fields": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Field IDs to return, e.g. summary, status, customfield_10016. Leave empty for all fields.",
+        "display_name": "Fields"
+      },
+      "expand": {
+        "type": "STATIC_MULTI_SELECT_DROPDOWN",
+        "required": false,
+        "description": "",
+        "display_name": "Expand",
+        "options": [
+          {
+            "label": "Rendered Fields (HTML)",
+            "value": "renderedFields"
+          },
+          {
+            "label": "Field Names",
+            "value": "names"
+          },
+          {
+            "label": "Transitions",
+            "value": "transitions"
+          },
+          {
+            "label": "Changelog",
+            "value": "changelog"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-jira-cloud",
+    "version": "0.5.2",
+    "action": "list_comments",
+    "id": "list_comments",
+    "display_name": "List Comments",
+    "description": "Lists the comments on an issue.",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "instanceUrl": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The link of your Jira instance (e.g https://example.atlassian.net)",
+          "display_name": "Instance URL"
+        },
+        "email": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The email you use to login to Jira",
+          "display_name": "Email"
+        },
+        "apiToken": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "Your Jira API Token",
+          "display_name": "API Token"
+        }
+      }
+    },
+    "props": {
+      "issueIdOrKey": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The issue key (e.g. PROJ-123) or numeric issue ID. Find it with Search Issues by JQL.",
+        "display_name": "Issue ID or Key"
+      },
+      "orderBy": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "",
+        "display_name": "Order",
+        "default": "created",
+        "options": [
+          {
+            "label": "Oldest first",
+            "value": "created"
+          },
+          {
+            "label": "Newest first",
+            "value": "-created"
+          }
+        ]
+      },
+      "startAt": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Zero-based index of the first item to return, for pagination.",
+        "display_name": "Start At",
+        "default": 0
+      },
+      "maxResults": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Maximum number of items to return in this page (up to 5000).",
+        "display_name": "Max Results",
+        "default": 50
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-jira-cloud",
+    "version": "0.5.2",
+    "action": "create_issue_with_fields",
+    "id": "create_issue_with_fields",
+    "display_name": "Create Issue with Fields",
+    "description": "Creates an issue from a project, issue type, summary and optional fields.",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "instanceUrl": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The link of your Jira instance (e.g https://example.atlassian.net)",
+          "display_name": "Instance URL"
+        },
+        "email": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The email you use to login to Jira",
+          "display_name": "Email"
+        },
+        "apiToken": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "Your Jira API Token",
+          "display_name": "API Token"
+        }
+      }
+    },
+    "props": {
+      "projectIdOrKey": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The project key (e.g. PROJ) or numeric project ID. Find it with List Projects.",
+        "display_name": "Project ID or Key"
+      },
+      "issueTypeId": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The numeric issue type ID. Find it with Get Issue Types.",
+        "display_name": "Issue Type ID"
+      },
+      "summary": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "",
+        "display_name": "Summary"
+      },
+      "description": {
+        "type": "LONG_TEXT",
+        "required": false,
+        "description": "Issue description. Markdown is supported and converted to Atlassian Document Format.",
+        "display_name": "Description"
+      },
+      "assigneeAccountId": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Account ID of the assignee. Resolve it with Find Users.",
+        "display_name": "Assignee Account ID"
+      },
+      "priorityId": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "The priority ID. Find it with Get Priorities.",
+        "display_name": "Priority ID"
+      },
+      "labels": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Labels to add. Labels cannot contain spaces.",
+        "display_name": "Labels"
+      },
+      "parentKey": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Key of the parent issue or epic. Required when the issue type is a subtask.",
+        "display_name": "Parent Issue Key"
+      },
+      "dueDate": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Due date in YYYY-MM-DD format.",
+        "display_name": "Due Date"
+      },
+      "fields": {
+        "type": "JSON",
+        "required": false,
+        "description": "JSON object of other field IDs to values in Jira REST format, e.g. {\"customfield_10016\": 5, \"components\": [{\"id\": \"10000\"}], \"fixVersions\": [{\"id\": \"10001\"}]}. Field IDs come from Get Fields or Get Issue Type Create Fields.",
+        "display_name": "Additional Fields"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-jira-cloud",
+    "version": "0.5.2",
+    "action": "edit_issue",
+    "id": "edit_issue",
+    "display_name": "Edit Issue",
+    "description": "Updates only the given fields of an issue.",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "instanceUrl": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The link of your Jira instance (e.g https://example.atlassian.net)",
+          "display_name": "Instance URL"
+        },
+        "email": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The email you use to login to Jira",
+          "display_name": "Email"
+        },
+        "apiToken": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "Your Jira API Token",
+          "display_name": "API Token"
+        }
+      }
+    },
+    "props": {
+      "issueIdOrKey": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The issue key (e.g. PROJ-123) or numeric issue ID. Find it with Search Issues by JQL.",
+        "display_name": "Issue ID or Key"
+      },
+      "summary": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Summary"
+      },
+      "description": {
+        "type": "LONG_TEXT",
+        "required": false,
+        "description": "New issue description, replacing the current one. Markdown is supported and converted to Atlassian Document Format.",
+        "display_name": "Description"
+      },
+      "assigneeAccountId": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Account ID of the new assignee. Resolve it with Find Users; to unassign use Assign Issue to User.",
+        "display_name": "Assignee Account ID"
+      },
+      "priorityId": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "The priority ID. Find it with Get Priorities.",
+        "display_name": "Priority ID"
+      },
+      "labels": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Labels that replace the current labels. Pass an empty list to remove all labels. Labels cannot contain spaces.",
+        "display_name": "Labels"
+      },
+      "parentKey": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Key of the new parent issue or epic.",
+        "display_name": "Parent Issue Key"
+      },
+      "dueDate": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Due date in YYYY-MM-DD format.",
+        "display_name": "Due Date"
+      },
+      "issueTypeId": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "New issue type ID. Find it with Get Issue Types.",
+        "display_name": "Issue Type ID"
+      },
+      "fields": {
+        "type": "JSON",
+        "required": false,
+        "description": "JSON object of other field IDs to values in Jira REST format, e.g. {\"customfield_10016\": 8}. Set a field to null to clear it. Editable field IDs come from Get Issue Edit Metadata.",
+        "display_name": "Additional Fields"
+      },
+      "notifyUsers": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Send the usual update email to watchers. Turning it off needs admin rights.",
+        "display_name": "Notify Watchers",
+        "default": true
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-jira-cloud",
+    "version": "0.5.2",
+    "action": "add_comment",
+    "id": "add_comment",
+    "display_name": "Add Comment",
+    "description": "Adds a comment to an issue.",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "instanceUrl": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The link of your Jira instance (e.g https://example.atlassian.net)",
+          "display_name": "Instance URL"
+        },
+        "email": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The email you use to login to Jira",
+          "display_name": "Email"
+        },
+        "apiToken": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "Your Jira API Token",
+          "display_name": "API Token"
+        }
+      }
+    },
+    "props": {
+      "issueIdOrKey": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The issue key (e.g. PROJ-123) or numeric issue ID. Find it with Search Issues by JQL.",
+        "display_name": "Issue ID or Key"
+      },
+      "comment": {
+        "type": "LONG_TEXT",
+        "required": true,
+        "description": "The comment text. Markdown is supported and converted to Atlassian Document Format.",
+        "display_name": "Comment"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-hubspot",
+    "version": "0.12.1",
+    "action": "search_objects",
+    "id": "search_objects",
+    "display_name": "Search Objects",
+    "description": "Searches any CRM object type with full filter, sort and paging support.",
+    "auth_kinds": [
+      "OAUTH2",
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "access_token": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "The access token generated for your HubSpot private app.",
+          "display_name": "Private App Access Token"
+        }
+      }
+    },
+    "props": {
+      "objectType": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The object type to search, such as contacts, companies, deals, tickets, notes or tasks.",
+        "display_name": "Object Type"
+      },
+      "filterGroups": {
+        "type": "JSON",
+        "required": false,
+        "description": "HubSpot filterGroups array. Groups are OR-ed, filters within a group are AND-ed. Max 5 groups, 6 filters per group, 18 filters overall. Each operator takes a different key: EQ, NEQ, LT, LTE, GT, GTE and CONTAINS_TOKEN use \"value\", for example {\"propertyName\":\"amount\",\"operator\":\"GT\",\"value\":\"10000\"}; IN and NOT_IN use \"values\" as an array, for example {\"propertyName\":\"firstname\",\"operator\":\"IN\",\"values\":[\"Ada\",\"Grace\"]}; BETWEEN uses \"value\" for the lower bound and \"highValue\" for the upper, for example {\"propertyName\":\"createdate\",\"operator\":\"BETWEEN\",\"value\":\"1700000000000\",\"highValue\":\"1800000000000\"}; HAS_PROPERTY and NOT_HAS_PROPERTY take no value at all.",
+        "display_name": "Filter Groups"
+      },
+      "query": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Free-text search across the object default searchable properties.",
+        "display_name": "Text Query"
+      },
+      "properties": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Internal property names to include. Omit for HubSpot defaults; resolve names with List Object Properties.",
+        "display_name": "Properties To Return"
+      },
+      "sortPropertyName": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Internal property name to sort on, such as createdate.",
+        "display_name": "Sort By Property"
+      },
+      "sortDirection": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "",
+        "display_name": "Sort Direction",
+        "default": "DESCENDING",
+        "options": [
+          {
+            "label": "Descending",
+            "value": "DESCENDING"
+          },
+          {
+            "label": "Ascending",
+            "value": "ASCENDING"
+          }
+        ]
+      },
+      "limit": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Results per page, up to 200. HubSpot defaults to 10.",
+        "display_name": "Limit"
+      },
+      "after": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Paging cursor from a previous call (paging.next.after). Omit for the first page.",
+        "display_name": "After"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-hubspot",
+    "version": "0.12.1",
+    "action": "find-contact",
+    "id": "find-contact",
+    "display_name": "Find Contact",
+    "description": "Finds up to 200 contacts matching one or two property values.",
+    "auth_kinds": [
+      "OAUTH2",
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "access_token": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "The access token generated for your HubSpot private app.",
+          "display_name": "Private App Access Token"
+        }
+      }
+    },
+    "props": {
+      "firstSearchPropertyName": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "The property to compare, such as the email address.",
+        "display_name": "Search Property",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "firstSearchPropertyValue": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Only exact matches are returned.",
+        "display_name": "Search Value"
+      },
+      "secondSearchPropertyName": {
+        "type": "DROPDOWN",
+        "required": false,
+        "description": "Optional second condition; records must match both.",
+        "display_name": "Second Search Property",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "secondSearchPropertyValue": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Ignored unless a second property is also chosen.",
+        "display_name": "Second Search Value"
+      },
+      "markdown": {
+        "type": "MARKDOWN",
+        "required": false,
+        "description": "Returned by default: firstname, lastname, email, company, website, mobilephone, phone, fax, address, city, state, zip, salutation, country, jobtitle, hs_createdate, hs_email_domain, hs_object_id, lastmodifieddate, hs_persona, hs_language, lifecyclestage, createdate, numemployees, annualrevenue, industry.\n\nPick more under **Advanced**.",
+        "display_name": "Markdown"
+      },
+      "additionalPropertiesToRetrieve": {
+        "type": "MULTI_SELECT_DROPDOWN",
+        "required": false,
+        "description": "",
+        "display_name": "Additional Properties to Retrieve",
+        "refreshers": [],
+        "refresh_on_search": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-hubspot",
+    "version": "0.12.1",
+    "action": "get-contact",
+    "id": "get-contact",
+    "display_name": "Get Contact",
+    "description": "Gets a contact by its ID.",
+    "auth_kinds": [
+      "OAUTH2",
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "access_token": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "The access token generated for your HubSpot private app.",
+          "display_name": "Private App Access Token"
+        }
+      }
+    },
+    "props": {
+      "contactId": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Map it from an earlier step like Find Contact.",
+        "display_name": "Contact ID"
+      },
+      "markdown": {
+        "type": "MARKDOWN",
+        "required": false,
+        "description": "Returned by default: firstname, lastname, email, company, website, mobilephone, phone, fax, address, city, state, zip, salutation, country, jobtitle, hs_createdate, hs_email_domain, hs_object_id, lastmodifieddate, hs_persona, hs_language, lifecyclestage, createdate, numemployees, annualrevenue, industry.\n\nPick more under **Advanced**.",
+        "display_name": "Markdown"
+      },
+      "additionalPropertiesToRetrieve": {
+        "type": "MULTI_SELECT_DROPDOWN",
+        "required": false,
+        "description": "",
+        "display_name": "Additional Properties to Retrieve",
+        "refreshers": [],
+        "refresh_on_search": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-hubspot",
+    "version": "0.12.1",
+    "action": "get-deal",
+    "id": "get-deal",
+    "display_name": "Get Deal",
+    "description": "Gets a deal by its ID.",
+    "auth_kinds": [
+      "OAUTH2",
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "access_token": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "The access token generated for your HubSpot private app.",
+          "display_name": "Private App Access Token"
+        }
+      }
+    },
+    "props": {
+      "dealId": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Map it from an earlier step like Find Deal.",
+        "display_name": "Deal ID"
+      },
+      "markdown": {
+        "type": "MARKDOWN",
+        "required": false,
+        "description": "Returned by default: dealtype, dealname, amount, description, closedate, createdate, num_associated_contacts, hs_forecast_amount, hs_forecast_probability, hs_manual_forecast_category, hs_next_step, hs_object_id, hs_lastmodifieddate, hubspot_owner_id, hubspot_team_id.\n\nPick more under **Advanced**.",
+        "display_name": "Markdown"
+      },
+      "additionalPropertiesToRetrieve": {
+        "type": "MULTI_SELECT_DROPDOWN",
+        "required": false,
+        "description": "",
+        "display_name": "Additional Properties to Retrieve",
+        "refreshers": [],
+        "refresh_on_search": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-hubspot",
+    "version": "0.12.1",
+    "action": "get-company",
+    "id": "get-company",
+    "display_name": "Get Company",
+    "description": "Gets a company by its ID.",
+    "auth_kinds": [
+      "OAUTH2",
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "access_token": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "The access token generated for your HubSpot private app.",
+          "display_name": "Private App Access Token"
+        }
+      }
+    },
+    "props": {
+      "companyId": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Map it from an earlier step like Find Company.",
+        "display_name": "Company ID"
+      },
+      "markdown": {
+        "type": "MARKDOWN",
+        "required": false,
+        "description": "Returned by default: name, domain, industry, about_us, phone, address, address2, city, state, zip, country, website, type, description, founded_year, hs_createdate, hs_lastmodifieddate, hs_object_id, is_public, timezone, total_money_raised, total_revenue, owneremail, ownername, numberofemployees, annualrevenue, lifecyclestage, createdate, web_technologies.\n\nPick more under **Advanced**.",
+        "display_name": "Markdown"
+      },
+      "additionalPropertiesToRetrieve": {
+        "type": "MULTI_SELECT_DROPDOWN",
+        "required": false,
+        "description": "",
+        "display_name": "Additional Properties to Retrieve",
+        "refreshers": [],
+        "refresh_on_search": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-hubspot",
+    "version": "0.12.1",
+    "action": "create-contact",
+    "id": "create-contact",
+    "display_name": "Create Contact",
+    "description": "Creates a contact in HubSpot.",
+    "auth_kinds": [
+      "OAUTH2",
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "access_token": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "The access token generated for your HubSpot private app.",
+          "display_name": "Private App Access Token"
+        }
+      }
+    },
+    "props": {
+      "objectProperties": {
+        "type": "DYNAMIC",
+        "required": false,
+        "description": "",
+        "display_name": "Object Properties",
+        "refreshers": []
+      },
+      "markdown": {
+        "type": "MARKDOWN",
+        "required": false,
+        "description": "Returned by default: firstname, lastname, email, company, website, mobilephone, phone, fax, address, city, state, zip, salutation, country, jobtitle, hs_createdate, hs_email_domain, hs_object_id, lastmodifieddate, hs_persona, hs_language, lifecyclestage, createdate, numemployees, annualrevenue, industry.\n\nPick more under **Advanced**.",
+        "display_name": "Markdown"
+      },
+      "additionalPropertiesToRetrieve": {
+        "type": "MULTI_SELECT_DROPDOWN",
+        "required": false,
+        "description": "",
+        "display_name": "Additional Properties to Retrieve",
+        "refreshers": [],
+        "refresh_on_search": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-hubspot",
+    "version": "0.12.1",
+    "action": "update-contact",
+    "id": "update-contact",
+    "display_name": "Update Contact",
+    "description": "Updates a contact in HubSpot.",
+    "auth_kinds": [
+      "OAUTH2",
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "access_token": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "The access token generated for your HubSpot private app.",
+          "display_name": "Private App Access Token"
+        }
+      }
+    },
+    "props": {
+      "contactId": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Map it from an earlier step like Find Contact.",
+        "display_name": "Contact ID"
+      },
+      "objectProperties": {
+        "type": "DYNAMIC",
+        "required": false,
+        "description": "",
+        "display_name": "Object Properties",
+        "refreshers": []
+      },
+      "markdown": {
+        "type": "MARKDOWN",
+        "required": false,
+        "description": "Returned by default: firstname, lastname, email, company, website, mobilephone, phone, fax, address, city, state, zip, salutation, country, jobtitle, hs_createdate, hs_email_domain, hs_object_id, lastmodifieddate, hs_persona, hs_language, lifecyclestage, createdate, numemployees, annualrevenue, industry.\n\nPick more under **Advanced**.",
+        "display_name": "Markdown"
+      },
+      "additionalPropertiesToRetrieve": {
+        "type": "MULTI_SELECT_DROPDOWN",
+        "required": false,
+        "description": "",
+        "display_name": "Additional Properties to Retrieve",
+        "refreshers": [],
+        "refresh_on_search": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-hubspot",
+    "version": "0.12.1",
+    "action": "create-deal",
+    "id": "create-deal",
+    "display_name": "Create Deal",
+    "description": "Creates a deal in HubSpot.",
+    "auth_kinds": [
+      "OAUTH2",
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "access_token": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "The access token generated for your HubSpot private app.",
+          "display_name": "Private App Access Token"
+        }
+      }
+    },
+    "props": {
+      "dealname": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "",
+        "display_name": "Deal Name"
+      },
+      "pipelineId": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Deal Pipeline",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "pipelineStageId": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Deal Stage",
+        "refreshers": [
+          "pipelineId"
+        ],
+        "refresh_on_search": false
+      },
+      "objectProperties": {
+        "type": "DYNAMIC",
+        "required": false,
+        "description": "",
+        "display_name": "Object Properties",
+        "refreshers": []
+      },
+      "markdown": {
+        "type": "MARKDOWN",
+        "required": false,
+        "description": "Returned by default: dealtype, dealname, amount, description, closedate, createdate, num_associated_contacts, hs_forecast_amount, hs_forecast_probability, hs_manual_forecast_category, hs_next_step, hs_object_id, hs_lastmodifieddate, hubspot_owner_id, hubspot_team_id.\n\nPick more under **Advanced**.",
+        "display_name": "Markdown"
+      },
+      "additionalPropertiesToRetrieve": {
+        "type": "MULTI_SELECT_DROPDOWN",
+        "required": false,
+        "description": "",
+        "display_name": "Additional Properties to Retrieve",
+        "refreshers": [],
+        "refresh_on_search": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-hubspot",
+    "version": "0.12.1",
+    "action": "create_note",
+    "id": "create_note",
+    "display_name": "Create Note",
+    "description": "Logs a note on the timeline of a CRM record.",
+    "auth_kinds": [
+      "OAUTH2",
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "access_token": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "The access token generated for your HubSpot private app.",
+          "display_name": "Private App Access Token"
+        }
+      }
+    },
+    "props": {
+      "noteBody": {
+        "type": "LONG_TEXT",
+        "required": true,
+        "description": "The note text. Basic HTML such as <b> and <br> is preserved.",
+        "display_name": "Note Body"
+      },
+      "associatedObjectType": {
+        "type": "STATIC_DROPDOWN",
+        "required": true,
+        "description": "The kind of record the note belongs to.",
+        "display_name": "Attach To Object Type",
+        "default": "contact",
+        "options": [
+          {
+            "label": "Contact",
+            "value": "contact"
+          },
+          {
+            "label": "Company",
+            "value": "company"
+          },
+          {
+            "label": "Deal",
+            "value": "deal"
+          },
+          {
+            "label": "Ticket",
+            "value": "ticket"
+          }
+        ]
+      },
+      "associatedObjectId": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The id of the record, as returned by the matching Find or Get action.",
+        "display_name": "Attach To Object ID"
+      },
+      "timestamp": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "ISO 8601 timestamp for the note, such as 2026-09-14T12:00:00Z. Defaults to now.",
+        "display_name": "Timestamp"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-zendesk",
+    "version": "0.5.1",
+    "action": "zendesk_list_tickets",
+    "id": "zendesk_list_tickets",
+    "display_name": "List Tickets",
+    "description": "List tickets in the account, newest or oldest first.",
+    "auth_kinds": [
+      "CUSTOM_AUTH",
+      "OAUTH2"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "email": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The email address you use to login to Zendesk",
+          "display_name": "Agent Email"
+        },
+        "token": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The API token you can generate in Zendesk",
+          "display_name": "Token"
+        },
+        "subdomain": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The subdomain of your Zendesk instance",
+          "display_name": "Organization (e.g activepieceshelp)"
+        }
+      }
+    },
+    "props": {
+      "external_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Only return tickets with this external ID.",
+        "display_name": "External ID"
+      },
+      "sort": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "",
+        "display_name": "Sort",
+        "options": [
+          {
+            "label": "ID (oldest first)",
+            "value": "id"
+          },
+          {
+            "label": "ID (newest first)",
+            "value": "-id"
+          },
+          {
+            "label": "Updated (oldest first)",
+            "value": "updated_at"
+          },
+          {
+            "label": "Updated (newest first)",
+            "value": "-updated_at"
+          },
+          {
+            "label": "Status (ascending)",
+            "value": "status"
+          },
+          {
+            "label": "Status (descending)",
+            "value": "-status"
+          }
+        ]
+      },
+      "limit": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Records per page, 1 to 100. Defaults to 25.",
+        "display_name": "Limit"
+      },
+      "cursor": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "The next_cursor value from a previous call, to fetch the next page.",
+        "display_name": "Cursor"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-zendesk",
+    "version": "0.5.1",
+    "action": "zendesk_get_ticket",
+    "id": "zendesk_get_ticket",
+    "display_name": "Get Ticket",
+    "description": "Get a ticket by its ID.",
+    "auth_kinds": [
+      "CUSTOM_AUTH",
+      "OAUTH2"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "email": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The email address you use to login to Zendesk",
+          "display_name": "Agent Email"
+        },
+        "token": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The API token you can generate in Zendesk",
+          "display_name": "Token"
+        },
+        "subdomain": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The subdomain of your Zendesk instance",
+          "display_name": "Organization (e.g activepieceshelp)"
+        }
+      }
+    },
+    "props": {
+      "ticket_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Numeric ticket ID, from Search, List Tickets or Create Ticket.",
+        "display_name": "Ticket ID"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-zendesk",
+    "version": "0.5.1",
+    "action": "zendesk_search",
+    "id": "zendesk_search",
+    "display_name": "Search",
+    "description": "Search tickets, users and organizations with Zendesk search syntax.",
+    "auth_kinds": [
+      "CUSTOM_AUTH",
+      "OAUTH2"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "email": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The email address you use to login to Zendesk",
+          "display_name": "Agent Email"
+        },
+        "token": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The API token you can generate in Zendesk",
+          "display_name": "Token"
+        },
+        "subdomain": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The subdomain of your Zendesk instance",
+          "display_name": "Organization (e.g activepieceshelp)"
+        }
+      }
+    },
+    "props": {
+      "query": {
+        "type": "LONG_TEXT",
+        "required": true,
+        "description": "Zendesk search query, e.g. type:ticket status:open assignee:me.",
+        "display_name": "Query"
+      },
+      "sort_by": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Defaults to relevance.",
+        "display_name": "Sort By",
+        "options": [
+          {
+            "label": "Updated at",
+            "value": "updated_at"
+          },
+          {
+            "label": "Created at",
+            "value": "created_at"
+          },
+          {
+            "label": "Priority",
+            "value": "priority"
+          },
+          {
+            "label": "Status",
+            "value": "status"
+          },
+          {
+            "label": "Ticket type",
+            "value": "ticket_type"
+          }
+        ]
+      },
+      "sort_order": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "asc for oldest first (default), desc for newest first.",
+        "display_name": "Sort Order",
+        "options": [
+          {
+            "label": "Oldest first",
+            "value": "asc"
+          },
+          {
+            "label": "Newest first",
+            "value": "desc"
+          }
+        ]
+      },
+      "limit": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Records per page, 1 to 100. Defaults to 25.",
+        "display_name": "Limit"
+      },
+      "page": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Page number, starting at 1. Pass next_page from a previous call.",
+        "display_name": "Page"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-zendesk",
+    "version": "0.5.1",
+    "action": "zendesk_list_ticket_comments",
+    "id": "zendesk_list_ticket_comments",
+    "display_name": "List Ticket Comments",
+    "description": "List the comments on a ticket.",
+    "auth_kinds": [
+      "CUSTOM_AUTH",
+      "OAUTH2"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "email": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The email address you use to login to Zendesk",
+          "display_name": "Agent Email"
+        },
+        "token": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The API token you can generate in Zendesk",
+          "display_name": "Token"
+        },
+        "subdomain": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The subdomain of your Zendesk instance",
+          "display_name": "Organization (e.g activepieceshelp)"
+        }
+      }
+    },
+    "props": {
+      "ticket_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Numeric ticket ID, from Search, List Tickets or Create Ticket.",
+        "display_name": "Ticket ID"
+      },
+      "sort_order": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "asc for oldest first (default), desc for newest first.",
+        "display_name": "Sort Order",
+        "options": [
+          {
+            "label": "Oldest first",
+            "value": "asc"
+          },
+          {
+            "label": "Newest first",
+            "value": "desc"
+          }
+        ]
+      },
+      "limit": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Records per page, 1 to 100. Defaults to 25.",
+        "display_name": "Limit"
+      },
+      "page": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Page number, starting at 1. Pass next_page from a previous call.",
+        "display_name": "Page"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-zendesk",
+    "version": "0.5.1",
+    "action": "zendesk_create_ticket",
+    "id": "zendesk_create_ticket",
+    "display_name": "Create Ticket",
+    "description": "Create a support ticket with a first comment.",
+    "auth_kinds": [
+      "CUSTOM_AUTH",
+      "OAUTH2"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "email": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The email address you use to login to Zendesk",
+          "display_name": "Agent Email"
+        },
+        "token": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The API token you can generate in Zendesk",
+          "display_name": "Token"
+        },
+        "subdomain": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The subdomain of your Zendesk instance",
+          "display_name": "Organization (e.g activepieceshelp)"
+        }
+      }
+    },
+    "props": {
+      "comment_body": {
+        "type": "LONG_TEXT",
+        "required": true,
+        "description": "The first comment, which becomes the ticket description.",
+        "display_name": "Comment Body"
+      },
+      "comment_is_html": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Send Comment Body as HTML instead of plain text.",
+        "display_name": "Comment Is HTML"
+      },
+      "comment_public": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Whether the requester can see the first comment. Defaults to public.",
+        "display_name": "Public Comment",
+        "options": [
+          {
+            "label": "Yes",
+            "value": "true"
+          },
+          {
+            "label": "No",
+            "value": "false"
+          }
+        ]
+      },
+      "subject": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Subject"
+      },
+      "requester_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "User ID of the requester, from Search Users. Do not combine with Requester Email.",
+        "display_name": "Requester ID"
+      },
+      "requester_email": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Email of the requester; Zendesk creates the end user if none exists. Do not combine with Requester ID.",
+        "display_name": "Requester Email"
+      },
+      "requester_name": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Name used when Requester Email creates a new end user.",
+        "display_name": "Requester Name"
+      },
+      "assignee_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Agent user ID, from List Users with role agent or List Group Users.",
+        "display_name": "Assignee ID"
+      },
+      "group_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Group ID, from List Groups.",
+        "display_name": "Group ID"
+      },
+      "organization_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Organization ID, from Search Organizations.",
+        "display_name": "Organization ID"
+      },
+      "status": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Initial status. Defaults to new, or open when an assignee is set.",
+        "display_name": "Status",
+        "options": [
+          {
+            "label": "New",
+            "value": "new"
+          },
+          {
+            "label": "Open",
+            "value": "open"
+          },
+          {
+            "label": "Pending",
+            "value": "pending"
+          },
+          {
+            "label": "On-hold",
+            "value": "hold"
+          },
+          {
+            "label": "Solved",
+            "value": "solved"
+          },
+          {
+            "label": "Closed",
+            "value": "closed"
+          }
+        ]
+      },
+      "priority": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "",
+        "display_name": "Priority",
+        "options": [
+          {
+            "label": "Low",
+            "value": "low"
+          },
+          {
+            "label": "Normal",
+            "value": "normal"
+          },
+          {
+            "label": "High",
+            "value": "high"
+          },
+          {
+            "label": "Urgent",
+            "value": "urgent"
+          }
+        ]
+      },
+      "type": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "incident requires Problem ID to link it to a problem ticket.",
+        "display_name": "Type",
+        "options": [
+          {
+            "label": "Question",
+            "value": "question"
+          },
+          {
+            "label": "Incident",
+            "value": "incident"
+          },
+          {
+            "label": "Problem",
+            "value": "problem"
+          },
+          {
+            "label": "Task",
+            "value": "task"
+          }
+        ]
+      },
+      "problem_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "For type incident: the problem ticket ID, from List Problem Tickets.",
+        "display_name": "Problem ID"
+      },
+      "due_at": {
+        "type": "DATE_TIME",
+        "required": false,
+        "description": "Due date, only valid for type task.",
+        "display_name": "Due At"
+      },
+      "tags": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "",
+        "display_name": "Tags"
+      },
+      "external_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Your own reference for the ticket, searchable with List Tickets.",
+        "display_name": "External ID"
+      },
+      "brand_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Brand ID, from List Brands.",
+        "display_name": "Brand ID"
+      },
+      "ticket_form_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Ticket form ID, from List Ticket Forms.",
+        "display_name": "Ticket Form ID"
+      },
+      "custom_fields": {
+        "type": "JSON",
+        "required": false,
+        "description": "Array of {\"id\": <ticket field ID from List Ticket Fields>, \"value\": <value>}.",
+        "display_name": "Custom Fields"
+      },
+      "additional_fields": {
+        "type": "JSON",
+        "required": false,
+        "description": "Other ticket attributes from the Zendesk Tickets API, e.g. {\"email_ccs\": [{\"user_email\": \"a@b.com\"}]}.",
+        "display_name": "Additional Fields"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-zendesk",
+    "version": "0.5.1",
+    "action": "zendesk_update_ticket",
+    "id": "zendesk_update_ticket",
+    "display_name": "Update Ticket",
+    "description": "Change fields on an existing ticket.",
+    "auth_kinds": [
+      "CUSTOM_AUTH",
+      "OAUTH2"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "email": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The email address you use to login to Zendesk",
+          "display_name": "Agent Email"
+        },
+        "token": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The API token you can generate in Zendesk",
+          "display_name": "Token"
+        },
+        "subdomain": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The subdomain of your Zendesk instance",
+          "display_name": "Organization (e.g activepieceshelp)"
+        }
+      }
+    },
+    "props": {
+      "ticket_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Numeric ticket ID, from Search, List Tickets or Create Ticket.",
+        "display_name": "Ticket ID"
+      },
+      "subject": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Subject"
+      },
+      "status": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "New status. closed is final and cannot be reopened.",
+        "display_name": "Status",
+        "options": [
+          {
+            "label": "New",
+            "value": "new"
+          },
+          {
+            "label": "Open",
+            "value": "open"
+          },
+          {
+            "label": "Pending",
+            "value": "pending"
+          },
+          {
+            "label": "On-hold",
+            "value": "hold"
+          },
+          {
+            "label": "Solved",
+            "value": "solved"
+          },
+          {
+            "label": "Closed",
+            "value": "closed"
+          }
+        ]
+      },
+      "priority": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "",
+        "display_name": "Priority",
+        "options": [
+          {
+            "label": "Low",
+            "value": "low"
+          },
+          {
+            "label": "Normal",
+            "value": "normal"
+          },
+          {
+            "label": "High",
+            "value": "high"
+          },
+          {
+            "label": "Urgent",
+            "value": "urgent"
+          }
+        ]
+      },
+      "type": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "incident requires Problem ID to link it to a problem ticket.",
+        "display_name": "Type",
+        "options": [
+          {
+            "label": "Question",
+            "value": "question"
+          },
+          {
+            "label": "Incident",
+            "value": "incident"
+          },
+          {
+            "label": "Problem",
+            "value": "problem"
+          },
+          {
+            "label": "Task",
+            "value": "task"
+          }
+        ]
+      },
+      "assignee_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Agent user ID, from List Users with role agent or List Group Users.",
+        "display_name": "Assignee ID"
+      },
+      "group_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Group ID, from List Groups.",
+        "display_name": "Group ID"
+      },
+      "organization_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Organization ID, from Search Organizations.",
+        "display_name": "Organization ID"
+      },
+      "requester_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "User ID, from Search Users.",
+        "display_name": "Requester ID"
+      },
+      "problem_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "For type incident: the problem ticket ID, from List Problem Tickets.",
+        "display_name": "Problem ID"
+      },
+      "custom_status_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Custom status ID, from List Custom Statuses.",
+        "display_name": "Custom Status ID"
+      },
+      "brand_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Brand ID, from List Brands.",
+        "display_name": "Brand ID"
+      },
+      "due_at": {
+        "type": "DATE_TIME",
+        "required": false,
+        "description": "Due date, only valid for type task.",
+        "display_name": "Due At"
+      },
+      "tags": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Replaces every tag on the ticket; an empty list is ignored. Prefer Add Ticket Tags or Remove Ticket Tags, which also clear tags.",
+        "display_name": "Tags"
+      },
+      "external_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "External ID"
+      },
+      "custom_fields": {
+        "type": "JSON",
+        "required": false,
+        "description": "Array of {\"id\": <ticket field ID from List Ticket Fields>, \"value\": <value>}. Only listed fields change.",
+        "display_name": "Custom Fields"
+      },
+      "additional_fields": {
+        "type": "JSON",
+        "required": false,
+        "description": "Other ticket attributes from the Zendesk Tickets API, or null values to clear fields, e.g. {\"assignee_id\": null}.",
+        "display_name": "Additional Fields"
+      },
+      "updated_stamp": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "The updated_at value read from Get Ticket; enables safe update so a concurrent change returns 409.",
+        "display_name": "Updated Stamp"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-zendesk",
+    "version": "0.5.1",
+    "action": "zendesk_add_ticket_comment",
+    "id": "zendesk_add_ticket_comment",
+    "display_name": "Add Ticket Comment",
+    "description": "Reply to a ticket or add an internal note.",
+    "auth_kinds": [
+      "CUSTOM_AUTH",
+      "OAUTH2"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "email": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The email address you use to login to Zendesk",
+          "display_name": "Agent Email"
+        },
+        "token": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The API token you can generate in Zendesk",
+          "display_name": "Token"
+        },
+        "subdomain": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The subdomain of your Zendesk instance",
+          "display_name": "Organization (e.g activepieceshelp)"
+        }
+      }
+    },
+    "props": {
+      "ticket_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Numeric ticket ID, from Search, List Tickets or Create Ticket.",
+        "display_name": "Ticket ID"
+      },
+      "body": {
+        "type": "LONG_TEXT",
+        "required": true,
+        "description": "",
+        "display_name": "Comment Body"
+      },
+      "is_html": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Send Comment Body as HTML instead of plain text.",
+        "display_name": "Comment Is HTML"
+      },
+      "public": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Yes (default) replies to the requester; No adds an internal note only agents see.",
+        "display_name": "Public",
+        "options": [
+          {
+            "label": "Yes",
+            "value": "true"
+          },
+          {
+            "label": "No",
+            "value": "false"
+          }
+        ]
+      },
+      "author_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "User ID to post as. Defaults to the connected user.",
+        "display_name": "Author ID"
+      },
+      "status": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Optional status to set together with the comment.",
+        "display_name": "Status",
+        "options": [
+          {
+            "label": "New",
+            "value": "new"
+          },
+          {
+            "label": "Open",
+            "value": "open"
+          },
+          {
+            "label": "Pending",
+            "value": "pending"
+          },
+          {
+            "label": "On-hold",
+            "value": "hold"
+          },
+          {
+            "label": "Solved",
+            "value": "solved"
+          },
+          {
+            "label": "Closed",
+            "value": "closed"
+          }
+        ]
+      }
+    }
   }
 ]

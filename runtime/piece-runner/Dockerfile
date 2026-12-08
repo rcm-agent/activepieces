@@ -26,6 +26,12 @@ COPY packages/pieces/community/xero/package.json ${LAMBDA_TASK_ROOT}/packages/pi
 COPY packages/pieces/community/microsoft-dynamics-365-business-central/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/microsoft-dynamics-365-business-central/package.json
 COPY packages/pieces/community/shopify/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/shopify/package.json
 COPY packages/pieces/community/onfleet/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/onfleet/package.json
+COPY packages/pieces/community/stripe/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/stripe/package.json
+COPY packages/pieces/community/linear/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/linear/package.json
+COPY packages/pieces/community/airtable/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/airtable/package.json
+COPY packages/pieces/community/jira-cloud/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/jira-cloud/package.json
+COPY packages/pieces/community/hubspot/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/hubspot/package.json
+COPY packages/pieces/community/zendesk/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/zendesk/package.json
 RUN npm run check-versions \
   && rm -rf /var/lang/lib/node_modules/npm /var/lang/lib/node_modules/corepack /var/lang/bin/npm /var/lang/bin/npx /var/lang/bin/corepack /var/runtime/node_modules/@aws-sdk /usr/local/bin/aws-lambda-rie
 

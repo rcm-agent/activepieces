@@ -22,4 +22,10 @@
 !packages/pieces/community/microsoft-dynamics-365-business-central/package.json
 !packages/pieces/community/shopify/package.json
 !packages/pieces/community/onfleet/package.json
+!packages/pieces/community/stripe/package.json
+!packages/pieces/community/linear/package.json
+!packages/pieces/community/airtable/package.json
+!packages/pieces/community/jira-cloud/package.json
+!packages/pieces/community/hubspot/package.json
+!packages/pieces/community/zendesk/package.json
 !packages/pieces/framework/package.json
