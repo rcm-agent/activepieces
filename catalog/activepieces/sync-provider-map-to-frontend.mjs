@@ -30,7 +30,7 @@ const RUNTIME_STATUS = 'candidate_only';
 const CANONICAL_PACKAGE_PATTERN = /^@activepieces\/piece-[a-z0-9][a-z0-9-]*$/;
 const FRONTEND_MARKERS = [
   path.join('src', 'routes', 'api', 'activepieces', 'nango', 'connect-session.tsx'),
-  path.join('src', 'generated', 'activepieces-nango-oauth-client', 'index.ts'),
+  path.join('src', 'lib', 'activepieces', 'nango.ts'),
 ];
 
 async function main() {
