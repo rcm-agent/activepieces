@@ -77,6 +77,8 @@ function install({ request }) {
     if (options.path) throw deny();
     checkHost(options.host ?? options.hostname ?? 'localhost');
     options.lookup = guardedLookup;
+    // Fail closed against bundled piece HTTP clients disabling cert validation (e.g. NODE_TLS_REJECT_UNAUTHORIZED=0; critic 3B.4).
+    options.rejectUnauthorized = true;
     return Reflect.apply(originalTlsConnect, this, callback ? [options, callback] : [options]);
   };
   syncBuiltinESMExports();
