@@ -239,6 +239,82 @@
     }
   },
   {
+    "piece": "@activepieces/piece-crisp",
+    "version": "0.2.1",
+    "trigger": "new_contact",
+    "display_name": "New Contact Created",
+    "description": "Triggers when a new contact is added.",
+    "strategy": "POLLING",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "identifier": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "",
+          "display_name": "Identifier"
+        },
+        "token": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "",
+          "display_name": "Key"
+        }
+      }
+    },
+    "props": {
+      "websiteId": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "You can obtain website ID by navigating to Settings -> Workspace Settings -> Setup & Integrations.",
+        "display_name": "Website ID"
+      }
+    },
+    "sampleData": {},
+    "outputSchema": null
+  },
+  {
+    "piece": "@activepieces/piece-crisp",
+    "version": "0.2.1",
+    "trigger": "new_conversation",
+    "display_name": "New Conversation Created",
+    "description": "Triggers when a new conversation is started.",
+    "strategy": "POLLING",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "identifier": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "",
+          "display_name": "Identifier"
+        },
+        "token": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "",
+          "display_name": "Key"
+        }
+      }
+    },
+    "props": {
+      "websiteId": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "You can obtain website ID by navigating to Settings -> Workspace Settings -> Setup & Integrations.",
+        "display_name": "Website ID"
+      }
+    },
+    "sampleData": {},
+    "outputSchema": null
+  },
+  {
     "piece": "@activepieces/piece-discord",
     "version": "0.7.2",
     "trigger": "new_member",
@@ -8161,6 +8237,110 @@
       "longitude": null,
       "target_type": "list",
       "target_id": "RB89mt"
+    },
+    "outputSchema": null
+  },
+  {
+    "piece": "@activepieces/piece-mailgun",
+    "version": "0.1.1",
+    "trigger": "bulk_bounce_threshold_exceeded",
+    "display_name": "Bulk Bounce Threshold Exceeded",
+    "description": "Triggers once when too many emails bounce within a set time period. Useful for catching spam attacks or deliverability problems early.",
+    "strategy": "POLLING",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "api_key": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "Your Mailgun private API key (starts with `key-`)",
+          "display_name": "API Key"
+        },
+        "region": {
+          "type": "STATIC_DROPDOWN",
+          "required": true,
+          "description": "Select the region your Mailgun account is in. Most accounts use US.",
+          "display_name": "Region",
+          "default": "us",
+          "options": [
+            {
+              "label": "US",
+              "value": "us"
+            },
+            {
+              "label": "EU",
+              "value": "eu"
+            }
+          ]
+        }
+      }
+    },
+    "props": {
+      "domain": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Select the Mailgun domain to use",
+        "display_name": "Domain",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "threshold": {
+        "type": "NUMBER",
+        "required": true,
+        "description": "How many bounced emails within the time window will trigger this.",
+        "display_name": "Threshold",
+        "default": 20
+      },
+      "window_minutes": {
+        "type": "NUMBER",
+        "required": true,
+        "description": "How far back to look for bounces.",
+        "display_name": "Window (minutes)",
+        "default": 60
+      },
+      "severity": {
+        "type": "STATIC_DROPDOWN",
+        "required": true,
+        "description": "Which type of bounces to count.",
+        "display_name": "Bounce Type",
+        "default": "permanent",
+        "options": [
+          {
+            "label": "Permanent (hard bounces)",
+            "value": "permanent"
+          },
+          {
+            "label": "Temporary (soft bounces)",
+            "value": "temporary"
+          },
+          {
+            "label": "All failures",
+            "value": "all"
+          }
+        ]
+      }
+    },
+    "sampleData": {
+      "domain": "mg.example.com",
+      "count": 47,
+      "threshold": 20,
+      "window_minutes": 60,
+      "first_event_at": "2026-04-16T10:00:12.000Z",
+      "last_event_at": "2026-04-16T10:58:43.000Z",
+      "triggered_at": "2026-04-16T11:00:00.000Z",
+      "sample_events": [
+        {
+          "timestamp": 1713261523,
+          "recipient": "fake-bot-1@example.org",
+          "severity": "permanent",
+          "reason": "bounce",
+          "code": 550,
+          "message": "No such user"
+        }
+      ]
     },
     "outputSchema": null
   },

@@ -6,6 +6,7 @@ WORKDIR ${LAMBDA_TASK_ROOT}/runtime/piece-runner
 COPY runtime/piece-runner/package.json runtime/piece-runner/package-lock.json ./
 RUN npm ci --ignore-scripts --omit=dev
 COPY runtime/piece-runner/*.mjs ./
+# BEGIN GENERATED PIECES (sync-pieces.mjs)
 COPY packages/pieces/community/slack/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/slack/package.json
 COPY packages/pieces/community/discord/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/discord/package.json
 COPY packages/pieces/community/google-sheets/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/google-sheets/package.json
@@ -50,6 +51,17 @@ COPY packages/pieces/community/whatsapp/package.json ${LAMBDA_TASK_ROOT}/package
 COPY packages/pieces/community/woocommerce/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/woocommerce/package.json
 COPY packages/pieces/community/cal-com/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/cal-com/package.json
 COPY packages/pieces/community/coda/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/coda/package.json
+COPY packages/pieces/community/apollo/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/apollo/package.json
+COPY packages/pieces/community/close/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/close/package.json
+COPY packages/pieces/community/salesloft/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/salesloft/package.json
+COPY packages/pieces/community/pandadoc/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/pandadoc/package.json
+COPY packages/pieces/community/aircall/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/aircall/package.json
+COPY packages/pieces/community/crisp/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/crisp/package.json
+COPY packages/pieces/community/postmark/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/postmark/package.json
+COPY packages/pieces/community/mailgun/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/mailgun/package.json
+COPY packages/pieces/community/firecrawl/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/firecrawl/package.json
+COPY packages/pieces/community/tally/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/tally/package.json
+# END GENERATED PIECES (sync-pieces.mjs)
 RUN npm run check-versions \
   && rm -rf /var/lang/lib/node_modules/npm /var/lang/lib/node_modules/corepack /var/lang/bin/npm /var/lang/bin/npx /var/lang/bin/corepack /var/runtime/node_modules/@aws-sdk /usr/local/bin/aws-lambda-rie
 

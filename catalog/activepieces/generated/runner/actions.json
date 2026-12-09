@@ -21173,5 +21173,6444 @@
         "default": true
       }
     }
+  },
+  {
+    "piece": "@activepieces/piece-apollo",
+    "version": "0.2.1",
+    "action": "matchPerson",
+    "id": "match_person",
+    "display_name": "Match Person",
+    "description": "Enrich a persons details using their email address",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "email": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": " The email address of the person to be matched",
+        "display_name": "Email"
+      },
+      "cacheResponse": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Store the response in the project store for future use.",
+        "display_name": "Cache Response",
+        "default": true
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-apollo",
+    "version": "0.2.1",
+    "action": "enrichCompany",
+    "id": "enrich_company",
+    "display_name": "Enrich Company",
+    "description": "",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "domain": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "",
+        "display_name": "Domain"
+      },
+      "cacheResponse": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Store the response in the project store for future use.",
+        "display_name": "Cache Response",
+        "default": true
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-apollo",
+    "version": "0.2.1",
+    "action": "newsArticlesSearch",
+    "id": "news_articles_search",
+    "display_name": "News Articles Search",
+    "description": "Search for news articles related to companies in the Apollo database",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "organization_ids": {
+        "type": "ARRAY",
+        "required": true,
+        "description": "The Apollo IDs for the companies you want to include in your search results. To find IDs, call the Organization Search endpoint.",
+        "display_name": "Organization IDs"
+      },
+      "categories": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Filter your search to include only certain categories or sub-categories of news (e.g., hires, investment, contract)",
+        "display_name": "Categories"
+      },
+      "published_at_min": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Lower bound of the date range (YYYY-MM-DD format)",
+        "display_name": "Published Date Min"
+      },
+      "published_at_max": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Upper bound of the date range (YYYY-MM-DD format)",
+        "display_name": "Published Date Max"
+      },
+      "cacheResponse": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Store the response in the project store for future use.",
+        "display_name": "Cache Response",
+        "default": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-apollo",
+    "version": "0.2.1",
+    "action": "organizationJobPostings",
+    "id": "organization_job_postings",
+    "display_name": "Organization Job Postings",
+    "description": "Retrieve current job postings for a company to identify growing headcount areas",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "organization_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The Apollo ID of the organization to get job postings for",
+        "display_name": "Organization ID"
+      },
+      "cacheResponse": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Store the response in the project store for future use.",
+        "display_name": "Cache Response",
+        "default": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-apollo",
+    "version": "0.2.1",
+    "action": "organizationSearch",
+    "id": "organization_search",
+    "display_name": "Organization Search",
+    "description": "Search for companies in the Apollo database with various filters",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "q_organization_name": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Search by organization name",
+        "display_name": "Organization Name"
+      },
+      "organization_locations": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Filter by locations (e.g., texas, tokyo)",
+        "display_name": "Organization Locations"
+      },
+      "organization_not_locations": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Exclude specific locations (e.g., minnesota)",
+        "display_name": "Exclude Locations"
+      },
+      "organization_num_employees_ranges": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Filter by employee count ranges (e.g., \"1,10\", \"250,500\")",
+        "display_name": "Employee Count Ranges"
+      },
+      "organization_ids": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Filter by specific organization IDs",
+        "display_name": "Organization IDs"
+      },
+      "q_organization_domains": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Filter by organization domains",
+        "display_name": "Domains"
+      },
+      "organization_industry_tag_ids": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Filter by industry tag IDs",
+        "display_name": "Industry Tag IDs"
+      },
+      "cacheResponse": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Store the response in the project store for future use.",
+        "display_name": "Cache Response",
+        "default": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-apollo",
+    "version": "0.2.1",
+    "action": "peopleSearch",
+    "id": "people_search",
+    "display_name": "People Search",
+    "description": "Search for people in the Apollo database (does not return email/phone, use enrichment for that)",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "q_keywords": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Search keywords for people",
+        "display_name": "Keywords"
+      },
+      "person_titles": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Filter by job titles (e.g., \"CEO\", \"Sales Manager\")",
+        "display_name": "Person Titles"
+      },
+      "person_locations": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Filter by person locations",
+        "display_name": "Person Locations"
+      },
+      "person_seniorities": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Filter by seniority levels (e.g., \"senior\", \"manager\", \"director\")",
+        "display_name": "Person Seniorities"
+      },
+      "organization_ids": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Filter by specific organization IDs",
+        "display_name": "Organization IDs"
+      },
+      "organization_num_employees_ranges": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Filter by organization employee count ranges (e.g., \"1,10\", \"250,500\")",
+        "display_name": "Organization Employee Ranges"
+      },
+      "q_organization_domains": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Filter by organization domains",
+        "display_name": "Organization Domains"
+      },
+      "organization_locations": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Filter by organization locations",
+        "display_name": "Organization Locations"
+      },
+      "cacheResponse": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Store the response in the project store for future use.",
+        "display_name": "Cache Response",
+        "default": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-close",
+    "version": "0.2.1",
+    "action": "create_lead",
+    "id": "create_lead",
+    "display_name": "Create Lead",
+    "description": "Creates a new lead.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "name": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The name of the lead/company.",
+        "display_name": "Lead Name"
+      },
+      "url": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "URL"
+      },
+      "description": {
+        "type": "LONG_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Description"
+      },
+      "contacts": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Array of contact details for this lead",
+        "display_name": "Contacts",
+        "properties": {
+          "name": {
+            "type": "SHORT_TEXT",
+            "required": true,
+            "description": "",
+            "display_name": "Contact Name"
+          },
+          "title": {
+            "type": "SHORT_TEXT",
+            "required": false,
+            "description": "",
+            "display_name": "Contact Title"
+          },
+          "officePhone": {
+            "type": "SHORT_TEXT",
+            "required": false,
+            "description": "",
+            "display_name": "Contact Office Phone"
+          },
+          "mobilePhone": {
+            "type": "SHORT_TEXT",
+            "required": false,
+            "description": "",
+            "display_name": "Contact Mobile Phone"
+          },
+          "homePhone": {
+            "type": "SHORT_TEXT",
+            "required": false,
+            "description": "",
+            "display_name": "Contact Home Phone"
+          },
+          "directPhone": {
+            "type": "SHORT_TEXT",
+            "required": false,
+            "description": "",
+            "display_name": "Contact Direct Phone"
+          },
+          "faxPhone": {
+            "type": "SHORT_TEXT",
+            "required": false,
+            "description": "",
+            "display_name": "Contact Fax Phone"
+          },
+          "otherPhone": {
+            "type": "SHORT_TEXT",
+            "required": false,
+            "description": "",
+            "display_name": "Contact Other Phone"
+          },
+          "officeEmail": {
+            "type": "SHORT_TEXT",
+            "required": false,
+            "description": "",
+            "display_name": "Contact Office Email"
+          },
+          "homeEmail": {
+            "type": "SHORT_TEXT",
+            "required": false,
+            "description": "",
+            "display_name": "Contact Home Email"
+          },
+          "directEmail": {
+            "type": "SHORT_TEXT",
+            "required": false,
+            "description": "",
+            "display_name": "Contact Direct Email"
+          },
+          "otherEmail": {
+            "type": "SHORT_TEXT",
+            "required": false,
+            "description": "",
+            "display_name": "Contact Other Email"
+          },
+          "url": {
+            "type": "SHORT_TEXT",
+            "required": false,
+            "description": "",
+            "display_name": "Contact URL"
+          }
+        }
+      },
+      "statusId": {
+        "type": "DROPDOWN",
+        "required": false,
+        "description": "",
+        "display_name": "Status",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "customFields": {
+        "type": "DYNAMIC",
+        "required": false,
+        "description": "",
+        "display_name": "Custom Fields",
+        "refreshers": []
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-close",
+    "version": "0.2.1",
+    "action": "create_contact",
+    "id": "create_contact",
+    "display_name": "Create Contact",
+    "description": "Creates a new contact.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "lead_id": {
+        "type": "DROPDOWN",
+        "required": false,
+        "description": "",
+        "display_name": "Lead",
+        "refreshers": [
+          "auth"
+        ],
+        "refresh_on_search": false
+      },
+      "name": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "",
+        "display_name": "Name"
+      },
+      "title": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Title"
+      },
+      "officePhone": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Office Phone"
+      },
+      "mobilePhone": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Mobile Phone"
+      },
+      "homePhone": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Home Phone"
+      },
+      "directPhone": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Direct Phone"
+      },
+      "faxPhone": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Fax Phone"
+      },
+      "otherPhone": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Other Phone"
+      },
+      "officeEmail": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Office Email"
+      },
+      "homeEmail": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Home Email"
+      },
+      "directEmail": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Direct Email"
+      },
+      "otherEmail": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Other Email"
+      },
+      "url": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "URL"
+      },
+      "customFields": {
+        "type": "DYNAMIC",
+        "required": false,
+        "description": "",
+        "display_name": "Custom Fields",
+        "refreshers": []
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-close",
+    "version": "0.2.1",
+    "action": "find_lead",
+    "id": "find_lead",
+    "display_name": "Find Lead",
+    "description": "Search for leads with advanced filtering options",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "search_type": {
+        "type": "STATIC_DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Search Type",
+        "options": [
+          {
+            "label": "By Name",
+            "value": "name"
+          },
+          {
+            "label": "By Contact Email",
+            "value": "contact_email"
+          },
+          {
+            "label": "By Status",
+            "value": "status"
+          }
+        ]
+      },
+      "search_query": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "",
+        "display_name": "Search Query"
+      },
+      "match_type": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "",
+        "display_name": "Match Type",
+        "default": "contains",
+        "options": [
+          {
+            "label": "Contains",
+            "value": "contains"
+          },
+          {
+            "label": "Exact Match",
+            "value": "exact"
+          },
+          {
+            "label": "Starts With",
+            "value": "starts"
+          },
+          {
+            "label": "Ends With",
+            "value": "ends"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-close",
+    "version": "0.2.1",
+    "action": "create_opportunity",
+    "id": "create_opportunity",
+    "display_name": "Create Opportunity",
+    "description": "Create a new opportunity.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "lead_id": {
+        "type": "DROPDOWN",
+        "required": false,
+        "description": "",
+        "display_name": "Lead",
+        "refreshers": [
+          "auth"
+        ],
+        "refresh_on_search": false
+      },
+      "status_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Status",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "name": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "A descriptive name for the opportunity.",
+        "display_name": "Opportunity Name"
+      },
+      "note": {
+        "type": "LONG_TEXT",
+        "required": false,
+        "description": "Additional details about the opportunity.",
+        "display_name": "Notes"
+      },
+      "confidence": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "The probability of winning this opportunity (0-100).",
+        "display_name": "Confidence %"
+      },
+      "value": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "",
+        "display_name": "Value"
+      },
+      "value_period": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "The period for the opportunity value.",
+        "display_name": "Value Period",
+        "default": "one_time",
+        "options": [
+          {
+            "label": "One-Time",
+            "value": "one_time"
+          },
+          {
+            "label": "Monthly",
+            "value": "monthly"
+          },
+          {
+            "label": "Annual",
+            "value": "annual"
+          }
+        ]
+      },
+      "contact_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "The ID of the contact associated with this opportunity.",
+        "display_name": "Contact ID"
+      },
+      "user_id": {
+        "type": "DROPDOWN",
+        "required": false,
+        "description": "",
+        "display_name": "User",
+        "refreshers": [
+          "auth"
+        ],
+        "refresh_on_search": false
+      },
+      "custom_fields": {
+        "type": "DYNAMIC",
+        "required": false,
+        "description": "",
+        "display_name": "Custom Fields",
+        "refreshers": []
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-close",
+    "version": "0.2.1",
+    "action": "find_contact",
+    "id": "find_contact",
+    "display_name": "Find Contact",
+    "description": "Search for contacts by name, email, or other criteria with advanced filtering",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "search_type": {
+        "type": "STATIC_DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Search Type",
+        "options": [
+          {
+            "label": "By Name",
+            "value": "name"
+          },
+          {
+            "label": "By Email",
+            "value": "email"
+          },
+          {
+            "label": "By Phone",
+            "value": "phone"
+          },
+          {
+            "label": "By Lead ID",
+            "value": "lead_id"
+          }
+        ]
+      },
+      "search_query": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "",
+        "display_name": "Search Query"
+      },
+      "match_type": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "",
+        "display_name": "Match Type",
+        "default": "contains",
+        "options": [
+          {
+            "label": "Contains",
+            "value": "contains"
+          },
+          {
+            "label": "Exact Match",
+            "value": "exact"
+          },
+          {
+            "label": "Starts With",
+            "value": "starts"
+          },
+          {
+            "label": "Ends With",
+            "value": "ends"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-salesloft",
+    "version": "0.1.0",
+    "action": "create_person",
+    "id": "create_person",
+    "display_name": "Create Person",
+    "description": "Create a new person in Salesloft.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "email_address": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Primary email address. Either this or Phone + Last Name is required.",
+        "display_name": "Email Address"
+      },
+      "first_name": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "First Name"
+      },
+      "last_name": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Last Name"
+      },
+      "phone": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Phone number. Required along with Last Name when Email Address is not provided.",
+        "display_name": "Phone"
+      },
+      "title": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Job Title"
+      },
+      "company_name": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Company Name"
+      },
+      "city": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "City"
+      },
+      "state": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "State"
+      },
+      "country": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Country"
+      },
+      "linkedin_url": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "LinkedIn URL"
+      },
+      "account_id": {
+        "type": "DROPDOWN",
+        "required": false,
+        "description": "Salesloft account to associate with this person.",
+        "display_name": "Account",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "owner_id": {
+        "type": "DROPDOWN",
+        "required": false,
+        "description": "Salesloft user who will own this resource. Defaults to the authenticated user if not provided.",
+        "display_name": "User (Owner)",
+        "refreshers": [],
+        "refresh_on_search": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-salesloft",
+    "version": "0.1.0",
+    "action": "update_person",
+    "id": "update_person",
+    "display_name": "Update Person",
+    "description": "Update an existing person in Salesloft.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "person_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Person",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "email_address": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Email Address"
+      },
+      "first_name": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "First Name"
+      },
+      "last_name": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Last Name"
+      },
+      "phone": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Phone"
+      },
+      "title": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Job Title"
+      },
+      "company_name": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Company Name"
+      },
+      "city": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "City"
+      },
+      "state": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "State"
+      },
+      "country": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Country"
+      },
+      "linkedin_url": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "LinkedIn URL"
+      },
+      "account_id": {
+        "type": "DROPDOWN",
+        "required": false,
+        "description": "Salesloft account to associate with this person.",
+        "display_name": "Account",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "owner_id": {
+        "type": "DROPDOWN",
+        "required": false,
+        "description": "Salesloft user who will own this resource. Defaults to the authenticated user if not provided.",
+        "display_name": "User (Owner)",
+        "refreshers": [],
+        "refresh_on_search": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-salesloft",
+    "version": "0.1.0",
+    "action": "get_person",
+    "id": "get_person",
+    "display_name": "Get Person",
+    "description": "Fetch a single person by ID from Salesloft.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "person_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Person",
+        "refreshers": [],
+        "refresh_on_search": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-salesloft",
+    "version": "0.1.0",
+    "action": "list_people",
+    "id": "list_people",
+    "display_name": "List People",
+    "description": "Fetch a paginated list of people from Salesloft.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "email_addresses": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "An email address to filter results by. Returns only people matching this email.",
+        "display_name": "Filter by Email Address"
+      },
+      "per_page": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Number of results per page (max 100).",
+        "display_name": "Results Per Page",
+        "default": 25
+      },
+      "page": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Page number (1-indexed).",
+        "display_name": "Page",
+        "default": 1
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-salesloft",
+    "version": "0.1.0",
+    "action": "create_cadence_membership",
+    "id": "create_cadence_membership",
+    "display_name": "Add Person to Cadence",
+    "description": "Add a person to a cadence. The person and cadence must be visible to the authenticated user.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "person_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Person",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "cadence_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Cadence",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "user_id": {
+        "type": "DROPDOWN",
+        "required": false,
+        "description": "Salesloft user who will own this resource. Defaults to the authenticated user if not provided.",
+        "display_name": "User (Owner)",
+        "refreshers": [],
+        "refresh_on_search": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-salesloft",
+    "version": "0.1.0",
+    "action": "list_cadences",
+    "id": "list_cadences",
+    "display_name": "List Cadences",
+    "description": "Fetch a paginated list of cadences from Salesloft.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "per_page": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Number of results per page (max 100).",
+        "display_name": "Results Per Page",
+        "default": 25
+      },
+      "page": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Page number (1-indexed).",
+        "display_name": "Page",
+        "default": 1
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-salesloft",
+    "version": "0.1.0",
+    "action": "create_note",
+    "id": "create_note",
+    "display_name": "Create Note",
+    "description": "Create a note associated with a person or account in Salesloft.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "content": {
+        "type": "LONG_TEXT",
+        "required": true,
+        "description": "The body content of the note.",
+        "display_name": "Content"
+      },
+      "associated_type": {
+        "type": "STATIC_DROPDOWN",
+        "required": true,
+        "description": "Whether this note is linked to a person or an account.",
+        "display_name": "Associated Record Type",
+        "options": [
+          {
+            "label": "Person",
+            "value": "person"
+          },
+          {
+            "label": "Account",
+            "value": "account"
+          }
+        ]
+      },
+      "associated_id": {
+        "type": "NUMBER",
+        "required": true,
+        "description": "The numeric ID of the person or account to attach this note to.",
+        "display_name": "Associated Record ID"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-pandadoc",
+    "version": "0.2.1",
+    "action": "createDocumentFromTemplate",
+    "id": "create_document_from_template",
+    "display_name": "Create Document from Template",
+    "description": "Creates a document from a PandaDoc Template.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "template_uuid": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Select a template from your PandaDoc workspace",
+        "display_name": "Template",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "name": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Name the document you are creating",
+        "display_name": "Document Name"
+      },
+      "recipients": {
+        "type": "ARRAY",
+        "required": true,
+        "description": "List of recipients to whom the document will be sent",
+        "display_name": "Recipients",
+        "properties": {
+          "email": {
+            "type": "SHORT_TEXT",
+            "required": false,
+            "description": "Recipient email address",
+            "display_name": "Email"
+          },
+          "phone": {
+            "type": "SHORT_TEXT",
+            "required": false,
+            "description": "Recipient phone number",
+            "display_name": "Phone"
+          },
+          "first_name": {
+            "type": "SHORT_TEXT",
+            "required": false,
+            "description": "",
+            "display_name": "First Name"
+          },
+          "last_name": {
+            "type": "SHORT_TEXT",
+            "required": false,
+            "description": "",
+            "display_name": "Last Name"
+          },
+          "role": {
+            "type": "STATIC_DROPDOWN",
+            "required": false,
+            "description": "Select a common recipient role or choose \"Other\" to enter a custom role",
+            "display_name": "Recipient Role",
+            "options": [
+              {
+                "label": "Client",
+                "value": "Client"
+              },
+              {
+                "label": "Customer",
+                "value": "Customer"
+              },
+              {
+                "label": "Signer",
+                "value": "Signer"
+              },
+              {
+                "label": "Approver",
+                "value": "Approver"
+              },
+              {
+                "label": "Reviewer",
+                "value": "Reviewer"
+              },
+              {
+                "label": "Witness",
+                "value": "Witness"
+              },
+              {
+                "label": "Notary",
+                "value": "Notary"
+              },
+              {
+                "label": "Vendor",
+                "value": "Vendor"
+              },
+              {
+                "label": "Supplier",
+                "value": "Supplier"
+              },
+              {
+                "label": "Contractor",
+                "value": "Contractor"
+              },
+              {
+                "label": "Partner",
+                "value": "Partner"
+              },
+              {
+                "label": "Consultant",
+                "value": "Consultant"
+              },
+              {
+                "label": "Legal Counsel",
+                "value": "Legal Counsel"
+              },
+              {
+                "label": "Manager",
+                "value": "Manager"
+              },
+              {
+                "label": "Employee",
+                "value": "Employee"
+              },
+              {
+                "label": "HR Representative",
+                "value": "HR Representative"
+              },
+              {
+                "label": "Finance Team",
+                "value": "Finance Team"
+              },
+              {
+                "label": "Executive",
+                "value": "Executive"
+              },
+              {
+                "label": "Board Member",
+                "value": "Board Member"
+              },
+              {
+                "label": "Stakeholder",
+                "value": "Stakeholder"
+              },
+              {
+                "label": "Other (Enter Custom)",
+                "value": "custom"
+              }
+            ]
+          },
+          "custom_role": {
+            "type": "SHORT_TEXT",
+            "required": false,
+            "description": "Enter a custom recipient role (only used if \"Other\" is selected above)",
+            "display_name": "Custom Recipient Role"
+          },
+          "signing_order": {
+            "type": "NUMBER",
+            "required": false,
+            "description": "Set a signing order for recipient",
+            "display_name": "Signing Order"
+          }
+        }
+      },
+      "fields": {
+        "type": "DYNAMIC",
+        "required": false,
+        "description": "",
+        "display_name": "Template Fields",
+        "refreshers": [
+          "template_uuid"
+        ]
+      },
+      "tokens": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Pass values for the variables in the template",
+        "display_name": "Variables/Tokens",
+        "properties": {
+          "name": {
+            "type": "SHORT_TEXT",
+            "required": true,
+            "description": "",
+            "display_name": "Variable Name"
+          },
+          "value": {
+            "type": "SHORT_TEXT",
+            "required": true,
+            "description": "",
+            "display_name": "Variable Value"
+          }
+        }
+      },
+      "folder_uuid": {
+        "type": "DROPDOWN",
+        "required": false,
+        "description": "Select a folder from your PandaDoc workspace",
+        "display_name": "Folder",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "tags": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Tag the document for filtering and organization",
+        "display_name": "Tags",
+        "properties": {
+          "tag": {
+            "type": "STATIC_DROPDOWN",
+            "required": false,
+            "description": "Select a common tag or choose \"Custom\" to enter your own",
+            "display_name": "Tag",
+            "options": [
+              {
+                "label": "contract",
+                "value": "contract"
+              },
+              {
+                "label": "proposal",
+                "value": "proposal"
+              },
+              {
+                "label": "quote",
+                "value": "quote"
+              },
+              {
+                "label": "invoice",
+                "value": "invoice"
+              },
+              {
+                "label": "agreement",
+                "value": "agreement"
+              },
+              {
+                "label": "nda",
+                "value": "nda"
+              },
+              {
+                "label": "employment",
+                "value": "employment"
+              },
+              {
+                "label": "vendor",
+                "value": "vendor"
+              },
+              {
+                "label": "client",
+                "value": "client"
+              },
+              {
+                "label": "urgent",
+                "value": "urgent"
+              },
+              {
+                "label": "priority",
+                "value": "priority"
+              },
+              {
+                "label": "review",
+                "value": "review"
+              },
+              {
+                "label": "approval",
+                "value": "approval"
+              },
+              {
+                "label": "legal",
+                "value": "legal"
+              },
+              {
+                "label": "finance",
+                "value": "finance"
+              },
+              {
+                "label": "hr",
+                "value": "hr"
+              },
+              {
+                "label": "sales",
+                "value": "sales"
+              },
+              {
+                "label": "marketing",
+                "value": "marketing"
+              },
+              {
+                "label": "template",
+                "value": "template"
+              },
+              {
+                "label": "final",
+                "value": "final"
+              },
+              {
+                "label": "draft",
+                "value": "draft"
+              },
+              {
+                "label": "Custom (Enter Your Own)",
+                "value": "custom"
+              }
+            ]
+          },
+          "custom_tag": {
+            "type": "SHORT_TEXT",
+            "required": false,
+            "description": "Enter a custom tag (only used if \"Custom\" is selected above)",
+            "display_name": "Custom Tag"
+          }
+        }
+      },
+      "metadata": {
+        "type": "OBJECT",
+        "required": false,
+        "description": "Additional data in key-value format to associate with document",
+        "display_name": "Metadata"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-pandadoc",
+    "version": "0.2.1",
+    "action": "createAttachment",
+    "id": "create_attachment",
+    "display_name": "Create Attachment",
+    "description": "Adds an attachment to a document.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "document_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Select a document from your PandaDoc workspace",
+        "display_name": "Document",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "source": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "URL link to the file to be attached to the document",
+        "display_name": "File URL"
+      },
+      "name": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Optional name to set for the uploaded file.",
+        "display_name": "Attachment Name"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-pandadoc",
+    "version": "0.2.1",
+    "action": "createOrUpdateContact",
+    "id": "create_or_update_contact",
+    "display_name": "Create or Update Contact",
+    "description": "Creates a new or update an existing contact.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "contact_id": {
+        "type": "DROPDOWN",
+        "required": false,
+        "description": "Select a contact to update. Leave empty to create a new contact.",
+        "display_name": "Contact ID (for Update)",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "email": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "An email address of the contact",
+        "display_name": "Email"
+      },
+      "first_name": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Contact's first name",
+        "display_name": "First Name"
+      },
+      "last_name": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Contact's last name",
+        "display_name": "Last Name"
+      },
+      "company": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Contact's company name",
+        "display_name": "Company"
+      },
+      "job_title": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Select a common job title or choose \"Other\" to enter a custom title",
+        "display_name": "Job Title",
+        "options": [
+          {
+            "label": "CEO / Chief Executive Officer",
+            "value": "CEO"
+          },
+          {
+            "label": "CTO / Chief Technology Officer",
+            "value": "CTO"
+          },
+          {
+            "label": "CFO / Chief Financial Officer",
+            "value": "CFO"
+          },
+          {
+            "label": "COO / Chief Operating Officer",
+            "value": "COO"
+          },
+          {
+            "label": "President",
+            "value": "President"
+          },
+          {
+            "label": "Vice President",
+            "value": "Vice President"
+          },
+          {
+            "label": "Director",
+            "value": "Director"
+          },
+          {
+            "label": "Manager",
+            "value": "Manager"
+          },
+          {
+            "label": "Sales Manager",
+            "value": "Sales Manager"
+          },
+          {
+            "label": "Sales Representative",
+            "value": "Sales Representative"
+          },
+          {
+            "label": "Account Manager",
+            "value": "Account Manager"
+          },
+          {
+            "label": "Business Development Manager",
+            "value": "Business Development Manager"
+          },
+          {
+            "label": "Marketing Manager",
+            "value": "Marketing Manager"
+          },
+          {
+            "label": "Marketing Coordinator",
+            "value": "Marketing Coordinator"
+          },
+          {
+            "label": "Software Engineer",
+            "value": "Software Engineer"
+          },
+          {
+            "label": "Senior Software Engineer",
+            "value": "Senior Software Engineer"
+          },
+          {
+            "label": "Lead Developer",
+            "value": "Lead Developer"
+          },
+          {
+            "label": "DevOps Engineer",
+            "value": "DevOps Engineer"
+          },
+          {
+            "label": "Data Scientist",
+            "value": "Data Scientist"
+          },
+          {
+            "label": "Product Manager",
+            "value": "Product Manager"
+          },
+          {
+            "label": "IT Manager",
+            "value": "IT Manager"
+          },
+          {
+            "label": "Operations Manager",
+            "value": "Operations Manager"
+          },
+          {
+            "label": "Project Manager",
+            "value": "Project Manager"
+          },
+          {
+            "label": "Program Manager",
+            "value": "Program Manager"
+          },
+          {
+            "label": "Business Analyst",
+            "value": "Business Analyst"
+          },
+          {
+            "label": "Consultant",
+            "value": "Consultant"
+          },
+          {
+            "label": "Accountant",
+            "value": "Accountant"
+          },
+          {
+            "label": "Financial Analyst",
+            "value": "Financial Analyst"
+          },
+          {
+            "label": "Legal Counsel",
+            "value": "Legal Counsel"
+          },
+          {
+            "label": "Compliance Officer",
+            "value": "Compliance Officer"
+          },
+          {
+            "label": "HR Manager",
+            "value": "HR Manager"
+          },
+          {
+            "label": "HR Coordinator",
+            "value": "HR Coordinator"
+          },
+          {
+            "label": "Office Manager",
+            "value": "Office Manager"
+          },
+          {
+            "label": "Administrative Assistant",
+            "value": "Administrative Assistant"
+          },
+          {
+            "label": "Executive Assistant",
+            "value": "Executive Assistant"
+          },
+          {
+            "label": "Other (Enter Custom)",
+            "value": "custom"
+          }
+        ]
+      },
+      "custom_job_title": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Enter a custom job title (only used if \"Other\" is selected above)",
+        "display_name": "Custom Job Title"
+      },
+      "industry": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Select an industry or choose \"Other\" to enter a custom industry",
+        "display_name": "Industry",
+        "options": [
+          {
+            "label": "Technology",
+            "value": "Technology"
+          },
+          {
+            "label": "Software",
+            "value": "Software"
+          },
+          {
+            "label": "Financial Services",
+            "value": "Financial Services"
+          },
+          {
+            "label": "Healthcare",
+            "value": "Healthcare"
+          },
+          {
+            "label": "Manufacturing",
+            "value": "Manufacturing"
+          },
+          {
+            "label": "Retail",
+            "value": "Retail"
+          },
+          {
+            "label": "E-commerce",
+            "value": "E-commerce"
+          },
+          {
+            "label": "Education",
+            "value": "Education"
+          },
+          {
+            "label": "Consulting",
+            "value": "Consulting"
+          },
+          {
+            "label": "Real Estate",
+            "value": "Real Estate"
+          },
+          {
+            "label": "Construction",
+            "value": "Construction"
+          },
+          {
+            "label": "Legal Services",
+            "value": "Legal Services"
+          },
+          {
+            "label": "Marketing & Advertising",
+            "value": "Marketing & Advertising"
+          },
+          {
+            "label": "Media & Entertainment",
+            "value": "Media & Entertainment"
+          },
+          {
+            "label": "Telecommunications",
+            "value": "Telecommunications"
+          },
+          {
+            "label": "Transportation & Logistics",
+            "value": "Transportation & Logistics"
+          },
+          {
+            "label": "Energy & Utilities",
+            "value": "Energy & Utilities"
+          },
+          {
+            "label": "Automotive",
+            "value": "Automotive"
+          },
+          {
+            "label": "Aerospace & Defense",
+            "value": "Aerospace & Defense"
+          },
+          {
+            "label": "Pharmaceuticals",
+            "value": "Pharmaceuticals"
+          },
+          {
+            "label": "Biotechnology",
+            "value": "Biotechnology"
+          },
+          {
+            "label": "Insurance",
+            "value": "Insurance"
+          },
+          {
+            "label": "Banking",
+            "value": "Banking"
+          },
+          {
+            "label": "Investment",
+            "value": "Investment"
+          },
+          {
+            "label": "Non-Profit",
+            "value": "Non-Profit"
+          },
+          {
+            "label": "Government",
+            "value": "Government"
+          },
+          {
+            "label": "Agriculture",
+            "value": "Agriculture"
+          },
+          {
+            "label": "Food & Beverage",
+            "value": "Food & Beverage"
+          },
+          {
+            "label": "Hospitality & Tourism",
+            "value": "Hospitality & Tourism"
+          },
+          {
+            "label": "Sports & Recreation",
+            "value": "Sports & Recreation"
+          },
+          {
+            "label": "Other (Enter Custom)",
+            "value": "custom"
+          }
+        ]
+      },
+      "custom_industry": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Enter a custom industry (only used if \"Other\" is selected above)",
+        "display_name": "Custom Industry"
+      },
+      "phone": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "A phone number",
+        "display_name": "Phone"
+      },
+      "country": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Select a country or choose \"Other\" to enter a custom country",
+        "display_name": "Country",
+        "options": [
+          {
+            "label": "United States",
+            "value": "United States"
+          },
+          {
+            "label": "Canada",
+            "value": "Canada"
+          },
+          {
+            "label": "United Kingdom",
+            "value": "United Kingdom"
+          },
+          {
+            "label": "Australia",
+            "value": "Australia"
+          },
+          {
+            "label": "Germany",
+            "value": "Germany"
+          },
+          {
+            "label": "France",
+            "value": "France"
+          },
+          {
+            "label": "Spain",
+            "value": "Spain"
+          },
+          {
+            "label": "Italy",
+            "value": "Italy"
+          },
+          {
+            "label": "Netherlands",
+            "value": "Netherlands"
+          },
+          {
+            "label": "Sweden",
+            "value": "Sweden"
+          },
+          {
+            "label": "Norway",
+            "value": "Norway"
+          },
+          {
+            "label": "Denmark",
+            "value": "Denmark"
+          },
+          {
+            "label": "Finland",
+            "value": "Finland"
+          },
+          {
+            "label": "Brazil",
+            "value": "Brazil"
+          },
+          {
+            "label": "Mexico",
+            "value": "Mexico"
+          },
+          {
+            "label": "Japan",
+            "value": "Japan"
+          },
+          {
+            "label": "South Korea",
+            "value": "South Korea"
+          },
+          {
+            "label": "China",
+            "value": "China"
+          },
+          {
+            "label": "India",
+            "value": "India"
+          },
+          {
+            "label": "Singapore",
+            "value": "Singapore"
+          },
+          {
+            "label": "Switzerland",
+            "value": "Switzerland"
+          },
+          {
+            "label": "Austria",
+            "value": "Austria"
+          },
+          {
+            "label": "Belgium",
+            "value": "Belgium"
+          },
+          {
+            "label": "Poland",
+            "value": "Poland"
+          },
+          {
+            "label": "Ireland",
+            "value": "Ireland"
+          },
+          {
+            "label": "New Zealand",
+            "value": "New Zealand"
+          },
+          {
+            "label": "South Africa",
+            "value": "South Africa"
+          },
+          {
+            "label": "Argentina",
+            "value": "Argentina"
+          },
+          {
+            "label": "Chile",
+            "value": "Chile"
+          },
+          {
+            "label": "Other (Enter Custom)",
+            "value": "custom"
+          }
+        ]
+      },
+      "custom_country": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Enter your country name (only used if \"Other\" is selected above)",
+        "display_name": "Custom Country"
+      },
+      "state": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Select a state/province or choose \"Other\" to enter a custom value",
+        "display_name": "State/Province",
+        "options": [
+          {
+            "label": "Alabama (US)",
+            "value": "Alabama"
+          },
+          {
+            "label": "Alaska (US)",
+            "value": "Alaska"
+          },
+          {
+            "label": "Arizona (US)",
+            "value": "Arizona"
+          },
+          {
+            "label": "Arkansas (US)",
+            "value": "Arkansas"
+          },
+          {
+            "label": "California (US)",
+            "value": "California"
+          },
+          {
+            "label": "Colorado (US)",
+            "value": "Colorado"
+          },
+          {
+            "label": "Connecticut (US)",
+            "value": "Connecticut"
+          },
+          {
+            "label": "Delaware (US)",
+            "value": "Delaware"
+          },
+          {
+            "label": "Florida (US)",
+            "value": "Florida"
+          },
+          {
+            "label": "Georgia (US)",
+            "value": "Georgia"
+          },
+          {
+            "label": "Hawaii (US)",
+            "value": "Hawaii"
+          },
+          {
+            "label": "Idaho (US)",
+            "value": "Idaho"
+          },
+          {
+            "label": "Illinois (US)",
+            "value": "Illinois"
+          },
+          {
+            "label": "Indiana (US)",
+            "value": "Indiana"
+          },
+          {
+            "label": "Iowa (US)",
+            "value": "Iowa"
+          },
+          {
+            "label": "Kansas (US)",
+            "value": "Kansas"
+          },
+          {
+            "label": "Kentucky (US)",
+            "value": "Kentucky"
+          },
+          {
+            "label": "Louisiana (US)",
+            "value": "Louisiana"
+          },
+          {
+            "label": "Maine (US)",
+            "value": "Maine"
+          },
+          {
+            "label": "Maryland (US)",
+            "value": "Maryland"
+          },
+          {
+            "label": "Massachusetts (US)",
+            "value": "Massachusetts"
+          },
+          {
+            "label": "Michigan (US)",
+            "value": "Michigan"
+          },
+          {
+            "label": "Minnesota (US)",
+            "value": "Minnesota"
+          },
+          {
+            "label": "Mississippi (US)",
+            "value": "Mississippi"
+          },
+          {
+            "label": "Missouri (US)",
+            "value": "Missouri"
+          },
+          {
+            "label": "Montana (US)",
+            "value": "Montana"
+          },
+          {
+            "label": "Nebraska (US)",
+            "value": "Nebraska"
+          },
+          {
+            "label": "Nevada (US)",
+            "value": "Nevada"
+          },
+          {
+            "label": "New Hampshire (US)",
+            "value": "New Hampshire"
+          },
+          {
+            "label": "New Jersey (US)",
+            "value": "New Jersey"
+          },
+          {
+            "label": "New Mexico (US)",
+            "value": "New Mexico"
+          },
+          {
+            "label": "New York (US)",
+            "value": "New York"
+          },
+          {
+            "label": "North Carolina (US)",
+            "value": "North Carolina"
+          },
+          {
+            "label": "North Dakota (US)",
+            "value": "North Dakota"
+          },
+          {
+            "label": "Ohio (US)",
+            "value": "Ohio"
+          },
+          {
+            "label": "Oklahoma (US)",
+            "value": "Oklahoma"
+          },
+          {
+            "label": "Oregon (US)",
+            "value": "Oregon"
+          },
+          {
+            "label": "Pennsylvania (US)",
+            "value": "Pennsylvania"
+          },
+          {
+            "label": "Rhode Island (US)",
+            "value": "Rhode Island"
+          },
+          {
+            "label": "South Carolina (US)",
+            "value": "South Carolina"
+          },
+          {
+            "label": "South Dakota (US)",
+            "value": "South Dakota"
+          },
+          {
+            "label": "Tennessee (US)",
+            "value": "Tennessee"
+          },
+          {
+            "label": "Texas (US)",
+            "value": "Texas"
+          },
+          {
+            "label": "Utah (US)",
+            "value": "Utah"
+          },
+          {
+            "label": "Vermont (US)",
+            "value": "Vermont"
+          },
+          {
+            "label": "Virginia (US)",
+            "value": "Virginia"
+          },
+          {
+            "label": "Washington (US)",
+            "value": "Washington"
+          },
+          {
+            "label": "West Virginia (US)",
+            "value": "West Virginia"
+          },
+          {
+            "label": "Wisconsin (US)",
+            "value": "Wisconsin"
+          },
+          {
+            "label": "Wyoming (US)",
+            "value": "Wyoming"
+          },
+          {
+            "label": "Alberta (CA)",
+            "value": "Alberta"
+          },
+          {
+            "label": "British Columbia (CA)",
+            "value": "British Columbia"
+          },
+          {
+            "label": "Manitoba (CA)",
+            "value": "Manitoba"
+          },
+          {
+            "label": "New Brunswick (CA)",
+            "value": "New Brunswick"
+          },
+          {
+            "label": "Newfoundland and Labrador (CA)",
+            "value": "Newfoundland and Labrador"
+          },
+          {
+            "label": "Northwest Territories (CA)",
+            "value": "Northwest Territories"
+          },
+          {
+            "label": "Nova Scotia (CA)",
+            "value": "Nova Scotia"
+          },
+          {
+            "label": "Nunavut (CA)",
+            "value": "Nunavut"
+          },
+          {
+            "label": "Ontario (CA)",
+            "value": "Ontario"
+          },
+          {
+            "label": "Prince Edward Island (CA)",
+            "value": "Prince Edward Island"
+          },
+          {
+            "label": "Quebec (CA)",
+            "value": "Quebec"
+          },
+          {
+            "label": "Saskatchewan (CA)",
+            "value": "Saskatchewan"
+          },
+          {
+            "label": "Yukon (CA)",
+            "value": "Yukon"
+          },
+          {
+            "label": "England (UK)",
+            "value": "England"
+          },
+          {
+            "label": "Scotland (UK)",
+            "value": "Scotland"
+          },
+          {
+            "label": "Wales (UK)",
+            "value": "Wales"
+          },
+          {
+            "label": "Northern Ireland (UK)",
+            "value": "Northern Ireland"
+          },
+          {
+            "label": "New South Wales (AU)",
+            "value": "New South Wales"
+          },
+          {
+            "label": "Victoria (AU)",
+            "value": "Victoria"
+          },
+          {
+            "label": "Queensland (AU)",
+            "value": "Queensland"
+          },
+          {
+            "label": "Western Australia (AU)",
+            "value": "Western Australia"
+          },
+          {
+            "label": "South Australia (AU)",
+            "value": "South Australia"
+          },
+          {
+            "label": "Tasmania (AU)",
+            "value": "Tasmania"
+          },
+          {
+            "label": "Other (Enter Custom)",
+            "value": "custom"
+          }
+        ]
+      },
+      "custom_state": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Enter your state/province name (only used if \"Other\" is selected above)",
+        "display_name": "Custom State/Province"
+      },
+      "street_address": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "A street address",
+        "display_name": "Street Address"
+      },
+      "city": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "A city name",
+        "display_name": "City"
+      },
+      "postal_code": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "A postal code",
+        "display_name": "Postal Code"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-pandadoc",
+    "version": "0.2.1",
+    "action": "findDocument",
+    "id": "find_document",
+    "display_name": "Find Document(s)",
+    "description": "Finds documents based various filter.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "q": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Search documents by name or reference number",
+        "display_name": "Search Query"
+      },
+      "id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Search for document by its specific ID",
+        "display_name": "Document ID"
+      },
+      "status": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Filter documents by status",
+        "display_name": "Status",
+        "options": [
+          {
+            "label": "Draft",
+            "value": 0
+          },
+          {
+            "label": "Sent",
+            "value": 1
+          },
+          {
+            "label": "Completed",
+            "value": 2
+          },
+          {
+            "label": "Uploaded",
+            "value": 3
+          },
+          {
+            "label": "Error",
+            "value": 4
+          },
+          {
+            "label": "Viewed",
+            "value": 5
+          },
+          {
+            "label": "Waiting Approval",
+            "value": 6
+          },
+          {
+            "label": "Approved",
+            "value": 7
+          },
+          {
+            "label": "Rejected",
+            "value": 8
+          },
+          {
+            "label": "Waiting Pay",
+            "value": 9
+          },
+          {
+            "label": "Paid",
+            "value": 10
+          },
+          {
+            "label": "Voided",
+            "value": 11
+          },
+          {
+            "label": "Declined",
+            "value": 12
+          },
+          {
+            "label": "External Review",
+            "value": 13
+          }
+        ]
+      },
+      "status__ne": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Exclude documents with this status",
+        "display_name": "Exclude Status",
+        "options": [
+          {
+            "label": "Draft",
+            "value": 0
+          },
+          {
+            "label": "Sent",
+            "value": 1
+          },
+          {
+            "label": "Completed",
+            "value": 2
+          },
+          {
+            "label": "Uploaded",
+            "value": 3
+          },
+          {
+            "label": "Error",
+            "value": 4
+          },
+          {
+            "label": "Viewed",
+            "value": 5
+          },
+          {
+            "label": "Waiting Approval",
+            "value": 6
+          },
+          {
+            "label": "Approved",
+            "value": 7
+          },
+          {
+            "label": "Rejected",
+            "value": 8
+          },
+          {
+            "label": "Waiting Pay",
+            "value": 9
+          },
+          {
+            "label": "Paid",
+            "value": 10
+          },
+          {
+            "label": "Voided",
+            "value": 11
+          },
+          {
+            "label": "Declined",
+            "value": 12
+          },
+          {
+            "label": "External Review",
+            "value": 13
+          }
+        ]
+      },
+      "template_id": {
+        "type": "DROPDOWN",
+        "required": false,
+        "description": "Filter by parent template (cannot be used with Form)",
+        "display_name": "Template",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "form_id": {
+        "type": "DROPDOWN",
+        "required": false,
+        "description": "Select a form from your PandaDoc workspace",
+        "display_name": "Form",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "folder_uuid": {
+        "type": "DROPDOWN",
+        "required": false,
+        "description": "Select a folder from your PandaDoc workspace",
+        "display_name": "Folder",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "contact_id": {
+        "type": "DROPDOWN",
+        "required": false,
+        "description": "Select a contact from your PandaDoc workspace",
+        "display_name": "Contact",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "membership_id": {
+        "type": "DROPDOWN",
+        "required": false,
+        "description": "Select a workspace member",
+        "display_name": "Member",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "tag": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Select a common tag or choose \"Custom\" to enter your own",
+        "display_name": "Tag",
+        "options": [
+          {
+            "label": "contract",
+            "value": "contract"
+          },
+          {
+            "label": "proposal",
+            "value": "proposal"
+          },
+          {
+            "label": "quote",
+            "value": "quote"
+          },
+          {
+            "label": "invoice",
+            "value": "invoice"
+          },
+          {
+            "label": "agreement",
+            "value": "agreement"
+          },
+          {
+            "label": "nda",
+            "value": "nda"
+          },
+          {
+            "label": "employment",
+            "value": "employment"
+          },
+          {
+            "label": "vendor",
+            "value": "vendor"
+          },
+          {
+            "label": "client",
+            "value": "client"
+          },
+          {
+            "label": "urgent",
+            "value": "urgent"
+          },
+          {
+            "label": "priority",
+            "value": "priority"
+          },
+          {
+            "label": "review",
+            "value": "review"
+          },
+          {
+            "label": "approval",
+            "value": "approval"
+          },
+          {
+            "label": "legal",
+            "value": "legal"
+          },
+          {
+            "label": "finance",
+            "value": "finance"
+          },
+          {
+            "label": "hr",
+            "value": "hr"
+          },
+          {
+            "label": "sales",
+            "value": "sales"
+          },
+          {
+            "label": "marketing",
+            "value": "marketing"
+          },
+          {
+            "label": "template",
+            "value": "template"
+          },
+          {
+            "label": "final",
+            "value": "final"
+          },
+          {
+            "label": "draft",
+            "value": "draft"
+          },
+          {
+            "label": "Custom (Enter Your Own)",
+            "value": "custom"
+          }
+        ]
+      },
+      "custom_tag": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Enter a custom tag (only used if \"Custom\" is selected above)",
+        "display_name": "Custom Tag"
+      },
+      "created_from": {
+        "type": "DATE_TIME",
+        "required": false,
+        "description": "Include only documents created on or after this date",
+        "display_name": "Created From"
+      },
+      "created_to": {
+        "type": "DATE_TIME",
+        "required": false,
+        "description": "Include only documents created before this date",
+        "display_name": "Created To"
+      },
+      "completed_from": {
+        "type": "DATE_TIME",
+        "required": false,
+        "description": "Include only documents completed on or after this date",
+        "display_name": "Completed From"
+      },
+      "completed_to": {
+        "type": "DATE_TIME",
+        "required": false,
+        "description": "Include only documents completed before this date",
+        "display_name": "Completed To"
+      },
+      "modified_from": {
+        "type": "DATE_TIME",
+        "required": false,
+        "description": "Include only documents modified on or after this date",
+        "display_name": "Modified From"
+      },
+      "modified_to": {
+        "type": "DATE_TIME",
+        "required": false,
+        "description": "Include only documents modified before this date",
+        "display_name": "Modified To"
+      },
+      "deleted": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Return only deleted documents",
+        "display_name": "Show Deleted Documents"
+      },
+      "count": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Number of documents to return (default: 50, max: 100)",
+        "display_name": "Results Count"
+      },
+      "page": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Page number for pagination (starts with 1)",
+        "display_name": "Page Number"
+      },
+      "order_by": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Sort results by field",
+        "display_name": "Order By",
+        "options": [
+          {
+            "label": "Date Status Changed (default)",
+            "value": "date_status_changed"
+          },
+          {
+            "label": "Date Created (ascending)",
+            "value": "date_created"
+          },
+          {
+            "label": "Date Created (descending)",
+            "value": "-date_created"
+          },
+          {
+            "label": "Date Modified (ascending)",
+            "value": "date_modified"
+          },
+          {
+            "label": "Date Modified (descending)",
+            "value": "-date_modified"
+          },
+          {
+            "label": "Name (ascending)",
+            "value": "name"
+          },
+          {
+            "label": "Name (descending)",
+            "value": "-name"
+          }
+        ]
+      },
+      "metadata": {
+        "type": "OBJECT",
+        "required": false,
+        "description": "Filter by metadata key-value pairs. Use format: {\"key\": \"value\"}",
+        "display_name": "Metadata Filters"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-pandadoc",
+    "version": "0.2.1",
+    "action": "getDocumentAttachments",
+    "id": "get_document_attachments",
+    "display_name": "Get Document Attachment",
+    "description": "Retrieves details of a specific attachment from a document.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "document_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Select a document from your PandaDoc workspace",
+        "display_name": "Document",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "attachment_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Select an attachment from the document",
+        "display_name": "Attachment",
+        "refreshers": [
+          "document_id"
+        ],
+        "refresh_on_search": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-pandadoc",
+    "version": "0.2.1",
+    "action": "getDocumentDetails",
+    "id": "get_document_details",
+    "display_name": "Get Document",
+    "description": "Retrieves comprehensive document data.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "document_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Select a document from your PandaDoc workspace",
+        "display_name": "Document",
+        "refreshers": [],
+        "refresh_on_search": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-pandadoc",
+    "version": "0.2.1",
+    "action": "downloadDocument",
+    "id": "download_document",
+    "display_name": "Download Document",
+    "description": "Downloads a document as PDF.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "document_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Select a document from your PandaDoc workspace",
+        "display_name": "Document",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "separate_files": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Download document bundle as a zip archive of separate PDFs (1 file per section)",
+        "display_name": "Download as Separate Files",
+        "default": false
+      },
+      "watermark_text": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Select common watermark text or choose \"Custom\" to enter your own",
+        "display_name": "Watermark Text",
+        "options": [
+          {
+            "label": "CONFIDENTIAL",
+            "value": "CONFIDENTIAL"
+          },
+          {
+            "label": "DRAFT",
+            "value": "DRAFT"
+          },
+          {
+            "label": "COPY",
+            "value": "COPY"
+          },
+          {
+            "label": "SAMPLE",
+            "value": "SAMPLE"
+          },
+          {
+            "label": "FOR REVIEW ONLY",
+            "value": "FOR REVIEW ONLY"
+          },
+          {
+            "label": "INTERNAL USE ONLY",
+            "value": "INTERNAL USE ONLY"
+          },
+          {
+            "label": "PROPRIETARY",
+            "value": "PROPRIETARY"
+          },
+          {
+            "label": "PRELIMINARY",
+            "value": "PRELIMINARY"
+          },
+          {
+            "label": "FINAL",
+            "value": "FINAL"
+          },
+          {
+            "label": "APPROVED",
+            "value": "APPROVED"
+          },
+          {
+            "label": "VOID",
+            "value": "VOID"
+          },
+          {
+            "label": "DUPLICATE",
+            "value": "DUPLICATE"
+          },
+          {
+            "label": "NOT FOR DISTRIBUTION",
+            "value": "NOT FOR DISTRIBUTION"
+          },
+          {
+            "label": "TRADE SECRET",
+            "value": "TRADE SECRET"
+          },
+          {
+            "label": "Custom (Enter Your Own)",
+            "value": "custom"
+          }
+        ]
+      },
+      "custom_watermark_text": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Enter custom watermark text (only used if \"Custom\" is selected above)",
+        "display_name": "Custom Watermark Text"
+      },
+      "watermark_color": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Select a watermark color or use custom HEX code",
+        "display_name": "Watermark Color",
+        "options": [
+          {
+            "label": "Red (#FF0000)",
+            "value": "#FF0000"
+          },
+          {
+            "label": "Blue (#0000FF)",
+            "value": "#0000FF"
+          },
+          {
+            "label": "Green (#00FF00)",
+            "value": "#00FF00"
+          },
+          {
+            "label": "Black (#000000)",
+            "value": "#000000"
+          },
+          {
+            "label": "Gray (#808080)",
+            "value": "#808080"
+          },
+          {
+            "label": "Orange (#FF7F00)",
+            "value": "#FF7F00"
+          },
+          {
+            "label": "Purple (#800080)",
+            "value": "#800080"
+          },
+          {
+            "label": "Custom HEX Code",
+            "value": "custom"
+          }
+        ]
+      },
+      "custom_watermark_color": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Enter a custom HEX color code (e.g., #FF5733). Only used if \"Custom HEX Code\" is selected above.",
+        "display_name": "Custom Watermark Color"
+      },
+      "watermark_font_size": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Font size of the watermark text",
+        "display_name": "Watermark Font Size"
+      },
+      "watermark_opacity": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Opacity of the watermark (0.0 to 1.0)",
+        "display_name": "Watermark Opacity"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-aircall",
+    "version": "0.2.1",
+    "action": "commentACall",
+    "id": "comment_a_call",
+    "display_name": "Comment a Call",
+    "description": "Adds a comment (note) to a specific call.",
+    "auth_kinds": [
+      "BASIC_AUTH"
+    ],
+    "auth": {
+      "kind": "BASIC_AUTH",
+      "props": {}
+    },
+    "props": {
+      "callId": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Call",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "content": {
+        "type": "LONG_TEXT",
+        "required": true,
+        "description": "",
+        "display_name": "Comment Content"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-aircall",
+    "version": "0.2.1",
+    "action": "createAContact",
+    "id": "create_a_contact",
+    "display_name": "Create a Contact",
+    "description": "Creates a new contact.",
+    "auth_kinds": [
+      "BASIC_AUTH"
+    ],
+    "auth": {
+      "kind": "BASIC_AUTH",
+      "props": {}
+    },
+    "props": {
+      "phone_numbers": {
+        "type": "ARRAY",
+        "required": true,
+        "description": "",
+        "display_name": "Phone Numbers",
+        "properties": {
+          "label": {
+            "type": "SHORT_TEXT",
+            "required": true,
+            "description": "Label for the phone number (e.g., Work, Mobile, Home).",
+            "display_name": "Label"
+          },
+          "value": {
+            "type": "SHORT_TEXT",
+            "required": true,
+            "description": "Phone number with country code (e.g., +19001112222).",
+            "display_name": "Phone Number"
+          }
+        }
+      },
+      "first_name": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "First Name"
+      },
+      "last_name": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Last Name"
+      },
+      "company_name": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Company Name"
+      },
+      "information": {
+        "type": "LONG_TEXT",
+        "required": false,
+        "description": "Additional information about the contact.",
+        "display_name": "Information"
+      },
+      "emails": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Array of email addresses (optional, max 20)",
+        "display_name": "Email Addresses",
+        "properties": {
+          "label": {
+            "type": "SHORT_TEXT",
+            "required": true,
+            "description": "Label for the email (e.g., Office, Personal)",
+            "display_name": "Label"
+          },
+          "value": {
+            "type": "SHORT_TEXT",
+            "required": true,
+            "description": "Email address",
+            "display_name": "Email Address"
+          }
+        }
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-aircall",
+    "version": "0.2.1",
+    "action": "findCalls",
+    "id": "find_calls",
+    "display_name": "Find Call",
+    "description": "Finds specific call based on provided filter.",
+    "auth_kinds": [
+      "BASIC_AUTH"
+    ],
+    "auth": {
+      "kind": "BASIC_AUTH",
+      "props": {}
+    },
+    "props": {
+      "direction": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Filter by call direction",
+        "display_name": "Call Direction",
+        "options": [
+          {
+            "label": "Inbound",
+            "value": "inbound"
+          },
+          {
+            "label": "Outbound",
+            "value": "outbound"
+          }
+        ]
+      },
+      "phone_number": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "The calling or receiving phone number of calls.",
+        "display_name": "Phone Number"
+      },
+      "tags": {
+        "type": "MULTI_SELECT_DROPDOWN",
+        "required": false,
+        "description": "",
+        "display_name": "Tags",
+        "refreshers": [
+          "auth"
+        ],
+        "refresh_on_search": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-aircall",
+    "version": "0.2.1",
+    "action": "findContact",
+    "id": "find_contact",
+    "display_name": "Find Contact",
+    "description": "Finds contact based on phone or email.",
+    "auth_kinds": [
+      "BASIC_AUTH"
+    ],
+    "auth": {
+      "kind": "BASIC_AUTH",
+      "props": {}
+    },
+    "props": {
+      "phone_number": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Search by phone number (with country code, e.g., +1234567890).",
+        "display_name": "Phone Number"
+      },
+      "email": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Search by email address.",
+        "display_name": "Email"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-aircall",
+    "version": "0.2.1",
+    "action": "getCall",
+    "id": "get_call",
+    "display_name": "Get Call",
+    "description": "Retrieves details about a specific call.",
+    "auth_kinds": [
+      "BASIC_AUTH"
+    ],
+    "auth": {
+      "kind": "BASIC_AUTH",
+      "props": {}
+    },
+    "props": {
+      "callId": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Call",
+        "refreshers": [],
+        "refresh_on_search": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-aircall",
+    "version": "0.2.1",
+    "action": "tagACall",
+    "id": "tag_a_call",
+    "display_name": "Tag a Call",
+    "description": "Add tags to a specific call.",
+    "auth_kinds": [
+      "BASIC_AUTH"
+    ],
+    "auth": {
+      "kind": "BASIC_AUTH",
+      "props": {}
+    },
+    "props": {
+      "callId": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Call",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "tags": {
+        "type": "MULTI_SELECT_DROPDOWN",
+        "required": false,
+        "description": "",
+        "display_name": "Tags",
+        "refreshers": [
+          "auth"
+        ],
+        "refresh_on_search": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-aircall",
+    "version": "0.2.1",
+    "action": "updateContact",
+    "id": "update_contact",
+    "display_name": "Update Contact",
+    "description": "Update an existing contact.",
+    "auth_kinds": [
+      "BASIC_AUTH"
+    ],
+    "auth": {
+      "kind": "BASIC_AUTH",
+      "props": {}
+    },
+    "props": {
+      "contactId": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Select the contact to update",
+        "display_name": "Contact ID",
+        "refreshers": [
+          "auth"
+        ],
+        "refresh_on_search": false
+      },
+      "first_name": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "First Name"
+      },
+      "last_name": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Last name of the contact",
+        "display_name": "Last Name"
+      },
+      "company_name": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Company Name"
+      },
+      "information": {
+        "type": "LONG_TEXT",
+        "required": false,
+        "description": "Additional information about the contact",
+        "display_name": "Information"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-crisp",
+    "version": "0.2.1",
+    "action": "add_note",
+    "id": "add_note",
+    "display_name": "Add Note to Conversation",
+    "description": "Adds an internal note to a conversation.",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "identifier": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "",
+          "display_name": "Identifier"
+        },
+        "token": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "",
+          "display_name": "Key"
+        }
+      }
+    },
+    "props": {
+      "websiteId": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "You can obtain website ID by navigating to Settings -> Workspace Settings -> Setup & Integrations.",
+        "display_name": "Website ID"
+      },
+      "sessionId": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "You can obtain session from URL address bar.It starts with 'session_'.",
+        "display_name": "Conversation ID (session_id)"
+      },
+      "content": {
+        "type": "LONG_TEXT",
+        "required": true,
+        "description": "",
+        "display_name": "Note Content"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-crisp",
+    "version": "0.2.1",
+    "action": "create_conversation",
+    "id": "create_conversation",
+    "display_name": "Create Conversation",
+    "description": "Creates a new conversation.",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "identifier": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "",
+          "display_name": "Identifier"
+        },
+        "token": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "",
+          "display_name": "Key"
+        }
+      }
+    },
+    "props": {
+      "websiteId": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "You can obtain website ID by navigating to Settings -> Workspace Settings -> Setup & Integrations.",
+        "display_name": "Website ID"
+      },
+      "email": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "",
+        "display_name": "Customer Email"
+      },
+      "username": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "",
+        "display_name": "Customer Username"
+      },
+      "messageFrom": {
+        "type": "STATIC_DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Message From",
+        "options": [
+          {
+            "label": "User",
+            "value": "user"
+          },
+          {
+            "label": "Operator",
+            "value": "operator"
+          }
+        ]
+      },
+      "message": {
+        "type": "LONG_TEXT",
+        "required": true,
+        "description": "",
+        "display_name": "Message"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-crisp",
+    "version": "0.2.1",
+    "action": "create_update_contact",
+    "id": "create_update_contact",
+    "display_name": "Create/Update Contact",
+    "description": "Creates a new contact or updates an existing contact.",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "identifier": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "",
+          "display_name": "Identifier"
+        },
+        "token": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "",
+          "display_name": "Key"
+        }
+      }
+    },
+    "props": {
+      "websiteId": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "You can obtain website ID by navigating to Settings -> Workspace Settings -> Setup & Integrations.",
+        "display_name": "Website ID"
+      },
+      "email": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "",
+        "display_name": "Email"
+      },
+      "name": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "",
+        "display_name": "Name"
+      },
+      "phone": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Phone Number"
+      },
+      "address": {
+        "type": "LONG_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Address"
+      },
+      "company": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Company"
+      },
+      "website": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Contact Website"
+      },
+      "notepad": {
+        "type": "LONG_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Notepad"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-crisp",
+    "version": "0.2.1",
+    "action": "change_state",
+    "id": "change_state",
+    "display_name": "Change Conversation State",
+    "description": "Updates the state of a conversation.",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "identifier": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "",
+          "display_name": "Identifier"
+        },
+        "token": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "",
+          "display_name": "Key"
+        }
+      }
+    },
+    "props": {
+      "websiteId": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "You can obtain website ID by navigating to Settings -> Workspace Settings -> Setup & Integrations.",
+        "display_name": "Website ID"
+      },
+      "sessionId": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "You can obtain session from URL address bar.It starts with 'session_'.",
+        "display_name": "Conversation ID (session_id)"
+      },
+      "state": {
+        "type": "STATIC_DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "State",
+        "options": [
+          {
+            "label": "Unresolved",
+            "value": "unresolved"
+          },
+          {
+            "label": "Resolved",
+            "value": "resolved"
+          },
+          {
+            "label": "Pending",
+            "value": "pending"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-crisp",
+    "version": "0.2.1",
+    "action": "find_conversation",
+    "id": "find_conversation",
+    "display_name": "Find Conversation",
+    "description": "Searches for conversations matching the specified criteria.",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "identifier": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "",
+          "display_name": "Identifier"
+        },
+        "token": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "",
+          "display_name": "Key"
+        }
+      }
+    },
+    "props": {
+      "websiteId": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "You can obtain website ID by navigating to Settings -> Workspace Settings -> Setup & Integrations.",
+        "display_name": "Website ID"
+      },
+      "searchQuery": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "",
+        "display_name": "Search Query"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-crisp",
+    "version": "0.2.1",
+    "action": "find_user_profile",
+    "id": "find_user_profile",
+    "display_name": "Find User Profile",
+    "description": "Finds a user profile by email address.",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "identifier": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "",
+          "display_name": "Identifier"
+        },
+        "token": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "",
+          "display_name": "Key"
+        }
+      }
+    },
+    "props": {
+      "websiteId": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "You can obtain website ID by navigating to Settings -> Workspace Settings -> Setup & Integrations.",
+        "display_name": "Website ID"
+      },
+      "email": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The email address of the user to find.",
+        "display_name": "Email Address"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-postmark",
+    "version": "0.1.1",
+    "action": "send_email",
+    "id": "send_email",
+    "display_name": "Send Email",
+    "description": "Send a single transactional email using Postmark.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "from": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Sender email address configured in Postmark.",
+        "display_name": "From"
+      },
+      "to": {
+        "type": "ARRAY",
+        "required": true,
+        "description": "Recipient email addresses.",
+        "display_name": "To"
+      },
+      "cc": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Optional CC recipients.",
+        "display_name": "CC"
+      },
+      "bcc": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Optional BCC recipients.",
+        "display_name": "BCC"
+      },
+      "replyTo": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Optional reply-to email address.",
+        "display_name": "Reply To"
+      },
+      "subject": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "",
+        "display_name": "Subject"
+      },
+      "textBody": {
+        "type": "LONG_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Text Body"
+      },
+      "htmlBody": {
+        "type": "LONG_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "HTML Body"
+      },
+      "tag": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Tag"
+      },
+      "trackOpens": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "",
+        "display_name": "Track Opens",
+        "default": true
+      },
+      "messageStream": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Defaults to outbound if omitted.",
+        "display_name": "Message Stream"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-postmark",
+    "version": "0.1.1",
+    "action": "send_email_with_template",
+    "id": "send_email_with_template",
+    "display_name": "Send Email With Template",
+    "description": "Send an email using a Postmark template ID and template model.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "from": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Sender email address configured in Postmark.",
+        "display_name": "From"
+      },
+      "to": {
+        "type": "ARRAY",
+        "required": true,
+        "description": "Recipient email addresses.",
+        "display_name": "To"
+      },
+      "cc": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "",
+        "display_name": "CC"
+      },
+      "bcc": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "",
+        "display_name": "BCC"
+      },
+      "replyTo": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Reply To"
+      },
+      "templateId": {
+        "type": "NUMBER",
+        "required": true,
+        "description": "Numeric Postmark template ID.",
+        "display_name": "Template ID"
+      },
+      "templateModel": {
+        "type": "JSON",
+        "required": true,
+        "description": "JSON object used to populate the Postmark template.",
+        "display_name": "Template Model"
+      },
+      "tag": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Tag"
+      },
+      "trackOpens": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "",
+        "display_name": "Track Opens",
+        "default": true
+      },
+      "messageStream": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Defaults to outbound if omitted.",
+        "display_name": "Message Stream"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-postmark",
+    "version": "0.1.1",
+    "action": "get_email_bounces",
+    "id": "get_email_bounces",
+    "display_name": "Get Email Bounces",
+    "description": "List bounces from your Postmark server.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "count": {
+        "type": "NUMBER",
+        "required": true,
+        "description": "Maximum number of bounces to return (max 500).",
+        "display_name": "Count",
+        "default": 25
+      },
+      "offset": {
+        "type": "NUMBER",
+        "required": true,
+        "description": "Number of bounces to skip before returning results.",
+        "display_name": "Offset",
+        "default": 0
+      },
+      "type": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Optional bounce type filter, for example HardBounce.",
+        "display_name": "Type"
+      },
+      "inactive": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Filter by inactive bounces only. When not set, both active and inactive bounces are returned.",
+        "display_name": "Inactive Only"
+      },
+      "emailFilter": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Filter results by bounced recipient email address.",
+        "display_name": "Email Filter"
+      },
+      "messageId": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Filter results by Postmark message ID.",
+        "display_name": "Message ID"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-postmark",
+    "version": "0.1.1",
+    "action": "get_delivery_stats",
+    "id": "get_delivery_stats",
+    "display_name": "Get Delivery Stats",
+    "description": "Retrieve delivery statistics for the current Postmark server.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {}
+  },
+  {
+    "piece": "@activepieces/piece-mailgun",
+    "version": "0.1.1",
+    "action": "send_email",
+    "id": "send_email",
+    "display_name": "Send Email",
+    "description": "Send an email using your Mailgun domain",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "api_key": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "Your Mailgun private API key (starts with `key-`)",
+          "display_name": "API Key"
+        },
+        "region": {
+          "type": "STATIC_DROPDOWN",
+          "required": true,
+          "description": "Select the region your Mailgun account is in. Most accounts use US.",
+          "display_name": "Region",
+          "default": "us",
+          "options": [
+            {
+              "label": "US",
+              "value": "us"
+            },
+            {
+              "label": "EU",
+              "value": "eu"
+            }
+          ]
+        }
+      }
+    },
+    "props": {
+      "domain": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Select the Mailgun domain to use",
+        "display_name": "Domain",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "from": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Sender email address, e.g. \"Your Name <you@yourdomain.com>\"",
+        "display_name": "From"
+      },
+      "to": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Recipient email address. For multiple recipients, separate with commas.",
+        "display_name": "To Email Address"
+      },
+      "cc": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Carbon copy recipients, separated by commas.",
+        "display_name": "CC Email Address"
+      },
+      "bcc": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Blind carbon copy recipients, separated by commas.",
+        "display_name": "BCC Email Address"
+      },
+      "replyTo": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Email address for replies.",
+        "display_name": "Reply-To Email Address"
+      },
+      "subject": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "",
+        "display_name": "Email Subject"
+      },
+      "text": {
+        "type": "LONG_TEXT",
+        "required": false,
+        "description": "Plain text version of the email body.",
+        "display_name": "Email Body (Plain Text)"
+      },
+      "html": {
+        "type": "LONG_TEXT",
+        "required": false,
+        "description": "HTML version of the email body.",
+        "display_name": "Email Body (HTML)"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-mailgun",
+    "version": "0.1.1",
+    "action": "validate_email",
+    "id": "validate_email",
+    "display_name": "Validate Email",
+    "description": "Validate an email address using Mailgun validation service. Requires a Mailgun account with email validation enabled.",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "api_key": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "Your Mailgun private API key (starts with `key-`)",
+          "display_name": "API Key"
+        },
+        "region": {
+          "type": "STATIC_DROPDOWN",
+          "required": true,
+          "description": "Select the region your Mailgun account is in. Most accounts use US.",
+          "display_name": "Region",
+          "default": "us",
+          "options": [
+            {
+              "label": "US",
+              "value": "us"
+            },
+            {
+              "label": "EU",
+              "value": "eu"
+            }
+          ]
+        }
+      }
+    },
+    "props": {
+      "email": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The email address to validate.",
+        "display_name": "Email Address"
+      },
+      "providerLookup": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Enable additional mailbox provider checks for more accurate results.",
+        "display_name": "Provider Lookup",
+        "default": true
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-mailgun",
+    "version": "0.1.1",
+    "action": "add_mailing_list_member",
+    "id": "add_mailing_list_member",
+    "display_name": "Add Mailing List Member",
+    "description": "Add a new member to a Mailgun mailing list",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "api_key": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "Your Mailgun private API key (starts with `key-`)",
+          "display_name": "API Key"
+        },
+        "region": {
+          "type": "STATIC_DROPDOWN",
+          "required": true,
+          "description": "Select the region your Mailgun account is in. Most accounts use US.",
+          "display_name": "Region",
+          "default": "us",
+          "options": [
+            {
+              "label": "US",
+              "value": "us"
+            },
+            {
+              "label": "EU",
+              "value": "eu"
+            }
+          ]
+        }
+      }
+    },
+    "props": {
+      "list": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Select the mailing list",
+        "display_name": "Mailing List",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "address": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The email address to add to the mailing list.",
+        "display_name": "Member Email Address"
+      },
+      "name": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "The name of the member.",
+        "display_name": "Member Name"
+      },
+      "upsert": {
+        "type": "CHECKBOX",
+        "required": true,
+        "description": "If enabled, updates the member if they already exist. Otherwise, an error is returned for duplicates.",
+        "display_name": "Update If Exists",
+        "default": true
+      },
+      "subscribed": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Set the subscription status of the member.",
+        "display_name": "Subscribed",
+        "default": true
+      },
+      "vars": {
+        "type": "JSON",
+        "required": false,
+        "description": "JSON object with custom variables to store with this member, e.g. {\"age\": 30, \"city\": \"Paris\"}.",
+        "display_name": "Custom Variables"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-mailgun",
+    "version": "0.1.1",
+    "action": "get_events",
+    "id": "get_events",
+    "display_name": "Get Events",
+    "description": "Retrieve email events from your Mailgun domain (deliveries, failures, opens, clicks, etc.). Useful for monitoring and alerting.",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "api_key": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "Your Mailgun private API key (starts with `key-`)",
+          "display_name": "API Key"
+        },
+        "region": {
+          "type": "STATIC_DROPDOWN",
+          "required": true,
+          "description": "Select the region your Mailgun account is in. Most accounts use US.",
+          "display_name": "Region",
+          "default": "us",
+          "options": [
+            {
+              "label": "US",
+              "value": "us"
+            },
+            {
+              "label": "EU",
+              "value": "eu"
+            }
+          ]
+        }
+      }
+    },
+    "props": {
+      "domain": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Select the Mailgun domain to use",
+        "display_name": "Domain",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "event": {
+        "type": "STATIC_DROPDOWN",
+        "required": true,
+        "description": "Filter events by type.",
+        "display_name": "Event Type",
+        "options": [
+          {
+            "label": "Failed (permanent + temporary)",
+            "value": "failed"
+          },
+          {
+            "label": "Delivered",
+            "value": "delivered"
+          },
+          {
+            "label": "Accepted",
+            "value": "accepted"
+          },
+          {
+            "label": "Rejected",
+            "value": "rejected"
+          },
+          {
+            "label": "Opened",
+            "value": "opened"
+          },
+          {
+            "label": "Clicked",
+            "value": "clicked"
+          },
+          {
+            "label": "Complained",
+            "value": "complained"
+          },
+          {
+            "label": "Unsubscribed",
+            "value": "unsubscribed"
+          },
+          {
+            "label": "Stored",
+            "value": "stored"
+          }
+        ]
+      },
+      "severity": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Only applies to \"failed\" events. Filter by permanent (hard bounce) or temporary (soft bounce).",
+        "display_name": "Severity",
+        "options": [
+          {
+            "label": "All",
+            "value": ""
+          },
+          {
+            "label": "Permanent (hard bounce)",
+            "value": "permanent"
+          },
+          {
+            "label": "Temporary (soft bounce)",
+            "value": "temporary"
+          }
+        ]
+      },
+      "begin": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Start of the time range. RFC 2822 date (e.g. \"Fri, 28 Mar 2026 10:00:00 -0000\") or Unix timestamp (e.g. \"1711620000\"). Leave empty for Mailgun default (about 30 days ago).",
+        "display_name": "Begin Date"
+      },
+      "end": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "End of the time range. Same format as Begin Date. Leave empty for now.",
+        "display_name": "End Date"
+      },
+      "limit": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Maximum number of events to return. Default is 100, max is 1000. Mailgun returns up to 300 per page — pagination is handled automatically.",
+        "display_name": "Max Results",
+        "default": 100
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-mailgun",
+    "version": "0.1.1",
+    "action": "get_domain_stats",
+    "id": "get_domain_stats",
+    "display_name": "Get Domain Stats",
+    "description": "Retrieve aggregated email statistics for a Mailgun domain (delivered, failed, opened, etc.). Useful for monitoring delivery health and detecting anomalies.",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "api_key": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "Your Mailgun private API key (starts with `key-`)",
+          "display_name": "API Key"
+        },
+        "region": {
+          "type": "STATIC_DROPDOWN",
+          "required": true,
+          "description": "Select the region your Mailgun account is in. Most accounts use US.",
+          "display_name": "Region",
+          "default": "us",
+          "options": [
+            {
+              "label": "US",
+              "value": "us"
+            },
+            {
+              "label": "EU",
+              "value": "eu"
+            }
+          ]
+        }
+      }
+    },
+    "props": {
+      "domain": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Select the Mailgun domain to use",
+        "display_name": "Domain",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "event": {
+        "type": "STATIC_MULTI_SELECT_DROPDOWN",
+        "required": true,
+        "description": "Select which event types to include in the statistics.",
+        "display_name": "Event Types",
+        "options": [
+          {
+            "label": "Accepted",
+            "value": "accepted"
+          },
+          {
+            "label": "Delivered",
+            "value": "delivered"
+          },
+          {
+            "label": "Failed",
+            "value": "failed"
+          },
+          {
+            "label": "Opened",
+            "value": "opened"
+          },
+          {
+            "label": "Clicked",
+            "value": "clicked"
+          },
+          {
+            "label": "Complained",
+            "value": "complained"
+          },
+          {
+            "label": "Unsubscribed",
+            "value": "unsubscribed"
+          },
+          {
+            "label": "Stored",
+            "value": "stored"
+          }
+        ]
+      },
+      "duration": {
+        "type": "STATIC_DROPDOWN",
+        "required": true,
+        "description": "Time period to aggregate stats over.",
+        "display_name": "Duration",
+        "default": "1h",
+        "options": [
+          {
+            "label": "Last 1 hour",
+            "value": "1h"
+          },
+          {
+            "label": "Last 6 hours",
+            "value": "6h"
+          },
+          {
+            "label": "Last 12 hours",
+            "value": "12h"
+          },
+          {
+            "label": "Last 24 hours",
+            "value": "24h"
+          },
+          {
+            "label": "Last 7 days",
+            "value": "7d"
+          },
+          {
+            "label": "Last 30 days",
+            "value": "30d"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-mailgun",
+    "version": "0.1.1",
+    "action": "list_bounces",
+    "id": "list_bounces",
+    "display_name": "List Bounces",
+    "description": "Retrieve the list of bounced email addresses for a Mailgun domain. Useful for cleanup after delivery issues or spam attacks.",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "api_key": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "Your Mailgun private API key (starts with `key-`)",
+          "display_name": "API Key"
+        },
+        "region": {
+          "type": "STATIC_DROPDOWN",
+          "required": true,
+          "description": "Select the region your Mailgun account is in. Most accounts use US.",
+          "display_name": "Region",
+          "default": "us",
+          "options": [
+            {
+              "label": "US",
+              "value": "us"
+            },
+            {
+              "label": "EU",
+              "value": "eu"
+            }
+          ]
+        }
+      }
+    },
+    "props": {
+      "domain": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Select the Mailgun domain to use",
+        "display_name": "Domain",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "limit": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Maximum number of bounces to return (1-1000). Default is 100.",
+        "display_name": "Max Results",
+        "default": 100
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-mailgun",
+    "version": "0.1.1",
+    "action": "delete_bounces_bulk",
+    "id": "delete_bounces_bulk",
+    "display_name": "Delete Bounces (Bulk)",
+    "description": "Remove bounced addresses from the Mailgun suppression list, either all at once for a domain or a single address.",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "api_key": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "Your Mailgun private API key (starts with `key-`)",
+          "display_name": "API Key"
+        },
+        "region": {
+          "type": "STATIC_DROPDOWN",
+          "required": true,
+          "description": "Select the region your Mailgun account is in. Most accounts use US.",
+          "display_name": "Region",
+          "default": "us",
+          "options": [
+            {
+              "label": "US",
+              "value": "us"
+            },
+            {
+              "label": "EU",
+              "value": "eu"
+            }
+          ]
+        }
+      }
+    },
+    "props": {
+      "domain": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Select the Mailgun domain to use",
+        "display_name": "Domain",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "scope": {
+        "type": "STATIC_DROPDOWN",
+        "required": true,
+        "description": "Delete all bounces for the domain, or a single address.",
+        "display_name": "Scope",
+        "default": "all",
+        "options": [
+          {
+            "label": "All bounces for this domain",
+            "value": "all"
+          },
+          {
+            "label": "Single address",
+            "value": "single"
+          }
+        ]
+      },
+      "address": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Email address to remove from the bounce list. Required when Scope is \"Single address\".",
+        "display_name": "Address"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-mailgun",
+    "version": "0.1.1",
+    "action": "get_domain_health",
+    "id": "get_domain_health",
+    "display_name": "Get Domain Health",
+    "description": "Fetch the health of a Mailgun domain: current state, whether it has been disabled, and DNS verification status for sending and receiving records.",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "api_key": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "Your Mailgun private API key (starts with `key-`)",
+          "display_name": "API Key"
+        },
+        "region": {
+          "type": "STATIC_DROPDOWN",
+          "required": true,
+          "description": "Select the region your Mailgun account is in. Most accounts use US.",
+          "display_name": "Region",
+          "default": "us",
+          "options": [
+            {
+              "label": "US",
+              "value": "us"
+            },
+            {
+              "label": "EU",
+              "value": "eu"
+            }
+          ]
+        }
+      }
+    },
+    "props": {
+      "domain": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Select the Mailgun domain to use",
+        "display_name": "Domain",
+        "refreshers": [],
+        "refresh_on_search": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-firecrawl",
+    "version": "0.5.0",
+    "action": "scrape",
+    "id": "scrape",
+    "display_name": "Scrape Website",
+    "description": "Scrape a website by performing a series of actions like clicking, typing, taking screenshots, and extracting data.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "url": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The webpage URL to scrape.",
+        "display_name": "Website URL"
+      },
+      "timeout": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Maximum time to wait for the page to load (in milliseconds).",
+        "display_name": "Timeout (ms)",
+        "default": 60000
+      },
+      "useActions": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Enable to perform a sequence of actions on the page before scraping (like clicking buttons, filling forms, etc.). See [Firecrawl Actions Documentation](https://docs.firecrawl.dev/api-reference/endpoint/scrape#body-actions) for details on available actions and their parameters.",
+        "display_name": "Perform Actions Before Scraping",
+        "default": false
+      },
+      "actionProperties": {
+        "type": "DYNAMIC",
+        "required": false,
+        "description": "Properties for actions that will be performed on the page.",
+        "display_name": "Action Properties",
+        "refreshers": [
+          "useActions"
+        ]
+      },
+      "formats": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Choose what format you want your output in.",
+        "display_name": "Output Format",
+        "default": "markdown",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "extractPrompt": {
+        "type": "DYNAMIC",
+        "required": false,
+        "description": "Prompt for extracting data.",
+        "display_name": "Extraction Prompt",
+        "refreshers": [
+          "formats"
+        ]
+      },
+      "extractMode": {
+        "type": "DYNAMIC",
+        "required": false,
+        "description": "Data schema type.",
+        "display_name": "Schema Mode",
+        "refreshers": [
+          "formats"
+        ]
+      },
+      "extractSchema": {
+        "type": "DYNAMIC",
+        "required": false,
+        "description": "",
+        "display_name": "Data Definition",
+        "refreshers": [
+          "formats",
+          "extractMode"
+        ]
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-firecrawl",
+    "version": "0.5.0",
+    "action": "extract",
+    "id": "extract",
+    "display_name": "Extract Structured Data",
+    "description": "Extract structured data from multiple URLs using AI.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "urls": {
+        "type": "ARRAY",
+        "required": true,
+        "description": "Add one or more URLs to extract data from.",
+        "display_name": "URLs",
+        "properties": {
+          "url": {
+            "type": "SHORT_TEXT",
+            "required": true,
+            "description": "Website URL to extract data from",
+            "display_name": "URL"
+          }
+        }
+      },
+      "prompt": {
+        "type": "LONG_TEXT",
+        "required": false,
+        "description": "Describe what information you want to extract.",
+        "display_name": "Extraction Prompt",
+        "default": "Extract the following data from the provided content."
+      },
+      "enableWebSearch": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Enable web search to find additional context.",
+        "display_name": "Enable Web Search",
+        "default": false
+      },
+      "timeout": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Timeout in seconds after which the task will be cancelled",
+        "display_name": "Timeout (seconds)",
+        "default": 300
+      },
+      "mode": {
+        "type": "STATIC_DROPDOWN",
+        "required": true,
+        "description": "For complex schema, you can use advanced mode.",
+        "display_name": "Data Schema Type",
+        "default": "simple",
+        "options": [
+          {
+            "label": "Simple",
+            "value": "simple"
+          },
+          {
+            "label": "Advanced",
+            "value": "advanced"
+          }
+        ]
+      },
+      "schema": {
+        "type": "DYNAMIC",
+        "required": true,
+        "description": "",
+        "display_name": "Data Definition",
+        "refreshers": [
+          "mode"
+        ]
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-firecrawl",
+    "version": "0.5.0",
+    "action": "crawl",
+    "id": "crawl",
+    "display_name": "Crawl",
+    "description": "Crawl multiple pages from a website based on specified rules and patterns.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "url": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The base URL to start crawling from.",
+        "display_name": "URL"
+      },
+      "prompt": {
+        "type": "LONG_TEXT",
+        "required": false,
+        "description": "Describe what information you want to extract.",
+        "display_name": "Prompt",
+        "default": "Get me all of the blog pages on the website, probably localed in /blog"
+      },
+      "limit": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Maximum number of pages to crawl. Default limit is 10.",
+        "display_name": "Limit",
+        "default": 10
+      },
+      "formats": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Choose what format you want your output in.",
+        "display_name": "Output Format",
+        "default": "markdown",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "onlyMainContent": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Only return the main content of the page, excluding headers, navs, footers, etc.",
+        "display_name": "Only Main Content",
+        "default": false
+      },
+      "extractMode": {
+        "type": "DYNAMIC",
+        "required": false,
+        "description": "Data schema type.",
+        "display_name": "Schema Mode",
+        "refreshers": [
+          "formats"
+        ]
+      },
+      "extractSchema": {
+        "type": "DYNAMIC",
+        "required": false,
+        "description": "",
+        "display_name": "Data Definition",
+        "refreshers": [
+          "formats",
+          "extractMode"
+        ]
+      },
+      "timeout": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Timeout in seconds after which the task will be cancelled",
+        "display_name": "Timeout (seconds)",
+        "default": 300
+      },
+      "useWebhook": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Enable to send crawl results to a webhook URL.",
+        "display_name": "Deliver Results to Webhook",
+        "default": false
+      },
+      "webhookProperties": {
+        "type": "DYNAMIC",
+        "required": false,
+        "description": "Properties for webhook configuration.",
+        "display_name": "Webhook Properties",
+        "refreshers": [
+          "useWebhook"
+        ]
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-firecrawl",
+    "version": "0.5.0",
+    "action": "crawlResults",
+    "id": "crawl_results",
+    "display_name": "Crawl Results",
+    "description": "Get the results of a crawl job.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "crawlId": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The ID of the crawl job to check.",
+        "display_name": "Crawl ID"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-firecrawl",
+    "version": "0.5.0",
+    "action": "map",
+    "id": "map",
+    "display_name": "Map Websites",
+    "description": "Input a website and get all the urls on the website.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "url": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The webpage URL to start scraping from.",
+        "display_name": "Main Website URL"
+      },
+      "subdomain": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Include and crawl pages from subdomains of the target website (e.g., blog.example.com, shop.example.com) in addition to the main domain.",
+        "display_name": "Include subdomain",
+        "default": false
+      },
+      "limit": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Maximum number of links to return (max: 100,000)",
+        "display_name": "Limit",
+        "default": 5000
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-firecrawl",
+    "version": "0.5.0",
+    "action": "scrape_url",
+    "id": "scrape_url",
+    "display_name": "Scrape URL",
+    "description": "Fetch the content of a single web page in a chosen format.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "url": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The exact web page URL to scrape (e.g. https://example.com/about). Obtain candidate URLs from Search Web or Map Website if you do not already have one.",
+        "display_name": "URL"
+      },
+      "format": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Which representation of the page to return.",
+        "display_name": "Output Format",
+        "default": "markdown",
+        "options": [
+          {
+            "label": "Markdown",
+            "value": "markdown"
+          },
+          {
+            "label": "HTML",
+            "value": "html"
+          },
+          {
+            "label": "Raw HTML",
+            "value": "rawHtml"
+          },
+          {
+            "label": "Links",
+            "value": "links"
+          },
+          {
+            "label": "Summary",
+            "value": "summary"
+          },
+          {
+            "label": "Screenshot",
+            "value": "screenshot"
+          }
+        ]
+      },
+      "onlyMainContent": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Return only the main content of the page, excluding headers, navs, footers, etc.",
+        "display_name": "Only Main Content",
+        "default": true
+      },
+      "timeout": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Maximum time to wait for the page to load, in milliseconds.",
+        "display_name": "Timeout (ms)",
+        "default": 60000
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-firecrawl",
+    "version": "0.5.0",
+    "action": "crawl_website",
+    "id": "crawl_website",
+    "display_name": "Crawl Website",
+    "description": "Crawl a website starting from a base URL and return the content of many pages.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "url": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The base URL to start crawling from (e.g. https://example.com). Obtain it from Search Web or Map Website if needed.",
+        "display_name": "URL"
+      },
+      "limit": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Maximum number of pages to crawl.",
+        "display_name": "Page Limit",
+        "default": 10
+      },
+      "format": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Which representation of each page to return.",
+        "display_name": "Output Format",
+        "default": "markdown",
+        "options": [
+          {
+            "label": "Markdown",
+            "value": "markdown"
+          },
+          {
+            "label": "HTML",
+            "value": "html"
+          },
+          {
+            "label": "Links",
+            "value": "links"
+          },
+          {
+            "label": "Summary",
+            "value": "summary"
+          }
+        ]
+      },
+      "onlyMainContent": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Return only the main content of each page, excluding headers, navs, footers, etc.",
+        "display_name": "Only Main Content",
+        "default": true
+      },
+      "timeout": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Seconds to poll for completion before giving up. Keep well under the action time limit for large crawls; for big jobs prefer Crawl Website with a smaller limit or poll separately via Get Crawl Results.",
+        "display_name": "Timeout (seconds)",
+        "default": 300
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-firecrawl",
+    "version": "0.5.0",
+    "action": "get_crawl_results",
+    "id": "get_crawl_results",
+    "display_name": "Get Crawl Results",
+    "description": "Get the status and accumulated page results of a crawl job by its ID.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "crawlId": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The ID of the crawl job to check. Obtain it from the Crawl Website action result or from List Active Crawls.",
+        "display_name": "Crawl ID"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-firecrawl",
+    "version": "0.5.0",
+    "action": "map_website",
+    "id": "map_website",
+    "display_name": "Map Website",
+    "description": "Discover and return the list of URLs reachable from a website.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "url": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The website URL to map (e.g. https://example.com).",
+        "display_name": "Website URL"
+      },
+      "search": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Optional keyword to filter the discovered URLs (e.g. \"blog\" to return only blog paths).",
+        "display_name": "Search Filter"
+      },
+      "includeSubdomains": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Include pages from subdomains (e.g. blog.example.com) in addition to the main domain.",
+        "display_name": "Include Subdomains",
+        "default": false
+      },
+      "limit": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Maximum number of links to return (max: 100,000).",
+        "display_name": "Limit",
+        "default": 5000
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-firecrawl",
+    "version": "0.5.0",
+    "action": "extract_data",
+    "id": "extract_data",
+    "display_name": "Extract Data",
+    "description": "Extract structured data from one or more known URLs using AI.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "urls": {
+        "type": "ARRAY",
+        "required": true,
+        "description": "One or more page URLs to extract data from. Obtain them from Search Web or Map Website if needed.",
+        "display_name": "URLs"
+      },
+      "prompt": {
+        "type": "LONG_TEXT",
+        "required": false,
+        "description": "Describe what information to extract from the pages.",
+        "display_name": "Extraction Prompt",
+        "default": "Extract the following data from the provided content."
+      },
+      "schema": {
+        "type": "JSON",
+        "required": true,
+        "description": "A JSON Schema object describing the structured fields to extract (e.g. {\"type\":\"object\",\"properties\":{\"title\":{\"type\":\"string\"}},\"required\":[\"title\"]}). See https://json-schema.org for the format.",
+        "display_name": "JSON Schema",
+        "default": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "title"
+          ]
+        }
+      },
+      "enableWebSearch": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Allow the extraction to use web search for additional context.",
+        "display_name": "Enable Web Search",
+        "default": false
+      },
+      "timeout": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Seconds to poll for completion before giving up.",
+        "display_name": "Timeout (seconds)",
+        "default": 300
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-firecrawl",
+    "version": "0.5.0",
+    "action": "batch_scrape",
+    "id": "batch_scrape",
+    "display_name": "Batch Scrape",
+    "description": "Start a batch job that scrapes a list of known URLs and returns a job ID.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "urls": {
+        "type": "ARRAY",
+        "required": true,
+        "description": "The list of page URLs to scrape (at least one). Obtain them from Search Web or Map Website if needed.",
+        "display_name": "URLs"
+      },
+      "format": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Which representation of each page to return.",
+        "display_name": "Output Format",
+        "default": "markdown",
+        "options": [
+          {
+            "label": "Markdown",
+            "value": "markdown"
+          },
+          {
+            "label": "HTML",
+            "value": "html"
+          },
+          {
+            "label": "Raw HTML",
+            "value": "rawHtml"
+          },
+          {
+            "label": "Links",
+            "value": "links"
+          },
+          {
+            "label": "Summary",
+            "value": "summary"
+          }
+        ]
+      },
+      "onlyMainContent": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Return only the main content of each page, excluding headers, navs, footers, etc.",
+        "display_name": "Only Main Content",
+        "default": true
+      },
+      "maxConcurrency": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Maximum number of URLs scraped in parallel.",
+        "display_name": "Max Concurrency"
+      },
+      "timeout": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Maximum time to wait for each page to load, in milliseconds.",
+        "display_name": "Per-Page Timeout (ms)"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-firecrawl",
+    "version": "0.5.0",
+    "action": "get_batch_scrape_results",
+    "id": "get_batch_scrape_results",
+    "display_name": "Get Batch Scrape Results",
+    "description": "Get the status and accumulated page results of a batch scrape job by its ID.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "jobId": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The ID of the batch scrape job to check. Obtain it from the Batch Scrape action result.",
+        "display_name": "Batch Scrape Job ID"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-firecrawl",
+    "version": "0.5.0",
+    "action": "get_batch_scrape_errors",
+    "id": "get_batch_scrape_errors",
+    "display_name": "Get Batch Scrape Errors",
+    "description": "List the URLs that failed in a batch scrape job.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "jobId": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The ID of the batch scrape job whose errors to list. Obtain it from the Batch Scrape action result.",
+        "display_name": "Batch Scrape Job ID"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-firecrawl",
+    "version": "0.5.0",
+    "action": "cancel_batch_scrape",
+    "id": "cancel_batch_scrape",
+    "display_name": "Cancel Batch Scrape",
+    "description": "Cancel an in-flight batch scrape job by its ID.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "jobId": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The ID of the batch scrape job to cancel. Obtain it from the Batch Scrape action result.",
+        "display_name": "Batch Scrape Job ID"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-firecrawl",
+    "version": "0.5.0",
+    "action": "get_crawl_errors",
+    "id": "get_crawl_errors",
+    "display_name": "Get Crawl Errors",
+    "description": "List the URLs that failed or were blocked in a crawl job.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "crawlId": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The ID of the crawl job whose errors to list. Obtain it from the Crawl Website action result or List Active Crawls.",
+        "display_name": "Crawl ID"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-firecrawl",
+    "version": "0.5.0",
+    "action": "cancel_crawl",
+    "id": "cancel_crawl",
+    "display_name": "Cancel Crawl",
+    "description": "Cancel an in-flight crawl job by its ID.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "crawlId": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The ID of the crawl job to cancel. Obtain it from the Crawl Website action result or List Active Crawls.",
+        "display_name": "Crawl ID"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-firecrawl",
+    "version": "0.5.0",
+    "action": "list_active_crawls",
+    "id": "list_active_crawls",
+    "display_name": "List Active Crawls",
+    "description": "List the account's in-flight crawl jobs.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {}
+  },
+  {
+    "piece": "@activepieces/piece-firecrawl",
+    "version": "0.5.0",
+    "action": "search_web",
+    "id": "search_web",
+    "display_name": "Search Web",
+    "description": "Search the web, news, or images for a query. Optionally include each result page as markdown.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "query": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The search query (keywords, like a Google search).",
+        "display_name": "Query"
+      },
+      "limit": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Maximum number of results to return for each source (max 100).",
+        "display_name": "Limit",
+        "default": 5
+      },
+      "lang": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Optional ISO language code to bias results (e.g. \"en\").",
+        "display_name": "Language"
+      },
+      "country": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Optional ISO country code to bias results (e.g. \"us\").",
+        "display_name": "Country"
+      },
+      "timeout": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Maximum time to wait for the search, in milliseconds. Allow more time when Include Page Content is on.",
+        "display_name": "Timeout (ms)"
+      },
+      "sources": {
+        "type": "STATIC_MULTI_SELECT_DROPDOWN",
+        "required": false,
+        "description": "Where to search: \"web\", \"news\" or \"images\". Defaults to web only.",
+        "display_name": "Sources",
+        "options": [
+          {
+            "label": "Web",
+            "value": "web"
+          },
+          {
+            "label": "News",
+            "value": "news"
+          },
+          {
+            "label": "Images",
+            "value": "images"
+          }
+        ]
+      },
+      "timeFilter": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Only return results from this time range: qdr:h (past hour), qdr:d (past day), qdr:w (past week), qdr:m (past month) or qdr:y (past year). Leave empty for any time.",
+        "display_name": "Time Filter",
+        "options": [
+          {
+            "label": "Past hour",
+            "value": "qdr:h"
+          },
+          {
+            "label": "Past day",
+            "value": "qdr:d"
+          },
+          {
+            "label": "Past week",
+            "value": "qdr:w"
+          },
+          {
+            "label": "Past month",
+            "value": "qdr:m"
+          },
+          {
+            "label": "Past year",
+            "value": "qdr:y"
+          }
+        ]
+      },
+      "location": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Optional location to search from (e.g. \"San Francisco,California,United States\").",
+        "display_name": "Location"
+      },
+      "includePageContent": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Also return each result page as markdown (for image results, the page the image is on). Each result with page content uses scrape credits.",
+        "display_name": "Include Page Content",
+        "default": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-firecrawl",
+    "version": "0.5.0",
+    "action": "start_agent",
+    "id": "start_agent",
+    "display_name": "Start Agent",
+    "description": "Start an autonomous Firecrawl (FIRE-1) agent job from a natural-language prompt.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "prompt": {
+        "type": "LONG_TEXT",
+        "required": true,
+        "description": "Natural-language instruction describing what the agent should accomplish.",
+        "display_name": "Prompt"
+      },
+      "urls": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Optional starting URLs for the agent. Obtain them from Search Web or Map Website if needed.",
+        "display_name": "URLs"
+      },
+      "schema": {
+        "type": "JSON",
+        "required": false,
+        "description": "Optional JSON Schema describing the structured result to produce.",
+        "display_name": "Result Schema"
+      },
+      "maxCredits": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Optional credit budget cap for the agent run.",
+        "display_name": "Max Credits"
+      },
+      "strictConstrainToURLs": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "If enabled, the agent may only visit the provided URLs and will not navigate elsewhere.",
+        "display_name": "Strictly Constrain to URLs",
+        "default": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-firecrawl",
+    "version": "0.5.0",
+    "action": "get_agent_status",
+    "id": "get_agent_status",
+    "display_name": "Get Agent Status",
+    "description": "Get the status and result of a Firecrawl (FIRE-1) agent job by its ID.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "jobId": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The ID of the agent job to check. Obtain it from the Start Agent action result.",
+        "display_name": "Agent Job ID"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-tally",
+    "version": "0.6.2",
+    "action": "list_forms",
+    "id": "list_forms",
+    "display_name": "List Forms",
+    "description": "List all forms in your Tally account",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "page": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Page number, starting at 1. Defaults to 1.",
+        "display_name": "Page"
+      },
+      "limit": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Number of forms per page (max 500). Defaults to 50.",
+        "display_name": "Limit"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-tally",
+    "version": "0.6.2",
+    "action": "create_form",
+    "id": "create_form",
+    "display_name": "Create Form",
+    "description": "Create a new form from a blocks definition",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "blocks": {
+        "type": "JSON",
+        "required": true,
+        "description": "Array of Tally block objects that define the form content and fields (titles, inputs, choices, etc). Fetch an existing form with Get Form to see the exact shape blocks must take.",
+        "display_name": "Blocks"
+      },
+      "status": {
+        "type": "STATIC_DROPDOWN",
+        "required": true,
+        "description": "BLANK has no content yet; DRAFT is editable and not publicly accessible; PUBLISHED is live and accepting submissions.",
+        "display_name": "Status",
+        "options": [
+          {
+            "label": "Blank",
+            "value": "BLANK"
+          },
+          {
+            "label": "Draft",
+            "value": "DRAFT"
+          },
+          {
+            "label": "Published",
+            "value": "PUBLISHED"
+          }
+        ]
+      },
+      "workspace_id": {
+        "type": "DROPDOWN",
+        "required": false,
+        "description": "Defaults to your account's default workspace if left empty.",
+        "display_name": "Workspace",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "folder_id": {
+        "type": "DROPDOWN",
+        "required": false,
+        "description": "Only folders inside the selected workspace are shown.",
+        "display_name": "Folder",
+        "refreshers": [
+          "workspace_id"
+        ],
+        "refresh_on_search": false
+      },
+      "template_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Optional Tally template ID to base the form on.",
+        "display_name": "Template ID"
+      },
+      "settings": {
+        "type": "JSON",
+        "required": false,
+        "description": "Optional form settings object (language, notifications, redirects, data retention, styling, password protection, etc).",
+        "display_name": "Settings"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-tally",
+    "version": "0.6.2",
+    "action": "get_form",
+    "id": "get_form",
+    "display_name": "Get Form",
+    "description": "Get a single form by id, including its blocks and settings",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "form_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Only forms this API key can access are listed.",
+        "display_name": "Form",
+        "refreshers": [],
+        "refresh_on_search": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-tally",
+    "version": "0.6.2",
+    "action": "update_form",
+    "id": "update_form",
+    "display_name": "Update Form",
+    "description": "Update a form's name, status, blocks, or settings",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "form_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Only forms this API key can access are listed.",
+        "display_name": "Form",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "name": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Name"
+      },
+      "status": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "",
+        "display_name": "Status",
+        "options": [
+          {
+            "label": "Blank",
+            "value": "BLANK"
+          },
+          {
+            "label": "Draft",
+            "value": "DRAFT"
+          },
+          {
+            "label": "Published",
+            "value": "PUBLISHED"
+          }
+        ]
+      },
+      "blocks": {
+        "type": "JSON",
+        "required": false,
+        "description": "Replaces the entire blocks array. Use Get Form first to fetch the current blocks so you can merge your change into the full array rather than dropping the rest of the form content.",
+        "display_name": "Blocks"
+      },
+      "settings": {
+        "type": "JSON",
+        "required": false,
+        "description": "Replaces the entire settings object. Use Get Form first if you need to preserve other settings.",
+        "display_name": "Settings"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-tally",
+    "version": "0.6.2",
+    "action": "delete_form",
+    "id": "delete_form",
+    "display_name": "Delete Form",
+    "description": "Permanently delete a form",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "form_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Only forms this API key can access are listed.",
+        "display_name": "Form",
+        "refreshers": [],
+        "refresh_on_search": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-tally",
+    "version": "0.6.2",
+    "action": "list_form_questions",
+    "id": "list_form_questions",
+    "display_name": "List Form Questions",
+    "description": "List the questions on a form, with their ids and titles",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "form_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Only forms this API key can access are listed.",
+        "display_name": "Form",
+        "refreshers": [],
+        "refresh_on_search": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-tally",
+    "version": "0.6.2",
+    "action": "list_submissions",
+    "id": "list_submissions",
+    "display_name": "List Submissions",
+    "description": "List a form's submissions, with filters for status and date range",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "form_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Only forms this API key can access are listed.",
+        "display_name": "Form",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "filter": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Filter by submission completion status. Defaults to all.",
+        "display_name": "Filter",
+        "options": [
+          {
+            "label": "All",
+            "value": "all"
+          },
+          {
+            "label": "Completed",
+            "value": "completed"
+          },
+          {
+            "label": "Partial",
+            "value": "partial"
+          }
+        ]
+      },
+      "start_date": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "ISO 8601 date-time. Include submissions on or after this date.",
+        "display_name": "Start Date"
+      },
+      "end_date": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "ISO 8601 date-time. Include submissions on or before this date.",
+        "display_name": "End Date"
+      },
+      "after_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Return submissions after this submission id (cursor-style pagination).",
+        "display_name": "After Submission ID"
+      },
+      "page": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Page number, starting at 1. Defaults to 1.",
+        "display_name": "Page"
+      },
+      "limit": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Submissions per page (max 500). Defaults to 50.",
+        "display_name": "Limit"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-tally",
+    "version": "0.6.2",
+    "action": "get_submission",
+    "id": "get_submission",
+    "display_name": "Get Submission",
+    "description": "Get a single submission by id",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "form_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Only forms this API key can access are listed.",
+        "display_name": "Form",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "submission_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Obtain from List Submissions or the New Submission trigger payload.",
+        "display_name": "Submission ID"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-tally",
+    "version": "0.6.2",
+    "action": "delete_submission",
+    "id": "delete_submission",
+    "display_name": "Delete Submission",
+    "description": "Permanently delete a single submission",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "form_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Only forms this API key can access are listed.",
+        "display_name": "Form",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "submission_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Obtain from List Submissions or Get Submission.",
+        "display_name": "Submission ID"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-tally",
+    "version": "0.6.2",
+    "action": "get_form_metrics",
+    "id": "get_form_metrics",
+    "display_name": "Get Form Metrics",
+    "description": "Get summary metrics for a form over a time period",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "form_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Only forms this API key can access are listed.",
+        "display_name": "Form",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "period": {
+        "type": "STATIC_DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Period",
+        "options": [
+          {
+            "label": "Today",
+            "value": "today"
+          },
+          {
+            "label": "Yesterday",
+            "value": "yesterday"
+          },
+          {
+            "label": "Last 24 hours",
+            "value": "24h"
+          },
+          {
+            "label": "Last 7 days",
+            "value": "7d"
+          },
+          {
+            "label": "Last 30 days",
+            "value": "30d"
+          },
+          {
+            "label": "Last 3 months",
+            "value": "3m"
+          },
+          {
+            "label": "Last 6 months",
+            "value": "6m"
+          },
+          {
+            "label": "Last 12 months",
+            "value": "12m"
+          },
+          {
+            "label": "All time",
+            "value": "all"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-tally",
+    "version": "0.6.2",
+    "action": "get_form_visit_analytics",
+    "id": "get_form_visit_analytics",
+    "display_name": "Get Form Visit Analytics",
+    "description": "Get visit counts over time for a form",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "form_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Only forms this API key can access are listed.",
+        "display_name": "Form",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "period": {
+        "type": "STATIC_DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Period",
+        "options": [
+          {
+            "label": "Today",
+            "value": "today"
+          },
+          {
+            "label": "Yesterday",
+            "value": "yesterday"
+          },
+          {
+            "label": "Last 24 hours",
+            "value": "24h"
+          },
+          {
+            "label": "Last 7 days",
+            "value": "7d"
+          },
+          {
+            "label": "Last 30 days",
+            "value": "30d"
+          },
+          {
+            "label": "Last 3 months",
+            "value": "3m"
+          },
+          {
+            "label": "Last 6 months",
+            "value": "6m"
+          },
+          {
+            "label": "Last 12 months",
+            "value": "12m"
+          },
+          {
+            "label": "All time",
+            "value": "all"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-tally",
+    "version": "0.6.2",
+    "action": "get_form_submission_analytics",
+    "id": "get_form_submission_analytics",
+    "display_name": "Get Form Submission Analytics",
+    "description": "Get completed vs partial submission counts over time for a form",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "form_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Only forms this API key can access are listed.",
+        "display_name": "Form",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "period": {
+        "type": "STATIC_DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Period",
+        "options": [
+          {
+            "label": "Today",
+            "value": "today"
+          },
+          {
+            "label": "Yesterday",
+            "value": "yesterday"
+          },
+          {
+            "label": "Last 24 hours",
+            "value": "24h"
+          },
+          {
+            "label": "Last 7 days",
+            "value": "7d"
+          },
+          {
+            "label": "Last 30 days",
+            "value": "30d"
+          },
+          {
+            "label": "Last 3 months",
+            "value": "3m"
+          },
+          {
+            "label": "Last 6 months",
+            "value": "6m"
+          },
+          {
+            "label": "Last 12 months",
+            "value": "12m"
+          },
+          {
+            "label": "All time",
+            "value": "all"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-tally",
+    "version": "0.6.2",
+    "action": "get_form_analytics_dimensions",
+    "id": "get_form_analytics_dimensions",
+    "display_name": "Get Form Analytics Dimensions",
+    "description": "Get visitor breakdowns by source, browser, OS, device, and location for a form",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "form_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Only forms this API key can access are listed.",
+        "display_name": "Form",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "period": {
+        "type": "STATIC_DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Period",
+        "options": [
+          {
+            "label": "Today",
+            "value": "today"
+          },
+          {
+            "label": "Yesterday",
+            "value": "yesterday"
+          },
+          {
+            "label": "Last 24 hours",
+            "value": "24h"
+          },
+          {
+            "label": "Last 7 days",
+            "value": "7d"
+          },
+          {
+            "label": "Last 30 days",
+            "value": "30d"
+          },
+          {
+            "label": "Last 3 months",
+            "value": "3m"
+          },
+          {
+            "label": "Last 6 months",
+            "value": "6m"
+          },
+          {
+            "label": "Last 12 months",
+            "value": "12m"
+          },
+          {
+            "label": "All time",
+            "value": "all"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-tally",
+    "version": "0.6.2",
+    "action": "get_form_drop_off_analytics",
+    "id": "get_form_drop_off_analytics",
+    "display_name": "Get Form Drop-off Analytics",
+    "description": "Get per-question drop-off rates for a form",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "form_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Only forms this API key can access are listed.",
+        "display_name": "Form",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "period": {
+        "type": "STATIC_DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Period",
+        "options": [
+          {
+            "label": "Today",
+            "value": "today"
+          },
+          {
+            "label": "Yesterday",
+            "value": "yesterday"
+          },
+          {
+            "label": "Last 24 hours",
+            "value": "24h"
+          },
+          {
+            "label": "Last 7 days",
+            "value": "7d"
+          },
+          {
+            "label": "Last 30 days",
+            "value": "30d"
+          },
+          {
+            "label": "Last 3 months",
+            "value": "3m"
+          },
+          {
+            "label": "Last 6 months",
+            "value": "6m"
+          },
+          {
+            "label": "Last 12 months",
+            "value": "12m"
+          },
+          {
+            "label": "All time",
+            "value": "all"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-tally",
+    "version": "0.6.2",
+    "action": "list_workspaces",
+    "id": "list_workspaces",
+    "display_name": "List Workspaces",
+    "description": "List all workspaces in your Tally account",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "page": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Page number, starting at 1. Defaults to 1.",
+        "display_name": "Page"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-tally",
+    "version": "0.6.2",
+    "action": "create_workspace",
+    "id": "create_workspace",
+    "display_name": "Create Workspace",
+    "description": "Create a new workspace",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "name": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "",
+        "display_name": "Name"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-tally",
+    "version": "0.6.2",
+    "action": "get_workspace",
+    "id": "get_workspace",
+    "display_name": "Get Workspace",
+    "description": "Get a single workspace by id",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "workspace_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Workspace",
+        "refreshers": [],
+        "refresh_on_search": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-tally",
+    "version": "0.6.2",
+    "action": "rename_workspace",
+    "id": "rename_workspace",
+    "display_name": "Rename Workspace",
+    "description": "Rename a workspace",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "workspace_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Workspace",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "name": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "",
+        "display_name": "New Name"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-tally",
+    "version": "0.6.2",
+    "action": "delete_workspace",
+    "id": "delete_workspace",
+    "display_name": "Delete Workspace",
+    "description": "Permanently delete a workspace and everything inside it",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "workspace_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Workspace",
+        "refreshers": [],
+        "refresh_on_search": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-tally",
+    "version": "0.6.2",
+    "action": "list_workspace_folders",
+    "id": "list_workspace_folders",
+    "display_name": "List Workspace Folders",
+    "description": "List folders inside a workspace",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "workspace_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Workspace",
+        "refreshers": [],
+        "refresh_on_search": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-tally",
+    "version": "0.6.2",
+    "action": "create_folder",
+    "id": "create_folder",
+    "display_name": "Create Folder",
+    "description": "Create a folder inside a workspace",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "workspace_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Workspace",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "name": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "",
+        "display_name": "Name"
+      },
+      "parent_id": {
+        "type": "DROPDOWN",
+        "required": false,
+        "description": "Only folders inside the selected workspace are shown.",
+        "display_name": "Folder",
+        "refreshers": [
+          "workspace_id"
+        ],
+        "refresh_on_search": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-tally",
+    "version": "0.6.2",
+    "action": "rename_folder",
+    "id": "rename_folder",
+    "display_name": "Rename Folder",
+    "description": "Rename a folder",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "workspace_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Workspace",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "folder_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Only folders inside the selected workspace are shown.",
+        "display_name": "Folder",
+        "refreshers": [
+          "workspace_id"
+        ],
+        "refresh_on_search": false
+      },
+      "name": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "",
+        "display_name": "New Name"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-tally",
+    "version": "0.6.2",
+    "action": "delete_folder",
+    "id": "delete_folder",
+    "display_name": "Delete Folder",
+    "description": "Delete a folder and its subtree, moving contained forms to trash",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "workspace_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Workspace",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "folder_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Only folders inside the selected workspace are shown.",
+        "display_name": "Folder",
+        "refreshers": [
+          "workspace_id"
+        ],
+        "refresh_on_search": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-tally",
+    "version": "0.6.2",
+    "action": "get_current_user",
+    "id": "get_current_user",
+    "display_name": "Get Current User",
+    "description": "Get the connected account's profile and subscription plan",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {}
   }
 ]

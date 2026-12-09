@@ -2,6 +2,7 @@
 !runtime/piece-runner/package.json
 !runtime/piece-runner/package-lock.json
 !runtime/piece-runner/*.mjs
+# BEGIN GENERATED PIECES (sync-pieces.mjs)
 !packages/pieces/community/slack/package.json
 !packages/pieces/community/discord/package.json
 !packages/pieces/community/google-sheets/package.json
@@ -46,4 +47,15 @@
 !packages/pieces/community/woocommerce/package.json
 !packages/pieces/community/cal-com/package.json
 !packages/pieces/community/coda/package.json
+!packages/pieces/community/apollo/package.json
+!packages/pieces/community/close/package.json
+!packages/pieces/community/salesloft/package.json
+!packages/pieces/community/pandadoc/package.json
+!packages/pieces/community/aircall/package.json
+!packages/pieces/community/crisp/package.json
+!packages/pieces/community/postmark/package.json
+!packages/pieces/community/mailgun/package.json
+!packages/pieces/community/firecrawl/package.json
+!packages/pieces/community/tally/package.json
+# END GENERATED PIECES (sync-pieces.mjs)
 !packages/pieces/framework/package.json
