@@ -14737,5 +14737,6441 @@
         ]
       }
     }
+  },
+  {
+    "piece": "@activepieces/piece-intercom",
+    "version": "0.8.3",
+    "action": "find-user",
+    "id": "find-user",
+    "display_name": "Find User",
+    "description": "Finds an existing user.",
+    "auth_kinds": [
+      "OAUTH2",
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "accessToken": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "",
+          "display_name": "Access Token"
+        },
+        "region": {
+          "type": "STATIC_DROPDOWN",
+          "required": true,
+          "description": "",
+          "display_name": "Region",
+          "options": [
+            {
+              "label": "US",
+              "value": "intercom"
+            },
+            {
+              "label": "EU",
+              "value": "eu.intercom"
+            },
+            {
+              "label": "AU",
+              "value": "au.intercom"
+            }
+          ]
+        }
+      }
+    },
+    "props": {
+      "searchField": {
+        "type": "STATIC_DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Search Field",
+        "options": [
+          {
+            "label": "Email",
+            "value": "email"
+          },
+          {
+            "label": "ID",
+            "value": "id"
+          },
+          {
+            "label": "User ID",
+            "value": "external_id"
+          }
+        ]
+      },
+      "searchValue": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "",
+        "display_name": "Search Value"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-intercom",
+    "version": "0.8.3",
+    "action": "find-company",
+    "id": "find-company",
+    "display_name": "Find Company",
+    "description": "Finds an existing company.",
+    "auth_kinds": [
+      "OAUTH2",
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "accessToken": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "",
+          "display_name": "Access Token"
+        },
+        "region": {
+          "type": "STATIC_DROPDOWN",
+          "required": true,
+          "description": "",
+          "display_name": "Region",
+          "options": [
+            {
+              "label": "US",
+              "value": "intercom"
+            },
+            {
+              "label": "EU",
+              "value": "eu.intercom"
+            },
+            {
+              "label": "AU",
+              "value": "au.intercom"
+            }
+          ]
+        }
+      }
+    },
+    "props": {
+      "searchField": {
+        "type": "STATIC_DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Search Field",
+        "options": [
+          {
+            "label": "Name",
+            "value": "name"
+          },
+          {
+            "label": "Company ID",
+            "value": "company_id"
+          }
+        ]
+      },
+      "searchValue": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "",
+        "display_name": "Search Value"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-intercom",
+    "version": "0.8.3",
+    "action": "find-conversation",
+    "id": "find-conversation",
+    "display_name": "Find Conversation",
+    "description": "Searches for conversations using various criteria",
+    "auth_kinds": [
+      "OAUTH2",
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "accessToken": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "",
+          "display_name": "Access Token"
+        },
+        "region": {
+          "type": "STATIC_DROPDOWN",
+          "required": true,
+          "description": "",
+          "display_name": "Region",
+          "options": [
+            {
+              "label": "US",
+              "value": "intercom"
+            },
+            {
+              "label": "EU",
+              "value": "eu.intercom"
+            },
+            {
+              "label": "AU",
+              "value": "au.intercom"
+            }
+          ]
+        }
+      }
+    },
+    "props": {
+      "searchField": {
+        "type": "STATIC_DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Search Field",
+        "options": [
+          {
+            "label": "Conversation ID",
+            "value": "id"
+          },
+          {
+            "label": "Subject",
+            "value": "source.subject"
+          },
+          {
+            "label": "Message Body",
+            "value": "source.body"
+          },
+          {
+            "label": "Author Email",
+            "value": "source.author.email"
+          },
+          {
+            "label": "Assigned Admin",
+            "value": "admin_assignee_id"
+          },
+          {
+            "label": "Team",
+            "value": "team_assignee_id"
+          },
+          {
+            "label": "Tag IDs",
+            "value": "tag_ids"
+          }
+        ]
+      },
+      "matchType": {
+        "type": "STATIC_DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Match Type",
+        "options": [
+          {
+            "label": "Contains",
+            "value": "contains"
+          },
+          {
+            "label": "Equals",
+            "value": "equals"
+          },
+          {
+            "label": "Starts With",
+            "value": "starts_with"
+          }
+        ]
+      },
+      "searchTerm": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "",
+        "display_name": "Search Term"
+      },
+      "status": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "",
+        "display_name": "Status",
+        "options": [
+          {
+            "label": "Open",
+            "value": "open"
+          },
+          {
+            "label": "Closed",
+            "value": "closed"
+          }
+        ]
+      },
+      "updateAfter": {
+        "type": "DATE_TIME",
+        "required": false,
+        "description": "",
+        "display_name": "Update After"
+      },
+      "updateBefore": {
+        "type": "DATE_TIME",
+        "required": false,
+        "description": "",
+        "display_name": "Update Before"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-intercom",
+    "version": "0.8.3",
+    "action": "get-conversation",
+    "id": "get-conversation",
+    "display_name": "Retrieve a Conversation",
+    "description": "Retrieves a specific conversation by ID.",
+    "auth_kinds": [
+      "OAUTH2",
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "accessToken": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "",
+          "display_name": "Access Token"
+        },
+        "region": {
+          "type": "STATIC_DROPDOWN",
+          "required": true,
+          "description": "",
+          "display_name": "Region",
+          "options": [
+            {
+              "label": "US",
+              "value": "intercom"
+            },
+            {
+              "label": "EU",
+              "value": "eu.intercom"
+            },
+            {
+              "label": "AU",
+              "value": "au.intercom"
+            }
+          ]
+        }
+      }
+    },
+    "props": {
+      "conversationId": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Conversation ID",
+        "refreshers": [],
+        "refresh_on_search": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-intercom",
+    "version": "0.8.3",
+    "action": "create-or-update-user",
+    "id": "create-or-update-user",
+    "display_name": "Create/Update User",
+    "description": "Update a user within intercom given an email address.",
+    "auth_kinds": [
+      "OAUTH2",
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "accessToken": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "",
+          "display_name": "Access Token"
+        },
+        "region": {
+          "type": "STATIC_DROPDOWN",
+          "required": true,
+          "description": "",
+          "display_name": "Region",
+          "options": [
+            {
+              "label": "US",
+              "value": "intercom"
+            },
+            {
+              "label": "EU",
+              "value": "eu.intercom"
+            },
+            {
+              "label": "AU",
+              "value": "au.intercom"
+            }
+          ]
+        }
+      }
+    },
+    "props": {
+      "email": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "",
+        "display_name": "Lookup Email"
+      },
+      "name": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Full Name"
+      },
+      "userId": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "User ID"
+      },
+      "phone": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Phone"
+      },
+      "createdAt": {
+        "type": "DATE_TIME",
+        "required": false,
+        "description": "",
+        "display_name": "Created At"
+      },
+      "customAttributes": {
+        "type": "OBJECT",
+        "required": false,
+        "description": "",
+        "display_name": "Custom Attributes"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-intercom",
+    "version": "0.8.3",
+    "action": "replyToConversation",
+    "id": "reply_to_conversation",
+    "display_name": "Reply to conversation",
+    "description": "Reply (as an admin) to a conversation with a contact",
+    "auth_kinds": [
+      "OAUTH2",
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "accessToken": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "",
+          "display_name": "Access Token"
+        },
+        "region": {
+          "type": "STATIC_DROPDOWN",
+          "required": true,
+          "description": "",
+          "display_name": "Region",
+          "options": [
+            {
+              "label": "US",
+              "value": "intercom"
+            },
+            {
+              "label": "EU",
+              "value": "eu.intercom"
+            },
+            {
+              "label": "AU",
+              "value": "au.intercom"
+            }
+          ]
+        }
+      }
+    },
+    "props": {
+      "from": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "From (Admin)",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "conversationId": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Conversation ID",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "body": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "",
+        "display_name": "Message Body"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-intercom",
+    "version": "0.8.3",
+    "action": "addNoteToConversation",
+    "id": "add_note_to_conversation",
+    "display_name": "Add note to conversation",
+    "description": "Add a note (for other admins) to an existing conversation",
+    "auth_kinds": [
+      "OAUTH2",
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "accessToken": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "",
+          "display_name": "Access Token"
+        },
+        "region": {
+          "type": "STATIC_DROPDOWN",
+          "required": true,
+          "description": "",
+          "display_name": "Region",
+          "options": [
+            {
+              "label": "US",
+              "value": "intercom"
+            },
+            {
+              "label": "EU",
+              "value": "eu.intercom"
+            },
+            {
+              "label": "AU",
+              "value": "au.intercom"
+            }
+          ]
+        }
+      }
+    },
+    "props": {
+      "from": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "From (Admin)",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "conversationId": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Conversation ID",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "body": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "",
+        "display_name": "Message Body"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-twilio",
+    "version": "0.7.0",
+    "action": "get_message",
+    "id": "get_message",
+    "display_name": "Get Message",
+    "description": "Get the status and details of a sent or received message.",
+    "auth_kinds": [
+      "BASIC_AUTH"
+    ],
+    "auth": {
+      "kind": "BASIC_AUTH",
+      "props": {}
+    },
+    "props": {
+      "message_sid": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Starts with SM or MM. Shown in the Send SMS output and Twilio logs.",
+        "display_name": "Message SID"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-twilio",
+    "version": "0.7.0",
+    "action": "phone_number_lookup",
+    "id": "phone_number_lookup",
+    "display_name": "Phone Number Lookup",
+    "description": "Look up the carrier and line type (mobile, landline) of a number.",
+    "auth_kinds": [
+      "BASIC_AUTH"
+    ],
+    "auth": {
+      "kind": "BASIC_AUTH",
+      "props": {}
+    },
+    "props": {
+      "phone_number": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Phone number with country code, starting with +.",
+        "display_name": "Phone Number"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-twilio",
+    "version": "0.7.0",
+    "action": "send_sms",
+    "id": "send_sms",
+    "display_name": "Send SMS",
+    "description": "Send an SMS from one of your Twilio numbers.",
+    "auth_kinds": [
+      "BASIC_AUTH"
+    ],
+    "auth": {
+      "kind": "BASIC_AUTH",
+      "props": {}
+    },
+    "props": {
+      "from": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Your Twilio number the text is sent from.",
+        "display_name": "From",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "to": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Phone number with country code, starting with +.",
+        "display_name": "To"
+      },
+      "body": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Up to 1,600 characters. Long texts are split and billed per part.",
+        "display_name": "Message"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-twilio",
+    "version": "0.7.0",
+    "action": "make_call",
+    "id": "make_call",
+    "display_name": "Call Phone",
+    "description": "Call a number and read a message aloud.",
+    "auth_kinds": [
+      "BASIC_AUTH"
+    ],
+    "auth": {
+      "kind": "BASIC_AUTH",
+      "props": {}
+    },
+    "props": {
+      "from": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Your Twilio number the call comes from.",
+        "display_name": "From",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "to": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Phone number with country code, starting with +.",
+        "display_name": "To"
+      },
+      "message": {
+        "type": "LONG_TEXT",
+        "required": true,
+        "description": "Text read aloud to the person who answers.",
+        "display_name": "Message"
+      },
+      "voice": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Empty: your Twilio account's default voice.",
+        "display_name": "Voice",
+        "options": [
+          {
+            "label": "Alice",
+            "value": "alice"
+          },
+          {
+            "label": "Man",
+            "value": "man"
+          },
+          {
+            "label": "Woman",
+            "value": "woman"
+          }
+        ]
+      },
+      "language": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Language the message is read in. Empty: English (US).",
+        "display_name": "Language",
+        "options": [
+          {
+            "label": "English (US)",
+            "value": "en-US"
+          },
+          {
+            "label": "English (UK)",
+            "value": "en-GB"
+          },
+          {
+            "label": "Spanish",
+            "value": "es-ES"
+          },
+          {
+            "label": "French",
+            "value": "fr-FR"
+          },
+          {
+            "label": "German",
+            "value": "de-DE"
+          }
+        ]
+      },
+      "sendDigits": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Keys pressed once the call connects. w pauses 0.5 s, W pauses 1 s.",
+        "display_name": "Keys to Dial"
+      },
+      "timeout": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Seconds to ring before giving up, up to 600. Empty: 60.",
+        "display_name": "Ring Timeout",
+        "default": 60
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-sendgrid",
+    "version": "0.6.3",
+    "action": "find_list_by_name",
+    "id": "find_list_by_name",
+    "display_name": "Find List by Name",
+    "description": "Search for a list by its name",
+    "auth_kinds": [
+      "SECRET_TEXT",
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "name": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The exact name of the list to search for",
+        "display_name": "List Name"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-sendgrid",
+    "version": "0.6.3",
+    "action": "check_global_suppression",
+    "id": "check_global_suppression",
+    "display_name": "Check Global Unsubscribe Status",
+    "description": "Check whether an email address is on the global suppression list",
+    "auth_kinds": [
+      "SECRET_TEXT",
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "email": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Email address to check",
+        "display_name": "Email"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-sendgrid",
+    "version": "0.6.3",
+    "action": "send_email",
+    "id": "send_email",
+    "display_name": "Send Email",
+    "description": "Send a text or HTML email",
+    "auth_kinds": [
+      "SECRET_TEXT",
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "to": {
+        "type": "ARRAY",
+        "required": true,
+        "description": "Emails of the recipients",
+        "display_name": "To"
+      },
+      "from": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Sender email, must be on your SendGrid",
+        "display_name": "From (Email)"
+      },
+      "from_name": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Sender name",
+        "display_name": "From (Name)"
+      },
+      "reply_to": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Email to receive replies on (defaults to sender)",
+        "display_name": "Reply To"
+      },
+      "subject": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "",
+        "display_name": "Subject"
+      },
+      "content_type": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Content Type",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "content": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "HTML is only allowed if you selected HTML as type",
+        "display_name": "Content"
+      },
+      "attachments": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "",
+        "display_name": "Attachments",
+        "properties": {
+          "file": {
+            "type": "FILE",
+            "required": true,
+            "description": "File to attach to the email you want to send",
+            "display_name": "File"
+          },
+          "name": {
+            "type": "SHORT_TEXT",
+            "required": false,
+            "description": "In case you want to change the name of the attachment",
+            "display_name": "Attachment Name"
+          }
+        }
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-sendgrid",
+    "version": "0.6.3",
+    "action": "send_dynamic_template",
+    "id": "send_dynamic_template",
+    "display_name": "Send Dynamic Template",
+    "description": "Send an email using a dynamic template",
+    "auth_kinds": [
+      "SECRET_TEXT",
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "to": {
+        "type": "ARRAY",
+        "required": true,
+        "description": "Emails of the recipients",
+        "display_name": "To"
+      },
+      "from_name": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Sender name",
+        "display_name": "From (Name)"
+      },
+      "from": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Sender email, must be on your SendGrid",
+        "display_name": "From (Email)"
+      },
+      "template_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Dynamic template id",
+        "display_name": "Template Id"
+      },
+      "template_data": {
+        "type": "JSON",
+        "required": true,
+        "description": "Dynamic template data",
+        "display_name": "Template Data"
+      },
+      "reply_to": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Email to receive replies on (defaults to sender)",
+        "display_name": "Reply To"
+      },
+      "attachments": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "",
+        "display_name": "Attachments",
+        "properties": {
+          "file": {
+            "type": "FILE",
+            "required": true,
+            "description": "File to attach to the email you want to send",
+            "display_name": "File"
+          },
+          "name": {
+            "type": "SHORT_TEXT",
+            "required": false,
+            "description": "In case you want to change the name of the attachment",
+            "display_name": "Attachment Name"
+          }
+        }
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-sendgrid",
+    "version": "0.6.3",
+    "action": "create_or_update_contact",
+    "id": "create_or_update_contact",
+    "display_name": "Create or Update Contact",
+    "description": "Add or update a contact, optionally adding them to a list",
+    "auth_kinds": [
+      "SECRET_TEXT",
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "email": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Email address of the contact (used to match existing contacts)",
+        "display_name": "Email"
+      },
+      "first_name": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "First Name"
+      },
+      "last_name": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Last Name"
+      },
+      "list_ids": {
+        "type": "MULTI_SELECT_DROPDOWN",
+        "required": false,
+        "description": "Lists to add the contact to",
+        "display_name": "Lists",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "custom_fields": {
+        "type": "OBJECT",
+        "required": false,
+        "description": "Extra reserved (e.g. city, country) or custom fields as key/value pairs",
+        "display_name": "Additional Fields"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-sendgrid",
+    "version": "0.6.3",
+    "action": "add_to_global_suppression",
+    "id": "add_to_global_suppression",
+    "display_name": "Add to Global Unsubscribe List",
+    "description": "Add one or more email addresses to the global suppression list, stopping all future emails to them",
+    "auth_kinds": [
+      "SECRET_TEXT",
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "emails": {
+        "type": "ARRAY",
+        "required": true,
+        "description": "Email addresses to add to the global suppression list",
+        "display_name": "Emails"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-resend",
+    "version": "0.5.2",
+    "action": "list_emails",
+    "id": "list_emails",
+    "display_name": "List Sent Emails",
+    "description": "Retrieve a list of emails sent from your Resend account",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {}
+  },
+  {
+    "piece": "@activepieces/piece-resend",
+    "version": "0.5.2",
+    "action": "get_email_status",
+    "id": "get_email_status",
+    "display_name": "Get Email Status",
+    "description": "Retrieve the delivery status of a sent email",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "email_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The ID returned when you sent the email",
+        "display_name": "Email ID"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-resend",
+    "version": "0.5.2",
+    "action": "list_audiences",
+    "id": "list_audiences",
+    "display_name": "List Audiences",
+    "description": "Retrieve all contact audiences in your Resend account",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {}
+  },
+  {
+    "piece": "@activepieces/piece-resend",
+    "version": "0.5.2",
+    "action": "get_contact",
+    "id": "get_contact",
+    "display_name": "Get Contact",
+    "description": "Retrieve a single contact by ID or email, across all audiences",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "contact_identifier": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The contact's Resend ID, or their email address.",
+        "display_name": "Contact ID or Email"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-resend",
+    "version": "0.5.2",
+    "action": "send_email",
+    "id": "send_email",
+    "display_name": "Send Email",
+    "description": "Send a text or HTML email",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "to": {
+        "type": "ARRAY",
+        "required": true,
+        "description": "Emails of the recipients",
+        "display_name": "To"
+      },
+      "from_name": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Sender name",
+        "display_name": "Sender Name"
+      },
+      "from": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Sender email",
+        "display_name": "Sender Email (From)"
+      },
+      "bcc": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "List of emails in bcc",
+        "display_name": "BCC"
+      },
+      "cc": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "List of emails in cc",
+        "display_name": "CC"
+      },
+      "reply_to": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Email to receive replies on (defaults to sender)",
+        "display_name": "Reply To"
+      },
+      "subject": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "",
+        "display_name": "Subject"
+      },
+      "content_type": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Content Type",
+        "default": "html",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "content": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "HTML is only allowed if you selected HTML as type",
+        "display_name": "Content"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-resend",
+    "version": "0.5.2",
+    "action": "create_contact",
+    "id": "create_contact",
+    "display_name": "Create Contact",
+    "description": "Add a contact to a Resend audience",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "audience_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Audience",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "email": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "",
+        "display_name": "Email"
+      },
+      "first_name": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "First Name"
+      },
+      "last_name": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Last Name"
+      },
+      "unsubscribed": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "If true, the contact will be unsubscribed from all broadcasts",
+        "display_name": "Unsubscribed",
+        "default": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-monday",
+    "version": "0.4.0",
+    "action": "monday_list_boards",
+    "id": "monday_list_boards",
+    "display_name": "List Boards",
+    "description": "Lists boards, optionally filtered by workspace, IDs or state.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "workspace_ids": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Only return boards in these workspaces. Resolve them with List Workspaces.",
+        "display_name": "Workspace IDs"
+      },
+      "board_ids": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Only return these boards.",
+        "display_name": "Board IDs"
+      },
+      "state": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "",
+        "display_name": "State",
+        "default": "active",
+        "options": [
+          {
+            "label": "Active",
+            "value": "active"
+          },
+          {
+            "label": "Archived",
+            "value": "archived"
+          },
+          {
+            "label": "Deleted",
+            "value": "deleted"
+          },
+          {
+            "label": "All",
+            "value": "all"
+          }
+        ]
+      },
+      "board_kind": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "",
+        "display_name": "Board Kind",
+        "options": [
+          {
+            "label": "Public",
+            "value": "public"
+          },
+          {
+            "label": "Private",
+            "value": "private"
+          },
+          {
+            "label": "Shareable",
+            "value": "share"
+          }
+        ]
+      },
+      "limit": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Boards per page (default 50).",
+        "display_name": "Limit",
+        "default": 50
+      },
+      "page": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Page number, starting at 1.",
+        "display_name": "Page",
+        "default": 1
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-monday",
+    "version": "0.4.0",
+    "action": "monday_list_board_items",
+    "id": "monday_list_board_items",
+    "display_name": "List Board Items",
+    "description": "Lists items on a board (or one group) with cursor pagination.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "board_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The numeric board ID. Resolve it with List Boards.",
+        "display_name": "Board ID"
+      },
+      "group_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "The group ID (e.g. \"topics\"). Resolve it with List Groups.",
+        "display_name": "Group ID"
+      },
+      "limit": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Items per page, 1-500. Defaults to 50.",
+        "display_name": "Limit"
+      },
+      "cursor": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Cursor from a previous page. When set, Group ID and Query Params are ignored.",
+        "display_name": "Cursor"
+      },
+      "query_params": {
+        "type": "JSON",
+        "required": false,
+        "description": "Optional ItemsQuery filter, e.g. {\"rules\": [{\"column_id\": \"status\", \"compare_value\": [1], \"operator\": \"any_of\"}], \"operator\": \"and\", \"order_by\": [{\"column_id\": \"date4\", \"direction\": \"desc\"}]}.",
+        "display_name": "Query Params"
+      },
+      "column_ids": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Only return these column values. Leave empty for all columns.",
+        "display_name": "Column IDs"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-monday",
+    "version": "0.4.0",
+    "action": "monday_get_items",
+    "id": "monday_get_items",
+    "display_name": "Get Items",
+    "description": "Gets one or more items (or subitems) by ID with their column values.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "item_ids": {
+        "type": "ARRAY",
+        "required": true,
+        "description": "Numeric item or subitem IDs (max 100).",
+        "display_name": "Item IDs"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-monday",
+    "version": "0.4.0",
+    "action": "monday_create_board_item",
+    "id": "monday_create_board_item",
+    "display_name": "Create Board Item",
+    "description": "Creates an item on a board with optional column values.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "board_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The numeric board ID. Resolve it with List Boards.",
+        "display_name": "Board ID"
+      },
+      "item_name": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "",
+        "display_name": "Item Name"
+      },
+      "group_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "The group ID (e.g. \"topics\"). Resolve it with List Groups.",
+        "display_name": "Group ID"
+      },
+      "column_values": {
+        "type": "JSON",
+        "required": false,
+        "description": "JSON map of column ID to value, e.g. {\"status\": {\"label\": \"Done\"}, \"date4\": {\"date\": \"2026-01-31\"}, \"text\": \"Hello\"}.",
+        "display_name": "Column Values"
+      },
+      "create_labels_if_missing": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Create missing status/dropdown labels. Requires permission to change the board structure.",
+        "display_name": "Create Labels If Missing",
+        "default": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-monday",
+    "version": "0.4.0",
+    "action": "monday_change_simple_column_value",
+    "id": "monday_change_simple_column_value",
+    "display_name": "Change Simple Column Value",
+    "description": "Sets one column of an item using a plain string.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "board_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The numeric board ID. Resolve it with List Boards.",
+        "display_name": "Board ID"
+      },
+      "item_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The numeric item ID. Resolve it with List Board Items or Search Items by Column Values.",
+        "display_name": "Item ID"
+      },
+      "column_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The column ID (e.g. \"status\", \"date4\"). Resolve it with List Columns.",
+        "display_name": "Column ID"
+      },
+      "value": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "The new value as a string. Leave empty to clear the column.",
+        "display_name": "Value"
+      },
+      "create_labels_if_missing": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Create a missing status/dropdown label. Requires permission to change the board structure.",
+        "display_name": "Create Labels If Missing",
+        "default": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-monday",
+    "version": "0.4.0",
+    "action": "monday_post_item_update",
+    "id": "monday_post_item_update",
+    "display_name": "Post Item Update",
+    "description": "Posts an update on an item, or a reply to an existing update.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "item_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "The numeric item ID. Resolve it with List Board Items or Search Items by Column Values.",
+        "display_name": "Item ID"
+      },
+      "parent_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Set to reply to an existing update (from List Item Updates). Leave empty to post a top-level update on the item.",
+        "display_name": "Parent Update ID"
+      },
+      "body": {
+        "type": "LONG_TEXT",
+        "required": true,
+        "description": "The update text. HTML is supported.",
+        "display_name": "Body"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-calendly",
+    "version": "0.6.0",
+    "action": "list_event_types",
+    "id": "list_event_types",
+    "display_name": "List Event Types",
+    "description": "Lists the event types of a user or organization.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "user": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "User URI (https://api.calendly.com/users/...) or UUID. Leave empty to use the connected user.",
+        "display_name": "User"
+      },
+      "organization": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Organization URI or UUID. When set, lists the whole organization instead of one user.",
+        "display_name": "Organization"
+      },
+      "active": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "",
+        "display_name": "Status",
+        "options": [
+          {
+            "label": "Active only",
+            "value": "true"
+          },
+          {
+            "label": "Inactive only",
+            "value": "false"
+          }
+        ]
+      },
+      "count": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "How many items to return, from 1 to 100.",
+        "display_name": "Page Size",
+        "default": 20
+      },
+      "pageToken": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Next Page Token from a previous call. Leave empty for the first page.",
+        "display_name": "Page Token"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-calendly",
+    "version": "0.6.0",
+    "action": "list_scheduled_events",
+    "id": "list_scheduled_events",
+    "display_name": "List Scheduled Events",
+    "description": "Lists booked Calendly meetings.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "user": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "User URI (https://api.calendly.com/users/...) or UUID. Leave empty to use the connected user.",
+        "display_name": "User"
+      },
+      "organization": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Organization URI or UUID. When set, lists the whole organization instead of one user.",
+        "display_name": "Organization"
+      },
+      "inviteeEmail": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Invitee Email"
+      },
+      "status": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "",
+        "display_name": "Status",
+        "options": [
+          {
+            "label": "Active",
+            "value": "active"
+          },
+          {
+            "label": "Canceled",
+            "value": "canceled"
+          }
+        ]
+      },
+      "minStartTime": {
+        "type": "DATE_TIME",
+        "required": false,
+        "description": "",
+        "display_name": "Starts After"
+      },
+      "maxStartTime": {
+        "type": "DATE_TIME",
+        "required": false,
+        "description": "",
+        "display_name": "Starts Before"
+      },
+      "sort": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "",
+        "display_name": "Sort",
+        "default": "start_time:asc",
+        "options": [
+          {
+            "label": "Start time, earliest first",
+            "value": "start_time:asc"
+          },
+          {
+            "label": "Start time, latest first",
+            "value": "start_time:desc"
+          }
+        ]
+      },
+      "count": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "How many items to return, from 1 to 100.",
+        "display_name": "Page Size",
+        "default": 20
+      },
+      "pageToken": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Next Page Token from a previous call. Leave empty for the first page.",
+        "display_name": "Page Token"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-calendly",
+    "version": "0.6.0",
+    "action": "get_scheduled_event",
+    "id": "get_scheduled_event",
+    "display_name": "Find Event",
+    "description": "Gets a booked meeting by its URI or UUID.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "scheduledEvent": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Scheduled event URI (https://api.calendly.com/scheduled_events/...) or UUID, from List Scheduled Events or a trigger.",
+        "display_name": "Scheduled Event"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-calendly",
+    "version": "0.6.0",
+    "action": "find_invitee_bookings",
+    "id": "find_invitee_bookings",
+    "display_name": "Find Invitee by Email",
+    "description": "Finds the meetings an invitee booked with you, by the invitee's email.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "email": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "",
+        "display_name": "Invitee Email"
+      },
+      "status": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "",
+        "display_name": "Status",
+        "options": [
+          {
+            "label": "Active",
+            "value": "active"
+          },
+          {
+            "label": "Canceled",
+            "value": "canceled"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-calendly",
+    "version": "0.6.0",
+    "action": "create_scheduling_link",
+    "id": "create_scheduling_link",
+    "display_name": "Create Single-Use Scheduling Link",
+    "description": "Creates a booking link for an event type that works for one booking.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "eventType": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Event type URI (https://api.calendly.com/event_types/...) or UUID, from List Event Types.",
+        "display_name": "Event Type"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-calendly",
+    "version": "0.6.0",
+    "action": "cancel_scheduled_event",
+    "id": "cancel_scheduled_event",
+    "display_name": "Cancel Event",
+    "description": "Cancels a booked meeting and notifies the invitees.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "scheduledEvent": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Scheduled event URI (https://api.calendly.com/scheduled_events/...) or UUID, from List Scheduled Events or a trigger.",
+        "display_name": "Scheduled Event"
+      },
+      "reason": {
+        "type": "LONG_TEXT",
+        "required": false,
+        "description": "Shown to the invitees. Up to 10,000 characters.",
+        "display_name": "Reason"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-attio",
+    "version": "0.3.1",
+    "action": "attio_list_objects",
+    "id": "attio_list_objects",
+    "display_name": "List Objects",
+    "description": "Lists all objects in the workspace.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {}
+  },
+  {
+    "piece": "@activepieces/piece-attio",
+    "version": "0.3.1",
+    "action": "attio_query_records",
+    "id": "attio_query_records",
+    "display_name": "Query Records",
+    "description": "Lists records in an object, with optional filter and sort.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "object": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Object slug or ID, e.g. `people`, `companies`, `deals`. Use List Objects to find custom objects.",
+        "display_name": "Object"
+      },
+      "filter": {
+        "type": "JSON",
+        "required": false,
+        "description": "Attio filter object, e.g. {\"name\": \"Acme\"} or {\"$and\": [...]}.",
+        "display_name": "Filter"
+      },
+      "sorts": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Sort order, applied in sequence.",
+        "display_name": "Sorts",
+        "properties": {
+          "attribute": {
+            "type": "SHORT_TEXT",
+            "required": true,
+            "description": "Attribute slug or ID to sort by.",
+            "display_name": "Attribute"
+          },
+          "field": {
+            "type": "SHORT_TEXT",
+            "required": false,
+            "description": "Optional sub-field, e.g. `last_name` for a name attribute.",
+            "display_name": "Field"
+          },
+          "direction": {
+            "type": "STATIC_DROPDOWN",
+            "required": true,
+            "description": "",
+            "display_name": "Direction",
+            "options": [
+              {
+                "label": "Ascending",
+                "value": "asc"
+              },
+              {
+                "label": "Descending",
+                "value": "desc"
+              }
+            ]
+          }
+        }
+      },
+      "limit": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Maximum number of results to return (up to 500).",
+        "display_name": "Limit"
+      },
+      "offset": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Number of results to skip, for pagination.",
+        "display_name": "Offset"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-attio",
+    "version": "0.3.1",
+    "action": "attio_search_records",
+    "id": "attio_search_records",
+    "display_name": "Search Records",
+    "description": "Fuzzy-searches records across objects by name, domain, email or phone.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "query": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Text to search for. An empty string returns default results.",
+        "display_name": "Query"
+      },
+      "objects": {
+        "type": "ARRAY",
+        "required": true,
+        "description": "Object slugs or IDs to search, e.g. `people`, `companies`.",
+        "display_name": "Objects"
+      },
+      "limit": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Maximum number of results to return (up to 25).",
+        "display_name": "Limit"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-attio",
+    "version": "0.3.1",
+    "action": "attio_get_record",
+    "id": "attio_get_record",
+    "display_name": "Get Record",
+    "description": "Gets a record by its ID.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "object": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Object slug or ID, e.g. `people`, `companies`, `deals`. Use List Objects to find custom objects.",
+        "display_name": "Object"
+      },
+      "record_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Record ID (`id.record_id`), from Query Records, Search Records or Create Record.",
+        "display_name": "Record ID"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-attio",
+    "version": "0.3.1",
+    "action": "attio_get_note",
+    "id": "attio_get_note",
+    "display_name": "Get Note",
+    "description": "Gets a note by its ID.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "note_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "From List Notes or Create Note.",
+        "display_name": "Note ID"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-attio",
+    "version": "0.3.1",
+    "action": "attio_create_record",
+    "id": "attio_create_record",
+    "display_name": "Create Record",
+    "description": "Creates a record in any Attio object.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "object": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Object slug or ID, e.g. `people`, `companies`, `deals`. Use List Objects to find custom objects.",
+        "display_name": "Object"
+      },
+      "values": {
+        "type": "JSON",
+        "required": true,
+        "description": "Attribute values keyed by attribute slug, e.g. {\"name\": \"Acme\", \"domains\": [\"acme.com\"]}. Use List Attributes for slugs and types.",
+        "display_name": "Values"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-attio",
+    "version": "0.3.1",
+    "action": "attio_update_record",
+    "id": "attio_update_record",
+    "display_name": "Update Record",
+    "description": "Updates attribute values on a record, appending to multiselect attributes.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "object": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Object slug or ID, e.g. `people`, `companies`, `deals`. Use List Objects to find custom objects.",
+        "display_name": "Object"
+      },
+      "record_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Record ID (`id.record_id`), from Query Records, Search Records or Create Record.",
+        "display_name": "Record ID"
+      },
+      "values": {
+        "type": "JSON",
+        "required": true,
+        "description": "Attribute values keyed by attribute slug, e.g. {\"name\": \"Acme\", \"domains\": [\"acme.com\"]}. Use List Attributes for slugs and types.",
+        "display_name": "Values"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-attio",
+    "version": "0.3.1",
+    "action": "attio_create_note",
+    "id": "attio_create_note",
+    "display_name": "Create Note",
+    "description": "Creates a note on a record.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "parent_object": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Object slug or ID, e.g. `people`, `companies`, `deals`. Use List Objects to find custom objects.",
+        "display_name": "Object"
+      },
+      "parent_record_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "ID of the record the note belongs to.",
+        "display_name": "Record ID"
+      },
+      "title": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "",
+        "display_name": "Title"
+      },
+      "content": {
+        "type": "LONG_TEXT",
+        "required": true,
+        "description": "",
+        "display_name": "Content"
+      },
+      "format": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Defaults to plain text.",
+        "display_name": "Format",
+        "options": [
+          {
+            "label": "Plain text",
+            "value": "plaintext"
+          },
+          {
+            "label": "Markdown",
+            "value": "markdown"
+          }
+        ]
+      },
+      "meeting_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Optional meeting to link, from List Meetings.",
+        "display_name": "Meeting ID"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-klaviyo",
+    "version": "0.2.1",
+    "action": "findProfileByEmailPhone",
+    "id": "find_profile_by_email_phone",
+    "display_name": "Find Profile by Email/Phone",
+    "description": "Find a profile using email or phone number.",
+    "auth_kinds": [
+      "SECRET_TEXT",
+      "OAUTH2"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "search_query": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Enter an email address or phone number (E.164 format recommended)",
+        "display_name": "Email or Phone Number"
+      },
+      "include_additional_data": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Include subscriptions and predictive analytics data",
+        "display_name": "Include Additional Data",
+        "default": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-klaviyo",
+    "version": "0.2.1",
+    "action": "findListByName",
+    "id": "find_list_by_name",
+    "display_name": "Find List by Name",
+    "description": "Find lists by name with optional additional data",
+    "auth_kinds": [
+      "SECRET_TEXT",
+      "OAUTH2"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "search_query": {
+        "type": "LONG_TEXT",
+        "required": true,
+        "description": "Enter list name",
+        "display_name": "List Name(s)"
+      },
+      "include_additional_data": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Include related flow and tag information",
+        "display_name": "Include Additional Data",
+        "default": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-klaviyo",
+    "version": "0.2.1",
+    "action": "createProfile",
+    "id": "create_profile",
+    "display_name": "Create Profile",
+    "description": "Add new user profile with email/SMS subscription options",
+    "auth_kinds": [
+      "SECRET_TEXT",
+      "OAUTH2"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "email": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Email address (recommended identifier)",
+        "display_name": "Email"
+      },
+      "phone_number": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Phone number in E.164 format (e.g., +15005550006)",
+        "display_name": "Phone Number"
+      },
+      "external_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Unique identifier from external system",
+        "display_name": "External ID"
+      },
+      "first_name": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "First Name"
+      },
+      "last_name": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Last Name"
+      },
+      "organization": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Company name",
+        "display_name": "Organization"
+      },
+      "locale": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Language tag (e.g., en-US)",
+        "display_name": "Locale"
+      },
+      "title": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Job Title"
+      },
+      "image": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Profile image URL",
+        "display_name": "Image URL"
+      },
+      "address1": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Street address line 1",
+        "display_name": "Address 1"
+      },
+      "address2": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Street address line 2",
+        "display_name": "Address 2"
+      },
+      "city": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "City"
+      },
+      "country": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Country"
+      },
+      "region": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Region/State"
+      },
+      "zip": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Zip Code"
+      },
+      "timezone": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "IANA timezone (e.g., America/New_York)",
+        "display_name": "Timezone"
+      },
+      "ip": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "IP Address"
+      },
+      "latitude": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Latitude coordinate (4 decimal places recommended)",
+        "display_name": "Latitude"
+      },
+      "longitude": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Longitude coordinate (4 decimal places recommended)",
+        "display_name": "Longitude"
+      },
+      "custom_properties": {
+        "type": "OBJECT",
+        "required": false,
+        "description": "Key-value pairs for segmentation and personalization",
+        "display_name": "Custom Properties"
+      },
+      "include_subscriptions": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Return subscription data in response",
+        "display_name": "Include Subscriptions",
+        "default": false
+      },
+      "include_predictive_analytics": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Return predictive analytics in response",
+        "display_name": "Include Predictive Analytics",
+        "default": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-klaviyo",
+    "version": "0.2.1",
+    "action": "updateProfile",
+    "id": "update_profile",
+    "display_name": "Update Profile",
+    "description": "Update existing profile data and preferences.",
+    "auth_kinds": [
+      "SECRET_TEXT",
+      "OAUTH2"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "profile_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Profile Id",
+        "refreshers": [
+          "auth"
+        ],
+        "refresh_on_search": false
+      },
+      "email": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Individual's email address",
+        "display_name": "Email"
+      },
+      "phone_number": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Phone number in E.164 format (e.g., +15005550006)",
+        "display_name": "Phone Number"
+      },
+      "external_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Unique identifier from external system (e.g., POS system)",
+        "display_name": "External ID"
+      },
+      "anonymous_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Anonymous identifier for the profile",
+        "display_name": "Anonymous ID"
+      },
+      "first_name": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Individual's first name",
+        "display_name": "First Name"
+      },
+      "last_name": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Individual's last name",
+        "display_name": "Last Name"
+      },
+      "organization": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Company or organization name",
+        "display_name": "Organization"
+      },
+      "locale": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Locale in IETF BCP 47 format (e.g., en-US)",
+        "display_name": "Locale"
+      },
+      "title": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Individual's job title",
+        "display_name": "Title"
+      },
+      "image": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "URL pointing to profile image location",
+        "display_name": "Image URL"
+      },
+      "address1": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "First line of street address",
+        "display_name": "Address 1"
+      },
+      "address2": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Second line of street address",
+        "display_name": "Address 2"
+      },
+      "city": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "City name",
+        "display_name": "City"
+      },
+      "country": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Enter 2-letter ISO country code. Popular: US, GB, CA, DE, FR, AU, JP, CN, IN, BR",
+        "display_name": "Country Code"
+      },
+      "region": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Region within country (state/province)",
+        "display_name": "Region"
+      },
+      "zip": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Postal/zip code",
+        "display_name": "Zip Code"
+      },
+      "timezone": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "IANA timezone (e.g., America/New_York)",
+        "display_name": "Timezone"
+      },
+      "ip": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "IP address of the profile",
+        "display_name": "IP Address"
+      },
+      "latitude": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Latitude coordinate (4 decimal places recommended)",
+        "display_name": "Latitude"
+      },
+      "longitude": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Longitude coordinate (4 decimal places recommended)",
+        "display_name": "Longitude"
+      },
+      "custom_properties": {
+        "type": "OBJECT",
+        "required": false,
+        "description": "Key/value pairs for custom profile properties",
+        "display_name": "Custom Properties"
+      },
+      "include_subscriptions": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Include subscription data in response",
+        "display_name": "Include Subscriptions",
+        "default": false
+      },
+      "include_predictive_analytics": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Include predictive analytics data in response",
+        "display_name": "Include Predictive Analytics",
+        "default": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-klaviyo",
+    "version": "0.2.1",
+    "action": "createList",
+    "id": "create_list",
+    "display_name": "Create List",
+    "description": "Create a new subscriber list.",
+    "auth_kinds": [
+      "SECRET_TEXT",
+      "OAUTH2"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "name": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Name for the new list",
+        "display_name": "List Name"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-klaviyo",
+    "version": "0.2.1",
+    "action": "addProfileToList",
+    "id": "add_profile_to_list",
+    "display_name": "Add Profile to List",
+    "description": "Add profiles to a specific list without changing subscription status.",
+    "auth_kinds": [
+      "SECRET_TEXT",
+      "OAUTH2"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "list_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "List Id",
+        "refreshers": [
+          "auth"
+        ],
+        "refresh_on_search": false
+      },
+      "profile_id": {
+        "type": "MULTI_SELECT_DROPDOWN",
+        "required": true,
+        "description": "Select one or more Klaviyo profiles",
+        "display_name": "Profile Ids",
+        "refreshers": [
+          "auth"
+        ],
+        "refresh_on_search": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-supabase",
+    "version": "0.4.1",
+    "action": "list_tables",
+    "id": "list_tables",
+    "display_name": "List Tables",
+    "description": "Returns a list of all public tables and views in the database",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "url": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "Your Supabase project URL (e.g., https://your-project-ref.supabase.co)",
+          "display_name": "Project URL"
+        },
+        "apiKey": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "Service Role Key (for actions) or Anonymous Key (for basic triggers)",
+          "display_name": "API Key"
+        }
+      }
+    },
+    "props": {}
+  },
+  {
+    "piece": "@activepieces/piece-supabase",
+    "version": "0.4.1",
+    "action": "get_table_schema",
+    "id": "get_table_schema",
+    "display_name": "Get Table Schema",
+    "description": "Returns the column definitions for a specific table",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "url": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "Your Supabase project URL (e.g., https://your-project-ref.supabase.co)",
+          "display_name": "Project URL"
+        },
+        "apiKey": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "Service Role Key (for actions) or Anonymous Key (for basic triggers)",
+          "display_name": "API Key"
+        }
+      }
+    },
+    "props": {
+      "table_name": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Only tables exposed through the Supabase Data API are listed.",
+        "display_name": "Table",
+        "refreshers": [],
+        "refresh_on_search": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-supabase",
+    "version": "0.4.1",
+    "action": "search_rows",
+    "id": "search_rows",
+    "display_name": "Search Rows",
+    "description": "Search for rows in a table with filters and pagination",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "url": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "Your Supabase project URL (e.g., https://your-project-ref.supabase.co)",
+          "display_name": "Project URL"
+        },
+        "apiKey": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "Service Role Key (for actions) or Anonymous Key (for basic triggers)",
+          "display_name": "API Key"
+        }
+      }
+    },
+    "props": {
+      "table_name": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Only tables exposed through the Supabase Data API are listed.",
+        "display_name": "Table",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "columns": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Comma-separated. Leave empty to return every column.",
+        "display_name": "Columns"
+      },
+      "filters": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "A row is returned only if it matches every filter.",
+        "display_name": "Filters",
+        "properties": {
+          "field": {
+            "type": "SHORT_TEXT",
+            "required": true,
+            "description": "Use -> for a JSON key.",
+            "display_name": "Column"
+          },
+          "operator": {
+            "type": "STATIC_DROPDOWN",
+            "required": true,
+            "description": "How the column is compared with the value.",
+            "display_name": "Condition",
+            "options": [
+              {
+                "label": "Equals",
+                "value": "eq"
+              },
+              {
+                "label": "Does not equal",
+                "value": "neq"
+              },
+              {
+                "label": "Greater than",
+                "value": "gt"
+              },
+              {
+                "label": "Greater than or equal to",
+                "value": "gte"
+              },
+              {
+                "label": "Less than",
+                "value": "lt"
+              },
+              {
+                "label": "Less than or equal to",
+                "value": "lte"
+              },
+              {
+                "label": "Matches pattern",
+                "value": "like"
+              },
+              {
+                "label": "Matches pattern, any case",
+                "value": "ilike"
+              },
+              {
+                "label": "Is",
+                "value": "is"
+              },
+              {
+                "label": "Is one of",
+                "value": "in"
+              },
+              {
+                "label": "Contains",
+                "value": "contains"
+              },
+              {
+                "label": "Is contained by",
+                "value": "containedBy"
+              }
+            ]
+          },
+          "value": {
+            "type": "SHORT_TEXT",
+            "required": true,
+            "description": "For Is one of, separate values with commas.",
+            "display_name": "Value"
+          }
+        }
+      },
+      "page": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Starts at 1.",
+        "display_name": "Page",
+        "default": 1
+      },
+      "pageSize": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Between 1 and 1000.",
+        "display_name": "Rows Per Page",
+        "default": 20
+      },
+      "countOption": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Leave empty to skip counting; count is then 0.",
+        "display_name": "Total Count",
+        "options": [
+          {
+            "label": "Exact",
+            "value": "exact"
+          },
+          {
+            "label": "Planned",
+            "value": "planned"
+          },
+          {
+            "label": "Estimated",
+            "value": "estimated"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-supabase",
+    "version": "0.4.1",
+    "action": "get_user",
+    "id": "get_user",
+    "display_name": "Get User",
+    "description": "Gets a single user's Auth record by ID. Requires the Service Role Key.",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "url": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "Your Supabase project URL (e.g., https://your-project-ref.supabase.co)",
+          "display_name": "Project URL"
+        },
+        "apiKey": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "Service Role Key (for actions) or Anonymous Key (for basic triggers)",
+          "display_name": "API Key"
+        }
+      }
+    },
+    "props": {
+      "userId": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Find it under Authentication, Users in Supabase.",
+        "display_name": "User ID"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-supabase",
+    "version": "0.4.1",
+    "action": "create_row",
+    "id": "create_row",
+    "display_name": "Create Row",
+    "description": "Create a new row in a table",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "url": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "Your Supabase project URL (e.g., https://your-project-ref.supabase.co)",
+          "display_name": "Project URL"
+        },
+        "apiKey": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "Service Role Key (for actions) or Anonymous Key (for basic triggers)",
+          "display_name": "API Key"
+        }
+      }
+    },
+    "props": {
+      "table_name": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Only tables exposed through the Supabase Data API are listed.",
+        "display_name": "Table",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "row_data": {
+        "type": "DYNAMIC",
+        "required": true,
+        "description": "Pick a table to load one field per column.",
+        "display_name": "Row Data",
+        "refreshers": [
+          "table_name"
+        ]
+      },
+      "return_row": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "When off, the step outputs nothing.",
+        "display_name": "Return Created Row",
+        "default": true
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-supabase",
+    "version": "0.4.1",
+    "action": "update_row",
+    "id": "update_row",
+    "display_name": "Update Row",
+    "description": "Update rows in a table based on filter criteria",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "url": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "Your Supabase project URL (e.g., https://your-project-ref.supabase.co)",
+          "display_name": "Project URL"
+        },
+        "apiKey": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "Service Role Key (for actions) or Anonymous Key (for basic triggers)",
+          "display_name": "API Key"
+        }
+      }
+    },
+    "props": {
+      "table_name": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Only tables exposed through the Supabase Data API are listed.",
+        "display_name": "Table",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "filter_column": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Rows are matched on this column.",
+        "display_name": "Column",
+        "refreshers": [
+          "table_name"
+        ],
+        "refresh_on_search": false
+      },
+      "filter_type": {
+        "type": "STATIC_DROPDOWN",
+        "required": true,
+        "description": "How the column is compared with the value.",
+        "display_name": "Condition",
+        "default": "eq",
+        "options": [
+          {
+            "label": "Equals",
+            "value": "eq"
+          },
+          {
+            "label": "Is one of",
+            "value": "in"
+          },
+          {
+            "label": "Greater than",
+            "value": "gt"
+          }
+        ]
+      },
+      "filter_value": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Used by every condition except Is one of.",
+        "display_name": "Value"
+      },
+      "filter_values": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Used only by Is one of.",
+        "display_name": "Values"
+      },
+      "changes_info": {
+        "type": "MARKDOWN",
+        "required": false,
+        "description": "Empty text, number and date fields keep their current value.",
+        "display_name": "Markdown"
+      },
+      "update_data": {
+        "type": "DYNAMIC",
+        "required": true,
+        "description": "Pick a table to load one field per column.",
+        "display_name": "New Values",
+        "refreshers": [
+          "table_name"
+        ]
+      },
+      "count_updated": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Adds the number of updated rows to the output.",
+        "display_name": "Count Updated Rows",
+        "default": false
+      },
+      "return_updated": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Adds the updated rows to the output.",
+        "display_name": "Return Updated Rows",
+        "default": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-supabase",
+    "version": "0.4.1",
+    "action": "create_user",
+    "id": "create_user",
+    "display_name": "Create User",
+    "description": "Creates a user in Supabase Auth. Requires the Service Role Key.",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "url": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "Your Supabase project URL (e.g., https://your-project-ref.supabase.co)",
+          "display_name": "Project URL"
+        },
+        "apiKey": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "Service Role Key (for actions) or Anonymous Key (for basic triggers)",
+          "display_name": "API Key"
+        }
+      }
+    },
+    "props": {
+      "contact_info": {
+        "type": "MARKDOWN",
+        "required": false,
+        "description": "Enter an email, a phone number, or both.",
+        "display_name": "Markdown"
+      },
+      "email": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Email"
+      },
+      "phone": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Include the country code.",
+        "display_name": "Phone"
+      },
+      "password": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Leave empty for passwordless sign-in.",
+        "display_name": "Password"
+      },
+      "emailConfirm": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Lets the user sign in without confirming by email.",
+        "display_name": "Mark Email as Confirmed",
+        "default": false
+      },
+      "userMetadata": {
+        "type": "JSON",
+        "required": false,
+        "description": "Custom data saved on the user, as JSON.",
+        "display_name": "User Metadata"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-trello",
+    "version": "0.7.1",
+    "action": "list_boards",
+    "id": "list_boards",
+    "display_name": "List Boards (Agent)",
+    "description": "List the Trello boards you can access.",
+    "auth_kinds": [
+      "BASIC_AUTH"
+    ],
+    "auth": {
+      "kind": "BASIC_AUTH",
+      "props": {}
+    },
+    "props": {
+      "member_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Whose boards to list. Defaults to the connected user (\"me\"). Obtain another member id from Search Members.",
+        "display_name": "Member ID"
+      },
+      "filter": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Which boards to include.",
+        "display_name": "Filter",
+        "options": [
+          {
+            "label": "Open",
+            "value": "open"
+          },
+          {
+            "label": "Closed",
+            "value": "closed"
+          },
+          {
+            "label": "All",
+            "value": "all"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-trello",
+    "version": "0.7.1",
+    "action": "list_lists",
+    "id": "list_lists",
+    "display_name": "List Lists (Agent)",
+    "description": "List the lists (columns) on a Trello board.",
+    "auth_kinds": [
+      "BASIC_AUTH"
+    ],
+    "auth": {
+      "kind": "BASIC_AUTH",
+      "props": {}
+    },
+    "props": {
+      "board_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The ID of the board. Obtain it from List Boards.",
+        "display_name": "Board ID"
+      },
+      "filter": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Which lists to include.",
+        "display_name": "Filter",
+        "options": [
+          {
+            "label": "Open",
+            "value": "open"
+          },
+          {
+            "label": "Closed (archived)",
+            "value": "closed"
+          },
+          {
+            "label": "All",
+            "value": "all"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-trello",
+    "version": "0.7.1",
+    "action": "search_cards",
+    "id": "search_cards",
+    "display_name": "Search Cards (Agent)",
+    "description": "Full-text search for Trello cards.",
+    "auth_kinds": [
+      "BASIC_AUTH"
+    ],
+    "auth": {
+      "kind": "BASIC_AUTH",
+      "props": {}
+    },
+    "props": {
+      "query": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The search text to match against cards.",
+        "display_name": "Query"
+      },
+      "board_ids": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Restrict the search to these board ids (obtain from List Boards). Leave empty to search all boards you can access.",
+        "display_name": "Board IDs"
+      },
+      "list_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Restrict the search to a single list id.",
+        "display_name": "List ID"
+      },
+      "limit": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Maximum number of cards to return (1-1000, default 50).",
+        "display_name": "Limit"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-trello",
+    "version": "0.7.1",
+    "action": "get_card_ai",
+    "id": "get_card_ai",
+    "display_name": "Get Card (Agent)",
+    "description": "Get the full details of a Trello card by ID.",
+    "auth_kinds": [
+      "BASIC_AUTH"
+    ],
+    "auth": {
+      "kind": "BASIC_AUTH",
+      "props": {}
+    },
+    "props": {
+      "card_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The ID of the card. Obtain it from Search Cards, List Cards In List, or List Cards In Board.",
+        "display_name": "Card ID"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-trello",
+    "version": "0.7.1",
+    "action": "create_card_ai",
+    "id": "create_card_ai",
+    "display_name": "Create Card (Agent)",
+    "description": "Create a new card in a Trello list.",
+    "auth_kinds": [
+      "BASIC_AUTH"
+    ],
+    "auth": {
+      "kind": "BASIC_AUTH",
+      "props": {}
+    },
+    "props": {
+      "list_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The ID of the list to create the card in. Obtain it from List Lists (which takes a board_id from List Boards).",
+        "display_name": "List ID"
+      },
+      "name": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The name of the card to create.",
+        "display_name": "Card Name"
+      },
+      "description": {
+        "type": "LONG_TEXT",
+        "required": false,
+        "description": "The description of the card to create.",
+        "display_name": "Card Description"
+      },
+      "position": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Place the card on top or bottom of the list.",
+        "display_name": "Position",
+        "options": [
+          {
+            "label": "Top",
+            "value": "top"
+          },
+          {
+            "label": "Bottom",
+            "value": "bottom"
+          }
+        ]
+      },
+      "labels": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Label ids to attach to the card. Obtain them from List Board Labels.",
+        "display_name": "Label IDs"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-trello",
+    "version": "0.7.1",
+    "action": "update_card_ai",
+    "id": "update_card_ai",
+    "display_name": "Update Card (Agent)",
+    "description": "Update fields on an existing Trello card.",
+    "auth_kinds": [
+      "BASIC_AUTH"
+    ],
+    "auth": {
+      "kind": "BASIC_AUTH",
+      "props": {}
+    },
+    "props": {
+      "card_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The ID of the card to update. Obtain it from Search Cards.",
+        "display_name": "Card ID"
+      },
+      "name": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "The new name of the card.",
+        "display_name": "Card Name"
+      },
+      "description": {
+        "type": "LONG_TEXT",
+        "required": false,
+        "description": "The new description of the card.",
+        "display_name": "Card Description"
+      },
+      "list_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Move the card to this list. Obtain the list id from List Lists.",
+        "display_name": "List ID"
+      },
+      "position": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Move the card to a new position.",
+        "display_name": "Position",
+        "options": [
+          {
+            "label": "Top",
+            "value": "top"
+          },
+          {
+            "label": "Bottom",
+            "value": "bottom"
+          }
+        ]
+      },
+      "labels": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Replace the card label set with these label ids. Obtain them from List Board Labels.",
+        "display_name": "Label IDs"
+      },
+      "closed": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Archive (true) or unarchive (false) the card.",
+        "display_name": "Archived"
+      },
+      "due": {
+        "type": "DATE_TIME",
+        "required": false,
+        "description": "Set a due date for the card.",
+        "display_name": "Due Date"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-trello",
+    "version": "0.7.1",
+    "action": "add_comment_to_card",
+    "id": "add_comment_to_card",
+    "display_name": "Add Comment To Card (Agent)",
+    "description": "Add a comment to a Trello card.",
+    "auth_kinds": [
+      "BASIC_AUTH"
+    ],
+    "auth": {
+      "kind": "BASIC_AUTH",
+      "props": {}
+    },
+    "props": {
+      "card_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The ID of the card to comment on. Obtain it from Search Cards.",
+        "display_name": "Card ID"
+      },
+      "text": {
+        "type": "LONG_TEXT",
+        "required": true,
+        "description": "",
+        "display_name": "Comment Text"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-pagerduty",
+    "version": "0.2.0",
+    "action": "list_incidents",
+    "id": "list_incidents",
+    "display_name": "List Incidents",
+    "description": "List PagerDuty incidents with optional filters and pagination.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "statuses": {
+        "type": "STATIC_MULTI_SELECT_DROPDOWN",
+        "required": false,
+        "description": "Optional incident status filters.",
+        "display_name": "Statuses",
+        "options": [
+          {
+            "label": "Triggered",
+            "value": "triggered"
+          },
+          {
+            "label": "Acknowledged",
+            "value": "acknowledged"
+          },
+          {
+            "label": "Resolved",
+            "value": "resolved"
+          }
+        ]
+      },
+      "urgency": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Optional urgency filter.",
+        "display_name": "Urgency",
+        "options": [
+          {
+            "label": "High",
+            "value": "high"
+          },
+          {
+            "label": "Low",
+            "value": "low"
+          }
+        ]
+      },
+      "since": {
+        "type": "DATE_TIME",
+        "required": false,
+        "description": "Optional start of the search window.",
+        "display_name": "Since"
+      },
+      "until": {
+        "type": "DATE_TIME",
+        "required": false,
+        "description": "Optional end of the search window.",
+        "display_name": "Until"
+      },
+      "limit": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Maximum number of incidents to return (1–100).",
+        "display_name": "Limit",
+        "default": 25
+      },
+      "offset": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Pagination offset (number of records to skip).",
+        "display_name": "Offset",
+        "default": 0
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-pagerduty",
+    "version": "0.2.0",
+    "action": "get_incident",
+    "id": "get_incident",
+    "display_name": "Get Incident",
+    "description": "Retrieve a PagerDuty incident by ID.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "incidentId": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The PagerDuty incident ID, for example PABC123.",
+        "display_name": "Incident ID"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-pagerduty",
+    "version": "0.2.0",
+    "action": "create_incident",
+    "id": "create_incident",
+    "display_name": "Create Incident",
+    "description": "Create a new PagerDuty incident using the REST API.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "fromEmail": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "PagerDuty REST write operations require the email address of a valid PagerDuty user on the account.",
+        "display_name": "From Email"
+      },
+      "serviceId": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "The PagerDuty service to associate with the incident.",
+        "display_name": "Service",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "title": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Incident title / summary.",
+        "display_name": "Title"
+      },
+      "urgency": {
+        "type": "STATIC_DROPDOWN",
+        "required": true,
+        "description": "The urgency for the incident.",
+        "display_name": "Urgency",
+        "default": "high",
+        "options": [
+          {
+            "label": "High",
+            "value": "high"
+          },
+          {
+            "label": "Low",
+            "value": "low"
+          }
+        ]
+      },
+      "details": {
+        "type": "LONG_TEXT",
+        "required": false,
+        "description": "Additional incident body text.",
+        "display_name": "Details"
+      },
+      "incidentKey": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "A string that identifies the incident. Duplicate requests with the same key and open incident on the same service will be rejected (de-duplication).",
+        "display_name": "Incident Key"
+      },
+      "assigneeIds": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Comma-separated list of PagerDuty user IDs to assign the incident to. Cannot be used together with Escalation Policy ID.",
+        "display_name": "Assignee IDs"
+      },
+      "priorityId": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "The ID of the priority to assign to this incident.",
+        "display_name": "Priority ID"
+      },
+      "conferenceNumber": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Phone number of the conference bridge.",
+        "display_name": "Conference Number"
+      },
+      "conferenceUrl": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "URL for the conference bridge.",
+        "display_name": "Conference URL"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-pagerduty",
+    "version": "0.2.0",
+    "action": "acknowledge_incident",
+    "id": "acknowledge_incident",
+    "display_name": "Acknowledge Incident",
+    "description": "Acknowledge an existing PagerDuty incident.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "incidentId": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The PagerDuty incident ID, for example PABC123.",
+        "display_name": "Incident ID"
+      },
+      "fromEmail": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "PagerDuty REST write operations require the email address of a valid PagerDuty user on the account.",
+        "display_name": "From Email"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-pagerduty",
+    "version": "0.2.0",
+    "action": "resolve_incident",
+    "id": "resolve_incident",
+    "display_name": "Resolve Incident",
+    "description": "Resolve an existing PagerDuty incident.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "incidentId": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The PagerDuty incident ID, for example PABC123.",
+        "display_name": "Incident ID"
+      },
+      "fromEmail": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "PagerDuty REST write operations require the email address of a valid PagerDuty user on the account.",
+        "display_name": "From Email"
+      },
+      "resolution": {
+        "type": "LONG_TEXT",
+        "required": false,
+        "description": "Optional resolution note. PagerDuty adds this to the resolve log entry.",
+        "display_name": "Resolution"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-sendinblue",
+    "version": "0.4.2",
+    "action": "list_contacts",
+    "id": "list_contacts",
+    "display_name": "List Contacts",
+    "description": "List contacts in a Brevo account, optionally filtered by list, segment, or modification date.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "list_ids": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Only return contacts belonging to these list IDs. Mutually exclusive with Segment ID.",
+        "display_name": "List IDs"
+      },
+      "segment_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Only return contacts belonging to this segment. Mutually exclusive with List IDs.",
+        "display_name": "Segment ID"
+      },
+      "created_since": {
+        "type": "DATE_TIME",
+        "required": false,
+        "description": "Only return contacts created on or after this date.",
+        "display_name": "Created Since"
+      },
+      "modified_since": {
+        "type": "DATE_TIME",
+        "required": false,
+        "description": "Only return contacts modified on or after this date.",
+        "display_name": "Modified Since"
+      },
+      "limit": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Number of contacts to return. Maximum 1000.",
+        "display_name": "Limit",
+        "default": 50
+      },
+      "offset": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Number of contacts to skip, for pagination.",
+        "display_name": "Offset",
+        "default": 0
+      },
+      "sort": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Sort contacts on their creation date.",
+        "display_name": "Sort",
+        "options": [
+          {
+            "label": "Ascending",
+            "value": "asc"
+          },
+          {
+            "label": "Descending",
+            "value": "desc"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-sendinblue",
+    "version": "0.4.2",
+    "action": "find_contact",
+    "id": "find_contact",
+    "display_name": "Find Contact",
+    "description": "Check whether a contact exists in Brevo and fetch its details.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "identifier": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The value to look the contact up by, for example an email address.",
+        "display_name": "Identifier"
+      },
+      "identifier_type": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "How the identifier above should be interpreted.",
+        "display_name": "Identifier Type",
+        "default": "email_id",
+        "options": [
+          {
+            "label": "Email",
+            "value": "email_id"
+          },
+          {
+            "label": "Phone (SMS)",
+            "value": "phone_id"
+          },
+          {
+            "label": "Contact ID",
+            "value": "contact_id"
+          },
+          {
+            "label": "External ID",
+            "value": "ext_id"
+          },
+          {
+            "label": "WhatsApp",
+            "value": "whatsapp_id"
+          },
+          {
+            "label": "Landline Number",
+            "value": "landline_number_id"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-sendinblue",
+    "version": "0.4.2",
+    "action": "get_company",
+    "id": "get_company",
+    "display_name": "Get Company",
+    "description": "Fetch a Brevo CRM company by its id.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "company_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The Brevo company id, e.g. '61a5cd07ca1347c82306ad06'.",
+        "display_name": "Company ID"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-sendinblue",
+    "version": "0.4.2",
+    "action": "create_or_update_contact",
+    "id": "create_or_update_contact",
+    "display_name": "Create or Update Contact",
+    "description": "Create or update an existing contact",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "email": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Email address of the user. Mandatory if \"SMS\" field is not passed in \"attributes\" parameter. Mobile Number in SMS field should be passed with proper country code. For example: {\"SMS\":\"+91xxxxxxxxxx\"} or {\"SMS\":\"0091xxxxxxxxxx\"}",
+        "display_name": "Email"
+      },
+      "ext_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Pass your own Id to create a contact.",
+        "display_name": "External ID"
+      },
+      "attributes": {
+        "type": "OBJECT",
+        "required": false,
+        "description": "Pass the set of attributes and their values. The attribute's parameter should be passed in capital letter while creating a contact. These attributes must be present in your Brevo account. For eg:\n        {\"FNAME\":\"Elly\", \"LNAME\":\"Roger\"}. Only the attributes you list are changed; the rest are left as they are.",
+        "display_name": "Attributes"
+      },
+      "email_blacklisted": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Set this field to blacklist the contact for emails (emailBlacklisted = true). Leave untouched to keep the contact's current setting.",
+        "display_name": "Email Blacklisted?"
+      },
+      "sms_blacklisted": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Set this field to blacklist the contact for SMS (smsBlacklisted = true). Leave untouched to keep the contact's current setting.",
+        "display_name": "SMS Blacklisted?"
+      },
+      "list_ids": {
+        "type": "MULTI_SELECT_DROPDOWN",
+        "required": false,
+        "description": "Lists to add the contact to.",
+        "display_name": "Lists",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "blocked_sender_addresses": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Sender email addresses this contact must not receive transactional email from. Leave empty to change nothing.",
+        "display_name": "Blocked Sender Addresses"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-sendinblue",
+    "version": "0.4.2",
+    "action": "create_company",
+    "id": "create_company",
+    "display_name": "Create Company",
+    "description": "Create a new company record in Brevo CRM.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "name": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Name of the company.",
+        "display_name": "Name"
+      },
+      "attributes": {
+        "type": "OBJECT",
+        "required": false,
+        "description": "Custom company attributes such as domain, industry, phone_number, address, city, country. Attribute keys depend on your Brevo account's CRM configuration.",
+        "display_name": "Attributes"
+      },
+      "country_code": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Country code for any phone number in attributes, e.g. 1 for USA, 44 for UK. Only needed when a phone attribute is set.",
+        "display_name": "Phone Country Code"
+      },
+      "linked_contacts_ids": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Existing Brevo contact IDs to link to this company.",
+        "display_name": "Linked Contact IDs"
+      },
+      "linked_deals_ids": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Existing Brevo deal IDs to link to this company.",
+        "display_name": "Linked Deal IDs"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-sendinblue",
+    "version": "0.4.2",
+    "action": "send_transactional_email",
+    "id": "send_transactional_email",
+    "display_name": "Send Transactional Email",
+    "description": "Send an email from your Brevo account with HTML or plain text content.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "to": {
+        "type": "ARRAY",
+        "required": true,
+        "description": "Recipients of the email.",
+        "display_name": "To",
+        "properties": {
+          "email": {
+            "type": "SHORT_TEXT",
+            "required": true,
+            "description": "",
+            "display_name": "Email"
+          },
+          "name": {
+            "type": "SHORT_TEXT",
+            "required": false,
+            "description": "",
+            "display_name": "Name"
+          }
+        }
+      },
+      "sender_email": {
+        "type": "DROPDOWN",
+        "required": false,
+        "description": "The verified sender the email is sent from.",
+        "display_name": "Sender",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "sender_name": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Overrides the display name of the selected sender.",
+        "display_name": "Sender Name"
+      },
+      "template_id": {
+        "type": "DROPDOWN",
+        "required": false,
+        "description": "Send a saved Brevo template instead of supplying subject and content.",
+        "display_name": "Template",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "subject": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Required unless a template is selected.",
+        "display_name": "Subject"
+      },
+      "html_content": {
+        "type": "LONG_TEXT",
+        "required": false,
+        "description": "Required unless a template is selected.",
+        "display_name": "HTML Content"
+      },
+      "text_content": {
+        "type": "LONG_TEXT",
+        "required": false,
+        "description": "Plain text alternative shown when HTML cannot be rendered.",
+        "display_name": "Text Content"
+      },
+      "params": {
+        "type": "OBJECT",
+        "required": false,
+        "description": "Values substituted into the template placeholders.",
+        "display_name": "Template Parameters"
+      },
+      "cc": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "",
+        "display_name": "CC",
+        "properties": {
+          "email": {
+            "type": "SHORT_TEXT",
+            "required": true,
+            "description": "",
+            "display_name": "Email"
+          },
+          "name": {
+            "type": "SHORT_TEXT",
+            "required": false,
+            "description": "",
+            "display_name": "Name"
+          }
+        }
+      },
+      "bcc": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "",
+        "display_name": "BCC",
+        "properties": {
+          "email": {
+            "type": "SHORT_TEXT",
+            "required": true,
+            "description": "",
+            "display_name": "Email"
+          },
+          "name": {
+            "type": "SHORT_TEXT",
+            "required": false,
+            "description": "",
+            "display_name": "Name"
+          }
+        }
+      },
+      "reply_to_email": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Reply To"
+      },
+      "attachments": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Files attached by public URL. Brevo downloads each URL when sending.",
+        "display_name": "Attachments",
+        "properties": {
+          "url": {
+            "type": "SHORT_TEXT",
+            "required": true,
+            "description": "",
+            "display_name": "URL"
+          },
+          "name": {
+            "type": "SHORT_TEXT",
+            "required": true,
+            "description": "",
+            "display_name": "File Name"
+          }
+        }
+      },
+      "tags": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Labels used to filter this message in Brevo reporting.",
+        "display_name": "Tags"
+      },
+      "scheduled_at": {
+        "type": "DATE_TIME",
+        "required": false,
+        "description": "Send the email at this UTC time instead of immediately.",
+        "display_name": "Scheduled At"
+      },
+      "sandbox": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Validate the request without delivering anything. Brevo checks the payload, sender and credentials, returns a message id, and drops the message: nothing reaches the recipient and no event is logged.",
+        "display_name": "Sandbox Mode"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-posthog",
+    "version": "0.6.1",
+    "action": "list_persons",
+    "id": "list_persons",
+    "display_name": "List Persons",
+    "description": "Get a list of identified users in your PostHog project",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "personal_api_key": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "Your PostHog personal API key",
+          "display_name": "Personal API Key"
+        },
+        "project_id": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "Your PostHog project ID (found in project settings URL)",
+          "display_name": "Project ID"
+        },
+        "api_host": {
+          "type": "SHORT_TEXT",
+          "required": false,
+          "description": "Base URL for private API calls (default: https://us.posthog.com)",
+          "display_name": "API Host",
+          "default": "https://us.posthog.com"
+        },
+        "ingestion_host": {
+          "type": "SHORT_TEXT",
+          "required": false,
+          "description": "Base URL for event capture (default: https://us.i.posthog.com)",
+          "display_name": "Ingestion Host",
+          "default": "https://us.i.posthog.com"
+        }
+      }
+    },
+    "props": {
+      "limit": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Maximum number of persons to return (default: 100)",
+        "display_name": "Limit",
+        "default": 100
+      },
+      "search": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Filter persons by email or name",
+        "display_name": "Search"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-posthog",
+    "version": "0.6.1",
+    "action": "get_feature_flags",
+    "id": "get_feature_flags",
+    "display_name": "Get Feature Flags",
+    "description": "List all feature flags in your PostHog project",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "personal_api_key": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "Your PostHog personal API key",
+          "display_name": "Personal API Key"
+        },
+        "project_id": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "Your PostHog project ID (found in project settings URL)",
+          "display_name": "Project ID"
+        },
+        "api_host": {
+          "type": "SHORT_TEXT",
+          "required": false,
+          "description": "Base URL for private API calls (default: https://us.posthog.com)",
+          "display_name": "API Host",
+          "default": "https://us.posthog.com"
+        },
+        "ingestion_host": {
+          "type": "SHORT_TEXT",
+          "required": false,
+          "description": "Base URL for event capture (default: https://us.i.posthog.com)",
+          "display_name": "Ingestion Host",
+          "default": "https://us.i.posthog.com"
+        }
+      }
+    },
+    "props": {
+      "limit": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Maximum number of feature flags to return (default: 100)",
+        "display_name": "Limit",
+        "default": 100
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-posthog",
+    "version": "0.6.1",
+    "action": "create_event",
+    "id": "create_event",
+    "display_name": "Capture Event",
+    "description": "Capture a custom event in PostHog",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "personal_api_key": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "Your PostHog personal API key",
+          "display_name": "Personal API Key"
+        },
+        "project_id": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "Your PostHog project ID (found in project settings URL)",
+          "display_name": "Project ID"
+        },
+        "api_host": {
+          "type": "SHORT_TEXT",
+          "required": false,
+          "description": "Base URL for private API calls (default: https://us.posthog.com)",
+          "display_name": "API Host",
+          "default": "https://us.posthog.com"
+        },
+        "ingestion_host": {
+          "type": "SHORT_TEXT",
+          "required": false,
+          "description": "Base URL for event capture (default: https://us.i.posthog.com)",
+          "display_name": "Ingestion Host",
+          "default": "https://us.i.posthog.com"
+        }
+      }
+    },
+    "props": {
+      "event": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The name of the event to capture",
+        "display_name": "Event Name"
+      },
+      "distinct_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Unique identifier for the user performing the action (e.g. user ID or email address)",
+        "display_name": "Distinct ID"
+      },
+      "properties": {
+        "type": "OBJECT",
+        "required": false,
+        "description": "Additional event properties as key/value pairs",
+        "display_name": "Properties"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-posthog",
+    "version": "0.6.1",
+    "action": "create_project",
+    "id": "create_project",
+    "display_name": "Create Project",
+    "description": "Create a new PostHog project in your organization",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "personal_api_key": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "Your PostHog personal API key",
+          "display_name": "Personal API Key"
+        },
+        "project_id": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "Your PostHog project ID (found in project settings URL)",
+          "display_name": "Project ID"
+        },
+        "api_host": {
+          "type": "SHORT_TEXT",
+          "required": false,
+          "description": "Base URL for private API calls (default: https://us.posthog.com)",
+          "display_name": "API Host",
+          "default": "https://us.posthog.com"
+        },
+        "ingestion_host": {
+          "type": "SHORT_TEXT",
+          "required": false,
+          "description": "Base URL for event capture (default: https://us.i.posthog.com)",
+          "display_name": "Ingestion Host",
+          "default": "https://us.i.posthog.com"
+        }
+      }
+    },
+    "props": {
+      "organization_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "The organization to create the project in",
+        "display_name": "Organization",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "name": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The name of the new project",
+        "display_name": "Project Name"
+      },
+      "anonymize_ips": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Whether to anonymize incoming IP addresses",
+        "display_name": "Anonymize IPs"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-front",
+    "version": "0.2.2",
+    "action": "findConversation",
+    "id": "find_conversation",
+    "display_name": "Find Conversation",
+    "description": "Find a conversation by search filters such as subject, participants, tags, inbox, etc.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "q": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Front query string (e.g. subject:\"Order\", tag_ids:tag_123, inbox_id:inb_456, etc.). See https://dev.frontapp.com/docs/search-1",
+        "display_name": "Query"
+      },
+      "limit": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Maximum number of conversations to return.",
+        "display_name": "Limit"
+      },
+      "page_token": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Token for pagination.",
+        "display_name": "Page Token"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-front",
+    "version": "0.2.2",
+    "action": "findAccount",
+    "id": "find_account",
+    "display_name": "Find Account",
+    "description": "List company accounts and optionally filter by email domain or external ID.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "email_domain": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Filter accounts by email domain ",
+        "display_name": "Email Domain"
+      },
+      "external_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Filter accounts by external ID",
+        "display_name": "External ID"
+      },
+      "limit": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Maximum number of accounts to return (max 100).",
+        "display_name": "Limit"
+      },
+      "page_token": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Token for pagination.",
+        "display_name": "Page Token"
+      },
+      "sort_by": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Field used to sort the accounts.",
+        "display_name": "Sort By",
+        "options": [
+          {
+            "label": "Created At",
+            "value": "created_at"
+          },
+          {
+            "label": "Updated At",
+            "value": "updated_at"
+          }
+        ]
+      },
+      "sort_order": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Order by which results should be sorted.",
+        "display_name": "Sort Order",
+        "options": [
+          {
+            "label": "Ascending",
+            "value": "asc"
+          },
+          {
+            "label": "Descending",
+            "value": "desc"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-front",
+    "version": "0.2.2",
+    "action": "createContact",
+    "id": "create_contact",
+    "display_name": "Create Contact",
+    "description": "Create a new contact in Front.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "name": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "The name of the contact.",
+        "display_name": "Name"
+      },
+      "description": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "A description for the contact.",
+        "display_name": "Description"
+      },
+      "handles": {
+        "type": "ARRAY",
+        "required": true,
+        "description": "List of contact handles (e.g., email, phone).",
+        "display_name": "Handles",
+        "properties": {
+          "handle": {
+            "type": "SHORT_TEXT",
+            "required": true,
+            "description": "The value of the handle (e.g., email address).",
+            "display_name": "Handle Value"
+          },
+          "source": {
+            "type": "STATIC_DROPDOWN",
+            "required": true,
+            "description": "Type of handle to add.",
+            "display_name": "Handle Type",
+            "options": [
+              {
+                "label": "Email",
+                "value": "email"
+              },
+              {
+                "label": "Phone",
+                "value": "phone"
+              },
+              {
+                "label": "Twitter",
+                "value": "twitter"
+              },
+              {
+                "label": "Facebook",
+                "value": "facebook"
+              },
+              {
+                "label": "Intercom",
+                "value": "intercom"
+              },
+              {
+                "label": "front_chat",
+                "value": "front_chat"
+              },
+              {
+                "label": "custom",
+                "value": "custom"
+              }
+            ]
+          }
+        }
+      },
+      "avatar_url": {
+        "type": "FILE",
+        "required": false,
+        "description": "URL of the contact’s avatar image.",
+        "display_name": "Avatar URL"
+      },
+      "links": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "List of URLs associated with the contact.",
+        "display_name": "Links",
+        "properties": {
+          "link": {
+            "type": "SHORT_TEXT",
+            "required": true,
+            "description": "",
+            "display_name": "Link"
+          }
+        }
+      },
+      "group_names": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "List of group names to associate with the contact.",
+        "display_name": "Group Names",
+        "properties": {
+          "group_names": {
+            "type": "SHORT_TEXT",
+            "required": true,
+            "description": "",
+            "display_name": "Group Name"
+          }
+        }
+      },
+      "list_names": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "List of contact list names this contact belongs to. Front will create any that do not exist.",
+        "display_name": "Contact Lists"
+      },
+      "custom_fields": {
+        "type": "JSON",
+        "required": false,
+        "description": "Custom fields for this contact, as a JSON object (e.g., {\"CRM ID\": \"12345\"}).",
+        "display_name": "Custom Fields",
+        "default": {}
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-front",
+    "version": "0.2.2",
+    "action": "addComment",
+    "id": "add_comment",
+    "display_name": "Add Comment",
+    "description": "Add a comment (internal note) to a conversation in Front.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "conversation_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Select the conversation",
+        "display_name": "Conversation ID",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "author_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Select the teammate",
+        "display_name": "Teammate ID",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "body": {
+        "type": "LONG_TEXT",
+        "required": true,
+        "description": "The content of the comment.",
+        "display_name": "Comment Body"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-front",
+    "version": "0.2.2",
+    "action": "sendReply",
+    "id": "send_reply",
+    "display_name": "Send Reply",
+    "description": "Send a reply to a conversation in Front.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "conversation_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Select the conversation",
+        "display_name": "Conversation ID",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "body": {
+        "type": "LONG_TEXT",
+        "required": true,
+        "description": "The content of the reply message.",
+        "display_name": "Message Body"
+      },
+      "author_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Select the teammate",
+        "display_name": "Teammate ID",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "subject": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "The subject of the reply (for email channels).",
+        "display_name": "Subject"
+      },
+      "to": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "List of recipient handles (email addresses, etc.).",
+        "display_name": "To"
+      },
+      "cc": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "List of CC recipient handles.",
+        "display_name": "CC"
+      },
+      "bcc": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "List of BCC recipient handles.",
+        "display_name": "BCC"
+      },
+      "channel_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Select the channel",
+        "display_name": "Channel ID",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "attachments": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Files to attach. Each entry takes a URL, a base64 data URI, or a file from an earlier step. Front allows 25 MB across all attachments on one message.",
+        "display_name": "Attachments",
+        "properties": {
+          "file": {
+            "type": "FILE",
+            "required": true,
+            "description": "The file to attach.",
+            "display_name": "File"
+          }
+        }
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-front",
+    "version": "0.2.2",
+    "action": "updateConversation",
+    "id": "update_conversation",
+    "display_name": "Update Conversation",
+    "description": "Modify conversation properties: status, assignee, inbox, tags, etc.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "conversation_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Select the conversation",
+        "display_name": "Conversation ID",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "status": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "The new status for the conversation.",
+        "display_name": "Status",
+        "options": [
+          {
+            "label": "Open",
+            "value": "open"
+          },
+          {
+            "label": "Archived",
+            "value": "archived"
+          },
+          {
+            "label": "Deleted",
+            "value": "deleted"
+          }
+        ]
+      },
+      "assignee_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Select the teammate",
+        "display_name": "Teammate ID",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "inbox_id": {
+        "type": "DROPDOWN",
+        "required": false,
+        "description": "Select the inbox",
+        "display_name": "Inbox ID",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "tag_ids": {
+        "type": "MULTI_SELECT_DROPDOWN",
+        "required": false,
+        "description": "Select one or more tags",
+        "display_name": "Tag IDs",
+        "refreshers": [],
+        "refresh_on_search": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-whatsapp",
+    "version": "1.0.1",
+    "action": "list_phone_numbers",
+    "id": "list_phone_numbers",
+    "display_name": "List Phone Numbers",
+    "description": "Lists the phone numbers registered on the business account.",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "access_token": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "Permanent token of a System User with access to the app.",
+          "display_name": "System User Access Token"
+        },
+        "businessAccountId": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "Found under WhatsApp > API Setup in your Meta app.",
+          "display_name": "Business Account ID"
+        },
+        "app_secret": {
+          "type": "SECRET_TEXT",
+          "required": false,
+          "description": "Optional. Your Meta app secret (App settings > Basic). When set, every webhook delivery must carry a valid X-Hub-Signature-256 or it is ignored.",
+          "display_name": "App Secret"
+        }
+      }
+    },
+    "props": {}
+  },
+  {
+    "piece": "@activepieces/piece-whatsapp",
+    "version": "1.0.1",
+    "action": "list_message_templates",
+    "id": "list_message_templates",
+    "display_name": "List Message Templates",
+    "description": "Lists the message templates on the business account, optionally filtered by status.",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "access_token": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "Permanent token of a System User with access to the app.",
+          "display_name": "System User Access Token"
+        },
+        "businessAccountId": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "Found under WhatsApp > API Setup in your Meta app.",
+          "display_name": "Business Account ID"
+        },
+        "app_secret": {
+          "type": "SECRET_TEXT",
+          "required": false,
+          "description": "Optional. Your Meta app secret (App settings > Basic). When set, every webhook delivery must carry a valid X-Hub-Signature-256 or it is ignored.",
+          "display_name": "App Secret"
+        }
+      }
+    },
+    "props": {
+      "status": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Only return templates in this review state. Leave empty for all.",
+        "display_name": "Status",
+        "options": [
+          {
+            "label": "Approved",
+            "value": "APPROVED"
+          },
+          {
+            "label": "Pending",
+            "value": "PENDING"
+          },
+          {
+            "label": "Rejected",
+            "value": "REJECTED"
+          },
+          {
+            "label": "Paused",
+            "value": "PAUSED"
+          },
+          {
+            "label": "Disabled",
+            "value": "DISABLED"
+          }
+        ]
+      },
+      "limit": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Maximum number of templates to return. Defaults to 100.",
+        "display_name": "Limit"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-whatsapp",
+    "version": "1.0.1",
+    "action": "sendMessage",
+    "id": "send_message",
+    "display_name": "Send Message",
+    "description": "Send a text message through WhatsApp",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "access_token": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "Permanent token of a System User with access to the app.",
+          "display_name": "System User Access Token"
+        },
+        "businessAccountId": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "Found under WhatsApp > API Setup in your Meta app.",
+          "display_name": "Business Account ID"
+        },
+        "app_secret": {
+          "type": "SECRET_TEXT",
+          "required": false,
+          "description": "Optional. Your Meta app secret (App settings > Basic). When set, every webhook delivery must carry a valid X-Hub-Signature-256 or it is ignored.",
+          "display_name": "App Secret"
+        }
+      }
+    },
+    "props": {
+      "phone_number_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "The business number the message is sent from.",
+        "display_name": "From Phone Number",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "to": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Recipient's phone number in international format.",
+        "display_name": "To"
+      },
+      "text": {
+        "type": "LONG_TEXT",
+        "required": true,
+        "description": "Plain text, up to 4096 characters.",
+        "display_name": "Message"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-whatsapp",
+    "version": "1.0.1",
+    "action": "send_template",
+    "id": "send_template",
+    "display_name": "Send Template",
+    "description": "Sends an approved template by name with positional parameters.",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "access_token": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "Permanent token of a System User with access to the app.",
+          "display_name": "System User Access Token"
+        },
+        "businessAccountId": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "Found under WhatsApp > API Setup in your Meta app.",
+          "display_name": "Business Account ID"
+        },
+        "app_secret": {
+          "type": "SECRET_TEXT",
+          "required": false,
+          "description": "Optional. Your Meta app secret (App settings > Basic). When set, every webhook delivery must carry a valid X-Hub-Signature-256 or it is ignored.",
+          "display_name": "App Secret"
+        }
+      }
+    },
+    "props": {
+      "phone_number_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "The business number the message is sent from.",
+        "display_name": "From Phone Number",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "to": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Recipient phone number in international format, digits only (for example 962791234567).",
+        "display_name": "To"
+      },
+      "template_name": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Exact template name, for example hello_world. Get it from List Message Templates.",
+        "display_name": "Template Name"
+      },
+      "language_code": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Language and locale of the approved template, for example en_US.",
+        "display_name": "Language Code",
+        "default": "en_US"
+      },
+      "body_parameters": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Values for the body placeholders, in order: the first entry fills {{1}}, the second {{2}}.",
+        "display_name": "Body Parameters"
+      },
+      "header_parameters": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Values for text header placeholders, in order.",
+        "display_name": "Header Parameters"
+      },
+      "button_url_parameters": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "Values for the dynamic URL suffix of the first URL button, in order.",
+        "display_name": "Button URL Parameters"
+      },
+      "reply_to_message_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Optional WhatsApp message ID (wamid) to send this message as a reply to.",
+        "display_name": "Reply To Message ID"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-whatsapp",
+    "version": "1.0.1",
+    "action": "mark_message_as_read",
+    "id": "mark_message_as_read",
+    "display_name": "Mark Message As Read",
+    "description": "Shows the sender blue ticks for a received message, optionally with a typing indicator.",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "access_token": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "Permanent token of a System User with access to the app.",
+          "display_name": "System User Access Token"
+        },
+        "businessAccountId": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "Found under WhatsApp > API Setup in your Meta app.",
+          "display_name": "Business Account ID"
+        },
+        "app_secret": {
+          "type": "SECRET_TEXT",
+          "required": false,
+          "description": "Optional. Your Meta app secret (App settings > Basic). When set, every webhook delivery must carry a valid X-Hub-Signature-256 or it is ignored.",
+          "display_name": "App Secret"
+        }
+      }
+    },
+    "props": {
+      "phone_number_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "The business number the message is sent from.",
+        "display_name": "From Phone Number",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "message_id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The WhatsApp message ID (wamid), for example from the New Incoming Message trigger.",
+        "display_name": "Message ID"
+      },
+      "show_typing_indicator": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Display \"typing…\" to the sender until you reply or 25 seconds pass.",
+        "display_name": "Show Typing Indicator",
+        "default": false
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-woocommerce",
+    "version": "0.4.1",
+    "action": "list_orders",
+    "id": "list_orders",
+    "display_name": "List Orders",
+    "description": "List orders, filtered by status, customer, product, text or date range.",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "baseUrl": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The base URL of your app (e.g https://mystore.com) and it should start with HTTPS only",
+          "display_name": "Base URL"
+        },
+        "consumerKey": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The consumer key generated from your app",
+          "display_name": "Consumer Key"
+        },
+        "consumerSecret": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "The consumer secret generated from your app",
+          "display_name": "Consumer Secret"
+        }
+      }
+    },
+    "props": {
+      "status": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Only return orders with this status. Leave empty for any status except trash.",
+        "display_name": "Status",
+        "options": [
+          {
+            "label": "Pending payment",
+            "value": "pending"
+          },
+          {
+            "label": "Processing",
+            "value": "processing"
+          },
+          {
+            "label": "On hold",
+            "value": "on-hold"
+          },
+          {
+            "label": "Completed",
+            "value": "completed"
+          },
+          {
+            "label": "Cancelled",
+            "value": "cancelled"
+          },
+          {
+            "label": "Refunded",
+            "value": "refunded"
+          },
+          {
+            "label": "Failed",
+            "value": "failed"
+          },
+          {
+            "label": "Trash",
+            "value": "trash"
+          }
+        ]
+      },
+      "customer_id": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Only return orders placed by this customer. Find the id with list_customers.",
+        "display_name": "Customer ID"
+      },
+      "product_id": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Only return orders that contain this product.",
+        "display_name": "Product ID"
+      },
+      "search": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Text to match against order fields such as the billing name or email.",
+        "display_name": "Search"
+      },
+      "after": {
+        "type": "DATE_TIME",
+        "required": false,
+        "description": "Only return orders created after this date and time (ISO 8601).",
+        "display_name": "Created After"
+      },
+      "before": {
+        "type": "DATE_TIME",
+        "required": false,
+        "description": "Only return orders created before this date and time (ISO 8601).",
+        "display_name": "Created Before"
+      },
+      "orderby": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Field to sort by. Defaults to date.",
+        "display_name": "Sort By",
+        "options": [
+          {
+            "label": "Date",
+            "value": "date"
+          },
+          {
+            "label": "ID",
+            "value": "id"
+          },
+          {
+            "label": "Title",
+            "value": "title"
+          },
+          {
+            "label": "Slug",
+            "value": "slug"
+          }
+        ]
+      },
+      "order": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Ascending or descending. Defaults to descending.",
+        "display_name": "Sort Direction",
+        "options": [
+          {
+            "label": "Descending",
+            "value": "desc"
+          },
+          {
+            "label": "Ascending",
+            "value": "asc"
+          }
+        ]
+      },
+      "page": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Page number, starting at 1. If a page comes back with exactly per_page items, request the next page to see more.",
+        "display_name": "Page",
+        "default": 1
+      },
+      "per_page": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Number of items per page, from 1 to 100. Defaults to 10.",
+        "display_name": "Per Page",
+        "default": 10
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-woocommerce",
+    "version": "0.4.1",
+    "action": "get_order",
+    "id": "get_order",
+    "display_name": "Get Order",
+    "description": "Get an order by its ID.",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "baseUrl": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The base URL of your app (e.g https://mystore.com) and it should start with HTTPS only",
+          "display_name": "Base URL"
+        },
+        "consumerKey": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The consumer key generated from your app",
+          "display_name": "Consumer Key"
+        },
+        "consumerSecret": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "The consumer secret generated from your app",
+          "display_name": "Consumer Secret"
+        }
+      }
+    },
+    "props": {
+      "id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Enter the order ID",
+        "display_name": "Order ID"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-woocommerce",
+    "version": "0.4.1",
+    "action": "create_order",
+    "id": "create_order",
+    "display_name": "Create Order",
+    "description": "Create an order with one or more line items.",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "baseUrl": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The base URL of your app (e.g https://mystore.com) and it should start with HTTPS only",
+          "display_name": "Base URL"
+        },
+        "consumerKey": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The consumer key generated from your app",
+          "display_name": "Consumer Key"
+        },
+        "consumerSecret": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "The consumer secret generated from your app",
+          "display_name": "Consumer Secret"
+        }
+      }
+    },
+    "props": {
+      "line_items": {
+        "type": "ARRAY",
+        "required": true,
+        "description": "Products to include in the order",
+        "display_name": "Line Items",
+        "properties": {
+          "product_id": {
+            "type": "SHORT_TEXT",
+            "required": true,
+            "description": "",
+            "display_name": "Product ID"
+          },
+          "quantity": {
+            "type": "NUMBER",
+            "required": true,
+            "description": "",
+            "display_name": "Quantity",
+            "default": 1
+          }
+        }
+      },
+      "customer_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Leave empty for a guest order",
+        "display_name": "Customer ID"
+      },
+      "status": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Status the order is created with",
+        "display_name": "Status",
+        "options": [
+          {
+            "label": "Pending",
+            "value": "pending"
+          },
+          {
+            "label": "Processing",
+            "value": "processing"
+          },
+          {
+            "label": "On hold",
+            "value": "on-hold"
+          },
+          {
+            "label": "Completed",
+            "value": "completed"
+          }
+        ]
+      },
+      "billing_email": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Email address for the order",
+        "display_name": "Billing Email"
+      },
+      "payment_method": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Payment gateway id the order is associated with, e.g. bacs, cheque or cod",
+        "display_name": "Payment Method ID"
+      },
+      "payment_method_title": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Human-readable payment method, e.g. Direct bank transfer",
+        "display_name": "Payment Method Title"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-woocommerce",
+    "version": "0.4.1",
+    "action": "update_order",
+    "id": "update_order",
+    "display_name": "Update Order",
+    "description": "Change the status, customer note or transaction ID of an order.",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "baseUrl": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The base URL of your app (e.g https://mystore.com) and it should start with HTTPS only",
+          "display_name": "Base URL"
+        },
+        "consumerKey": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The consumer key generated from your app",
+          "display_name": "Consumer Key"
+        },
+        "consumerSecret": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "The consumer secret generated from your app",
+          "display_name": "Consumer Secret"
+        }
+      }
+    },
+    "props": {
+      "id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Enter the order ID",
+        "display_name": "Order ID"
+      },
+      "status": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "New status for the order",
+        "display_name": "Status",
+        "options": [
+          {
+            "label": "Pending",
+            "value": "pending"
+          },
+          {
+            "label": "Processing",
+            "value": "processing"
+          },
+          {
+            "label": "On hold",
+            "value": "on-hold"
+          },
+          {
+            "label": "Completed",
+            "value": "completed"
+          },
+          {
+            "label": "Cancelled",
+            "value": "cancelled"
+          },
+          {
+            "label": "Refunded",
+            "value": "refunded"
+          },
+          {
+            "label": "Failed",
+            "value": "failed"
+          }
+        ]
+      },
+      "customer_note": {
+        "type": "LONG_TEXT",
+        "required": false,
+        "description": "Note shown to the customer",
+        "display_name": "Customer Note"
+      },
+      "transaction_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Payment transaction reference",
+        "display_name": "Transaction ID"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-woocommerce",
+    "version": "0.4.1",
+    "action": "list_customers",
+    "id": "list_customers",
+    "display_name": "List Customers",
+    "description": "List customers, filtered by email, text or role.",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "baseUrl": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The base URL of your app (e.g https://mystore.com) and it should start with HTTPS only",
+          "display_name": "Base URL"
+        },
+        "consumerKey": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The consumer key generated from your app",
+          "display_name": "Consumer Key"
+        },
+        "consumerSecret": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "The consumer secret generated from your app",
+          "display_name": "Consumer Secret"
+        }
+      }
+    },
+    "props": {
+      "email": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Exact email address to match.",
+        "display_name": "Email"
+      },
+      "search": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Text to match against names, usernames and emails.",
+        "display_name": "Search"
+      },
+      "role": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "WordPress role to return. Defaults to all roles.",
+        "display_name": "Role",
+        "default": "all",
+        "options": [
+          {
+            "label": "All roles",
+            "value": "all"
+          },
+          {
+            "label": "Customer",
+            "value": "customer"
+          },
+          {
+            "label": "Subscriber",
+            "value": "subscriber"
+          },
+          {
+            "label": "Shop manager",
+            "value": "shop_manager"
+          },
+          {
+            "label": "Administrator",
+            "value": "administrator"
+          }
+        ]
+      },
+      "orderby": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Field to sort by. Defaults to name.",
+        "display_name": "Sort By",
+        "options": [
+          {
+            "label": "Name",
+            "value": "name"
+          },
+          {
+            "label": "ID",
+            "value": "id"
+          },
+          {
+            "label": "Registration date",
+            "value": "registered_date"
+          }
+        ]
+      },
+      "order": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Ascending or descending. Defaults to ascending.",
+        "display_name": "Sort Direction",
+        "options": [
+          {
+            "label": "Ascending",
+            "value": "asc"
+          },
+          {
+            "label": "Descending",
+            "value": "desc"
+          }
+        ]
+      },
+      "page": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Page number, starting at 1. If a page comes back with exactly per_page items, request the next page to see more.",
+        "display_name": "Page",
+        "default": 1
+      },
+      "per_page": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Number of items per page, from 1 to 100. Defaults to 10.",
+        "display_name": "Per Page",
+        "default": 10
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-woocommerce",
+    "version": "0.4.1",
+    "action": "get_customer",
+    "id": "get_customer",
+    "display_name": "Get Customer",
+    "description": "Get a customer by their ID.",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "baseUrl": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The base URL of your app (e.g https://mystore.com) and it should start with HTTPS only",
+          "display_name": "Base URL"
+        },
+        "consumerKey": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The consumer key generated from your app",
+          "display_name": "Consumer Key"
+        },
+        "consumerSecret": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "The consumer secret generated from your app",
+          "display_name": "Consumer Secret"
+        }
+      }
+    },
+    "props": {
+      "id": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Enter the customer ID",
+        "display_name": "Customer ID"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-woocommerce",
+    "version": "0.4.1",
+    "action": "list_products",
+    "id": "list_products",
+    "display_name": "List Products",
+    "description": "List products, filtered by text, SKU, status, category, tag, stock or price.",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "baseUrl": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The base URL of your app (e.g https://mystore.com) and it should start with HTTPS only",
+          "display_name": "Base URL"
+        },
+        "consumerKey": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "The consumer key generated from your app",
+          "display_name": "Consumer Key"
+        },
+        "consumerSecret": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "The consumer secret generated from your app",
+          "display_name": "Consumer Secret"
+        }
+      }
+    },
+    "props": {
+      "search": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Text to match against product names and content.",
+        "display_name": "Search"
+      },
+      "sku": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Exact SKU to match. Separate several SKUs with commas.",
+        "display_name": "SKU"
+      },
+      "status": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Only return products with this status. Leave empty for any status.",
+        "display_name": "Status",
+        "options": [
+          {
+            "label": "Published",
+            "value": "publish"
+          },
+          {
+            "label": "Draft",
+            "value": "draft"
+          },
+          {
+            "label": "Pending review",
+            "value": "pending"
+          },
+          {
+            "label": "Private",
+            "value": "private"
+          }
+        ]
+      },
+      "type": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Only return products of this type.",
+        "display_name": "Product Type",
+        "options": [
+          {
+            "label": "Simple",
+            "value": "simple"
+          },
+          {
+            "label": "Variable",
+            "value": "variable"
+          },
+          {
+            "label": "Grouped",
+            "value": "grouped"
+          },
+          {
+            "label": "External / affiliate",
+            "value": "external"
+          }
+        ]
+      },
+      "category_id": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Only return products in this category. Find ids with list_product_categories.",
+        "display_name": "Category ID"
+      },
+      "tag_id": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Only return products with this tag. Find ids with list_product_tags.",
+        "display_name": "Tag ID"
+      },
+      "stock_status": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Only return products with this stock status.",
+        "display_name": "Stock Status",
+        "options": [
+          {
+            "label": "In stock",
+            "value": "instock"
+          },
+          {
+            "label": "Out of stock",
+            "value": "outofstock"
+          },
+          {
+            "label": "On backorder",
+            "value": "onbackorder"
+          }
+        ]
+      },
+      "on_sale": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Yes returns only products on sale, No only products not on sale. Leave empty for both.",
+        "display_name": "On Sale",
+        "options": [
+          {
+            "label": "Yes",
+            "value": "yes"
+          },
+          {
+            "label": "No",
+            "value": "no"
+          }
+        ]
+      },
+      "min_price": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Only return products priced at or above this amount, e.g. 10.00.",
+        "display_name": "Minimum Price"
+      },
+      "max_price": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Only return products priced at or below this amount, e.g. 99.99.",
+        "display_name": "Maximum Price"
+      },
+      "orderby": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Field to sort by. Defaults to date.",
+        "display_name": "Sort By",
+        "options": [
+          {
+            "label": "Date",
+            "value": "date"
+          },
+          {
+            "label": "ID",
+            "value": "id"
+          },
+          {
+            "label": "Title",
+            "value": "title"
+          },
+          {
+            "label": "Slug",
+            "value": "slug"
+          },
+          {
+            "label": "Price",
+            "value": "price"
+          },
+          {
+            "label": "Popularity",
+            "value": "popularity"
+          },
+          {
+            "label": "Rating",
+            "value": "rating"
+          }
+        ]
+      },
+      "order": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "Ascending or descending. Defaults to descending.",
+        "display_name": "Sort Direction",
+        "options": [
+          {
+            "label": "Descending",
+            "value": "desc"
+          },
+          {
+            "label": "Ascending",
+            "value": "asc"
+          }
+        ]
+      },
+      "page": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Page number, starting at 1. If a page comes back with exactly per_page items, request the next page to see more.",
+        "display_name": "Page",
+        "default": 1
+      },
+      "per_page": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Number of items per page, from 1 to 100. Defaults to 10.",
+        "display_name": "Per Page",
+        "default": 10
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-cal-com",
+    "version": "0.5.0",
+    "action": "calcom_list_event_types",
+    "id": "calcom_list_event_types",
+    "display_name": "List Event Types",
+    "description": "List Cal.com event types, optionally filtered by owner.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "username": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Only event types owned by this Cal.com username. Leave empty to list your own.",
+        "display_name": "Username"
+      },
+      "event_slug": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Filter to the event type with this exact slug. Requires Username to be set too.",
+        "display_name": "Event Slug"
+      },
+      "org_slug": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Only used together with Username / Event Slug when booking through an organization.",
+        "display_name": "Organization Slug"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-cal-com",
+    "version": "0.5.0",
+    "action": "calcom_get_available_slots",
+    "id": "calcom_get_available_slots",
+    "display_name": "Get Available Slots",
+    "description": "Find bookable time slots for a Cal.com event type within a time range.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "event_type_id": {
+        "type": "NUMBER",
+        "required": true,
+        "description": "Get this from List Event Types.",
+        "display_name": "Event Type ID"
+      },
+      "start": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "ISO 8601 timestamp for the beginning of the search range.",
+        "display_name": "Start"
+      },
+      "end": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "ISO 8601 timestamp for the end of the search range.",
+        "display_name": "End"
+      },
+      "time_zone": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "IANA timezone the returned slots are expressed in.",
+        "display_name": "Timezone"
+      },
+      "duration": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Only for event types offering multiple possible durations.",
+        "display_name": "Duration (Minutes)"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-cal-com",
+    "version": "0.5.0",
+    "action": "calcom_list_bookings",
+    "id": "calcom_list_bookings",
+    "display_name": "List Bookings",
+    "description": "Search Cal.com bookings by status, attendee, event type or date range.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "status": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "",
+        "display_name": "Status",
+        "options": [
+          {
+            "label": "Upcoming",
+            "value": "upcoming"
+          },
+          {
+            "label": "Recurring",
+            "value": "recurring"
+          },
+          {
+            "label": "Past",
+            "value": "past"
+          },
+          {
+            "label": "Cancelled",
+            "value": "cancelled"
+          },
+          {
+            "label": "Unconfirmed",
+            "value": "unconfirmed"
+          }
+        ]
+      },
+      "attendee_email": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Attendee Email"
+      },
+      "attendee_name": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Attendee Name"
+      },
+      "event_type_id": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "",
+        "display_name": "Event Type ID"
+      },
+      "team_id": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Get this from List Teams.",
+        "display_name": "Team ID"
+      },
+      "after_start": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "ISO 8601 timestamp. Only bookings starting after this time.",
+        "display_name": "Starting After"
+      },
+      "before_end": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "ISO 8601 timestamp. Only bookings ending before this time.",
+        "display_name": "Ending Before"
+      },
+      "limit": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "1-100, default 50.",
+        "display_name": "Limit"
+      },
+      "cursor": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Pass the cursor from a previous call to get the next page.",
+        "display_name": "Cursor"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-cal-com",
+    "version": "0.5.0",
+    "action": "calcom_get_booking",
+    "id": "calcom_get_booking",
+    "display_name": "Get Booking",
+    "description": "Get the full details of a single Cal.com booking by its uid, including its attendees.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "booking_uid": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "Get this from List Bookings.",
+        "display_name": "Booking UID"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-cal-com",
+    "version": "0.5.0",
+    "action": "calcom_create_booking",
+    "id": "calcom_create_booking",
+    "display_name": "Create Booking",
+    "description": "Book a Cal.com event type at a specific start time for one attendee.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "event_type_id": {
+        "type": "NUMBER",
+        "required": true,
+        "description": "Get this from List Event Types.",
+        "display_name": "Event Type ID"
+      },
+      "start": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "ISO 8601 timestamp in UTC, e.g. 2026-03-05T15:00:00Z. Get a valid value from Get Available Slots.",
+        "display_name": "Start Time"
+      },
+      "attendee_name": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "",
+        "display_name": "Attendee Name"
+      },
+      "attendee_time_zone": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "IANA timezone, e.g. Europe/Berlin. Get valid values from List Timezones.",
+        "display_name": "Attendee Timezone"
+      },
+      "attendee_email": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Attendee Email"
+      },
+      "attendee_phone_number": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "International format, e.g. +14155552671.",
+        "display_name": "Attendee Phone Number"
+      },
+      "guests": {
+        "type": "ARRAY",
+        "required": false,
+        "description": "",
+        "display_name": "Guest Emails"
+      },
+      "length_in_minutes": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "Only for event types offering multiple possible durations.",
+        "display_name": "Length (Minutes)"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-cal-com",
+    "version": "0.5.0",
+    "action": "calcom_cancel_booking",
+    "id": "calcom_cancel_booking",
+    "display_name": "Cancel Booking",
+    "description": "Cancel an active Cal.com booking by its uid.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "booking_uid": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "",
+        "display_name": "Booking UID"
+      },
+      "cancellation_reason": {
+        "type": "LONG_TEXT",
+        "required": false,
+        "description": "",
+        "display_name": "Cancellation Reason"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-coda",
+    "version": "0.3.1",
+    "action": "list_docs",
+    "id": "list_docs",
+    "display_name": "List Docs",
+    "description": "Lists the docs the connected account can open, one page at a time, with optional search and filters.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "query": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Only docs whose name contains this text.",
+        "display_name": "Search"
+      },
+      "isOwner": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "",
+        "display_name": "Only Docs I Own",
+        "default": false
+      },
+      "isStarred": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "",
+        "display_name": "Only Starred Docs",
+        "default": false
+      },
+      "folderId": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Only docs in this folder (starts with \"fl-\"). Use List Folders to find it.",
+        "display_name": "Folder ID"
+      },
+      "workspaceId": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Only docs in this workspace (starts with \"ws-\").",
+        "display_name": "Workspace ID"
+      },
+      "limit": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "How many items to return in this page (1-100).",
+        "display_name": "Limit",
+        "default": 25
+      },
+      "pageToken": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Leave empty for the first page. To get the next page, pass the Next Page Token from the previous result.",
+        "display_name": "Page Token"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-coda",
+    "version": "0.3.1",
+    "action": "list_doc_tables",
+    "id": "list_doc_tables",
+    "display_name": "List Tables (by Doc ID)",
+    "description": "Lists the tables and views in a doc, one page at a time.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "docId": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The doc ID (for example AbC123xyZ) or the doc's browser link. Use List Docs to find it.",
+        "display_name": "Doc ID or Link"
+      },
+      "tableTypes": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "",
+        "display_name": "Include",
+        "default": "table",
+        "options": [
+          {
+            "label": "Tables only",
+            "value": "table"
+          },
+          {
+            "label": "Views only",
+            "value": "view"
+          },
+          {
+            "label": "Tables and views",
+            "value": "table,view"
+          }
+        ]
+      },
+      "limit": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "How many items to return in this page (1-100).",
+        "display_name": "Limit",
+        "default": 25
+      },
+      "pageToken": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Leave empty for the first page. To get the next page, pass the Next Page Token from the previous result.",
+        "display_name": "Page Token"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-coda",
+    "version": "0.3.1",
+    "action": "list_rows",
+    "id": "list_rows",
+    "display_name": "List Rows",
+    "description": "Lists rows of a table one page at a time, optionally only rows where a column equals a value.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "docId": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The doc ID (for example AbC123xyZ) or the doc's browser link. Use List Docs to find it.",
+        "display_name": "Doc ID or Link"
+      },
+      "tableIdOrName": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The table ID (starts with \"grid-\" or \"table-\") or its exact name. IDs are safer: names can change or repeat. Use List Tables to find it.",
+        "display_name": "Table ID or Name"
+      },
+      "filterColumn": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Optional column ID or name. Only rows where this column equals Filter Value are returned.",
+        "display_name": "Filter Column"
+      },
+      "filterValue": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "The value the Filter Column must equal. Required when Filter Column is set.",
+        "display_name": "Filter Value"
+      },
+      "sortBy": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "",
+        "display_name": "Sort By",
+        "default": "natural",
+        "options": [
+          {
+            "label": "Table order",
+            "value": "natural"
+          },
+          {
+            "label": "Created time (oldest first)",
+            "value": "createdAt"
+          },
+          {
+            "label": "Updated time (oldest first)",
+            "value": "updatedAt"
+          }
+        ]
+      },
+      "useColumnNames": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "When off, values are keyed by column ID, which does not change if a column is renamed.",
+        "display_name": "Key Values by Column Name",
+        "default": true
+      },
+      "valueFormat": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "",
+        "display_name": "Value Format",
+        "default": "simpleWithArrays",
+        "options": [
+          {
+            "label": "Simple (lists as arrays)",
+            "value": "simpleWithArrays"
+          },
+          {
+            "label": "Simple (lists as text)",
+            "value": "simple"
+          },
+          {
+            "label": "Rich (links, people, currency as objects)",
+            "value": "rich"
+          }
+        ]
+      },
+      "visibleOnly": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "",
+        "display_name": "Visible Columns Only",
+        "default": false
+      },
+      "limit": {
+        "type": "NUMBER",
+        "required": false,
+        "description": "How many items to return in this page (1-500).",
+        "display_name": "Limit",
+        "default": 100
+      },
+      "pageToken": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Leave empty for the first page. To get the next page, pass the Next Page Token from the previous result.",
+        "display_name": "Page Token"
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-coda",
+    "version": "0.3.1",
+    "action": "get_row_by_id",
+    "id": "get_row_by_id",
+    "display_name": "Get Row (by ID)",
+    "description": "Gets one row by doc ID, table ID and row ID.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "docId": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The doc ID (for example AbC123xyZ) or the doc's browser link. Use List Docs to find it.",
+        "display_name": "Doc ID or Link"
+      },
+      "tableIdOrName": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The table ID (starts with \"grid-\" or \"table-\") or its exact name. IDs are safer: names can change or repeat. Use List Tables to find it.",
+        "display_name": "Table ID or Name"
+      },
+      "rowIdOrName": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The row ID (starts with \"i-\"), for example from List Rows. A display-column value also works, but if several rows share it Coda picks one at random.",
+        "display_name": "Row ID"
+      },
+      "valueFormat": {
+        "type": "STATIC_DROPDOWN",
+        "required": false,
+        "description": "",
+        "display_name": "Value Format",
+        "default": "simpleWithArrays",
+        "options": [
+          {
+            "label": "Simple (lists as arrays)",
+            "value": "simpleWithArrays"
+          },
+          {
+            "label": "Simple (lists as text)",
+            "value": "simple"
+          },
+          {
+            "label": "Rich (links, people, currency as objects)",
+            "value": "rich"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-coda",
+    "version": "0.3.1",
+    "action": "create_rows",
+    "id": "create_rows",
+    "display_name": "Add Rows",
+    "description": "Adds one or more rows to a table, each given as column → value.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "docId": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The doc ID (for example AbC123xyZ) or the doc's browser link. Use List Docs to find it.",
+        "display_name": "Doc ID or Link"
+      },
+      "tableIdOrName": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The table ID (starts with \"grid-\" or \"table-\") or its exact name. IDs are safer: names can change or repeat. Use List Tables to find it.",
+        "display_name": "Table ID or Name"
+      },
+      "rows": {
+        "type": "JSON",
+        "required": true,
+        "description": "A list of rows, each an object of column name or ID → value. Example: [{\"Name\": \"Ada\", \"Amount\": 5, \"Done\": false}]",
+        "display_name": "Rows",
+        "default": [
+          {
+            "Name": "Example"
+          }
+        ]
+      },
+      "disableParsing": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "When on, Coda does not convert text like \"5\" or \"2026-01-31\" into numbers or dates.",
+        "display_name": "Store Values Exactly as Given",
+        "default": false
+      },
+      "waitForCompletion": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Coda applies changes in the background. When on, the step waits up to 30 seconds until the change is applied; if it takes longer, the step still succeeds with Completed = false and you can check later with Get Mutation Status.",
+        "display_name": "Wait for Coda to Apply",
+        "default": true
+      }
+    }
+  },
+  {
+    "piece": "@activepieces/piece-coda",
+    "version": "0.3.1",
+    "action": "update_row_by_id",
+    "id": "update_row_by_id",
+    "display_name": "Update Row (by ID)",
+    "description": "Changes cells of one row by row ID.",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "docId": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The doc ID (for example AbC123xyZ) or the doc's browser link. Use List Docs to find it.",
+        "display_name": "Doc ID or Link"
+      },
+      "tableIdOrName": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The table ID (starts with \"grid-\" or \"table-\") or its exact name. IDs are safer: names can change or repeat. Use List Tables to find it.",
+        "display_name": "Table ID or Name"
+      },
+      "rowIdOrName": {
+        "type": "SHORT_TEXT",
+        "required": true,
+        "description": "The row ID (starts with \"i-\"), for example from List Rows. A display-column value also works, but if several rows share it Coda picks one at random.",
+        "display_name": "Row ID"
+      },
+      "cells": {
+        "type": "JSON",
+        "required": true,
+        "description": "Object of column name or ID → new value. Use null or \"\" to clear a cell. Example: {\"Status\": \"Closed\", \"Notes\": null}",
+        "display_name": "Cells",
+        "default": {
+          "Name": "New value"
+        }
+      },
+      "disableParsing": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "",
+        "display_name": "Store Values Exactly as Given",
+        "default": false
+      },
+      "waitForCompletion": {
+        "type": "CHECKBOX",
+        "required": false,
+        "description": "Coda applies changes in the background. When on, the step waits up to 30 seconds until the change is applied; if it takes longer, the step still succeeds with Completed = false and you can check later with Get Mutation Status.",
+        "display_name": "Wait for Coda to Apply",
+        "default": true
+      }
+    }
   }
 ]

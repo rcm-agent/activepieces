@@ -141,6 +141,104 @@
     }
   },
   {
+    "piece": "@activepieces/piece-coda",
+    "version": "0.3.1",
+    "trigger": "new-row-created",
+    "display_name": "New Row Created",
+    "description": "Triggers when a new row is added to the selected table.",
+    "strategy": "POLLING",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "docId": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Document",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "tableId": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "",
+        "display_name": "Table",
+        "refreshers": [
+          "docId"
+        ],
+        "refresh_on_search": false
+      }
+    },
+    "sampleData": {
+      "id": "i-xxxxxxx",
+      "type": "row",
+      "href": "https://coda.io/apis/v1/docs/docId/tables/tableId/rows/rowId",
+      "name": "Sample Row Name",
+      "index": 1,
+      "browserLink": "https://coda.io/d/docId/tableId",
+      "createdAt": "2023-01-01T12:00:00.000Z",
+      "updatedAt": "2023-01-01T12:00:00.000Z",
+      "values": {
+        "c-columnId1": "Sample Value",
+        "Column Name 2": 123
+      },
+      "parentTable": {
+        "id": "grid-parentTableId123",
+        "type": "table",
+        "name": "Parent Table Name",
+        "href": "https://coda.io/apis/v1/docs/docId/tables/grid-parentTableId123"
+      }
+    },
+    "outputSchema": {
+      "fields": [
+        {
+          "key": "id",
+          "label": "Row ID",
+          "description": "Use this to read or update the row in a later step."
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "description": "Value of the table's display column for this row."
+        },
+        {
+          "key": "values",
+          "label": "Column Values",
+          "dynamicKey": true,
+          "labelKey": "name",
+          "description": "The row's cells, keyed by your column names. The keys depend on the table, so they differ from doc to doc."
+        },
+        {
+          "key": "index",
+          "label": "Row Index",
+          "format": "number",
+          "description": "Zero-based position of the row in the table."
+        },
+        {
+          "key": "createdAt",
+          "label": "Created At",
+          "format": "datetime"
+        },
+        {
+          "key": "updatedAt",
+          "label": "Updated At",
+          "format": "datetime"
+        },
+        {
+          "key": "browserLink",
+          "label": "Browser Link",
+          "format": "url",
+          "description": "Opens the row in Coda."
+        }
+      ]
+    }
+  },
+  {
     "piece": "@activepieces/piece-discord",
     "version": "0.7.2",
     "trigger": "new_member",
@@ -335,6 +433,902 @@
         }
       ]
     }
+  },
+  {
+    "piece": "@activepieces/piece-front",
+    "version": "0.2.2",
+    "trigger": "newComment",
+    "display_name": "New Comment",
+    "description": "Fires when a new comment is posted on a conversation in Front.",
+    "strategy": "POLLING",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "conversation_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Select the conversation",
+        "display_name": "Conversation ID",
+        "refreshers": [],
+        "refresh_on_search": false
+      }
+    },
+    "sampleData": {
+      "_links": {
+        "self": "https://api.example.com/events/evt_dummy1234"
+      },
+      "id": "evt_dummy1234",
+      "type": "comment",
+      "emitted_at": 1700000000,
+      "conversation": {
+        "_links": {
+          "self": "https://api.example.com/conversations/cnv_dummy5678",
+          "related": {
+            "events": "https://api.example.com/conversations/cnv_dummy5678/events",
+            "followers": "https://api.example.com/conversations/cnv_dummy5678/followers",
+            "messages": "https://api.example.com/conversations/cnv_dummy5678/messages",
+            "comments": "https://api.example.com/conversations/cnv_dummy5678/comments",
+            "inboxes": "https://api.example.com/conversations/cnv_dummy5678/inboxes",
+            "last_message": "https://api.example.com/messages/msg_dummy9012"
+          }
+        },
+        "id": "cnv_dummy5678",
+        "subject": "Re: test",
+        "status": "assigned",
+        "status_id": "sts_dummy0001",
+        "status_category": "open",
+        "ticket_ids": [
+          "SU-2"
+        ],
+        "assignee": {
+          "_links": {
+            "self": "https://api.example.com/teammates/tea_dummy1",
+            "related": {
+              "inboxes": "https://api.example.com/teammates/tea_dummy1/inboxes",
+              "conversations": "https://api.example.com/teammates/tea_dummy1/conversations"
+            }
+          },
+          "id": "tea_dummy1",
+          "email": "dummy.sender@example.com",
+          "username": "dummyuser",
+          "first_name": "Dummy",
+          "last_name": "User",
+          "is_admin": true,
+          "is_available": true,
+          "is_blocked": false,
+          "type": "user",
+          "custom_fields": {}
+        },
+        "recipient": {
+          "_links": {
+            "related": {
+              "contact": "https://api.example.com/contacts/crd_dummy2222"
+            }
+          },
+          "name": "Dummy Recipient",
+          "handle": "recipient@example.com",
+          "role": "to"
+        },
+        "tags": [
+          {
+            "_links": {
+              "self": "https://api.example.com/tags/tag_dummy1",
+              "related": {
+                "conversations": "https://api.example.com/tags/tag_dummy1/conversations",
+                "owner": "https://api.example.com/teammates/tea_dummy1",
+                "parent_tag": null,
+                "children": null
+              }
+            },
+            "id": "tag_dummy1",
+            "name": "Inbox",
+            "highlight": null,
+            "description": null,
+            "is_private": true,
+            "is_visible_in_conversation_lists": false,
+            "updated_at": 1700000100,
+            "created_at": 1700000100
+          },
+          {
+            "_links": {
+              "self": "https://api.example.com/tags/tag_dummy2",
+              "related": {
+                "conversations": "https://api.example.com/tags/tag_dummy2/conversations",
+                "owner": "https://api.example.com/teams/team_dummy1",
+                "parent_tag": null,
+                "children": null
+              }
+            },
+            "id": "tag_dummy2",
+            "name": "YELLOW_STAR",
+            "highlight": null,
+            "description": null,
+            "is_private": false,
+            "is_visible_in_conversation_lists": false,
+            "updated_at": 1700000200,
+            "created_at": 1700000150
+          },
+          {
+            "_links": {
+              "self": "https://api.example.com/tags/tag_dummy3",
+              "related": {
+                "conversations": "https://api.example.com/tags/tag_dummy3/conversations",
+                "owner": "https://api.example.com/teams/team_dummy1",
+                "parent_tag": null,
+                "children": null
+              }
+            },
+            "id": "tag_dummy3",
+            "name": "CHAT",
+            "highlight": null,
+            "description": null,
+            "is_private": false,
+            "is_visible_in_conversation_lists": false,
+            "updated_at": 1700000250,
+            "created_at": 1700000150
+          }
+        ],
+        "links": [
+          {
+            "_links": {
+              "self": "https://api.example.com/links/link_dummy1"
+            },
+            "id": "link_dummy1",
+            "name": "test update link",
+            "type": "web",
+            "external_url": "https://example.com/",
+            "custom_fields": {}
+          }
+        ],
+        "custom_fields": {},
+        "created_at": 1700000050,
+        "waiting_since": 1700000500,
+        "is_private": false,
+        "scheduled_reminders": [],
+        "metadata": {}
+      },
+      "source": {
+        "_meta": {
+          "type": "api"
+        },
+        "data": null
+      },
+      "target": {
+        "_meta": {
+          "type": "comment"
+        },
+        "data": {
+          "_links": {
+            "self": "https://api.example.com/comments/com_dummy1",
+            "related": {
+              "conversation": "https://api.example.com/conversations/cnv_dummy5678",
+              "mentions": "https://api.example.com/comments/com_dummy1/mentions"
+            }
+          },
+          "id": "com_dummy1",
+          "body": "This is a dummy comment for testing purposes.",
+          "posted_at": 1700000000,
+          "author": {
+            "_links": {
+              "self": "https://api.example.com/teammates/tea_dummy1",
+              "related": {
+                "inboxes": "https://api.example.com/teammates/tea_dummy1/inboxes",
+                "conversations": "https://api.example.com/teammates/tea_dummy1/conversations"
+              }
+            },
+            "id": "tea_dummy1",
+            "email": "dummy.sender@example.com",
+            "username": "dummyuser",
+            "first_name": "Dummy",
+            "last_name": "User",
+            "is_admin": true,
+            "is_available": true,
+            "is_blocked": false,
+            "type": "user",
+            "custom_fields": {}
+          },
+          "attachments": [],
+          "is_pinned": false
+        }
+      }
+    },
+    "outputSchema": null
+  },
+  {
+    "piece": "@activepieces/piece-front",
+    "version": "0.2.2",
+    "trigger": "newConversationStateChange",
+    "display_name": "New Conversation State Change",
+    "description": "Triggers when a conversation changes to a specified state.",
+    "strategy": "POLLING",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "conversation_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Select the conversation",
+        "display_name": "Conversation ID",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "desired_state": {
+        "type": "STATIC_DROPDOWN",
+        "required": true,
+        "description": "The state to trigger on (e.g., open, archived, deleted, assigned, etc.).",
+        "display_name": "Desired State",
+        "options": [
+          {
+            "label": "Open",
+            "value": "open"
+          },
+          {
+            "label": "Archived",
+            "value": "archived"
+          },
+          {
+            "label": "Deleted",
+            "value": "deleted"
+          },
+          {
+            "label": "Assigned",
+            "value": "assigned"
+          },
+          {
+            "label": "Unassigned",
+            "value": "unassigned"
+          }
+        ]
+      }
+    },
+    "sampleData": {
+      "_links": {
+        "self": "https://example.api.frontapp.com/conversations/cnv_1jm05qco",
+        "related": {
+          "events": "https://example.api.frontapp.com/conversations/cnv_1jm05qco/events",
+          "followers": "https://example.api.frontapp.com/conversations/cnv_1jm05qco/followers",
+          "messages": "https://example.api.frontapp.com/conversations/cnv_1jm05qco/messages",
+          "comments": "https://example.api.frontapp.com/conversations/cnv_1jm05qco/comments",
+          "inboxes": "https://example.api.frontapp.com/conversations/cnv_1jm05qco/inboxes",
+          "last_message": "https://example.api.frontapp.com/messages/msg_326rt3vs"
+        }
+      },
+      "id": "cnv_1jm05qco",
+      "subject": "Re: test",
+      "status": "assigned",
+      "status_id": "sts_695a3s",
+      "status_category": "open",
+      "ticket_ids": [
+        "SU-2"
+      ],
+      "assignee": {
+        "_links": {
+          "self": "https://example.api.frontapp.com/teammates/tea_mfoko",
+          "related": {
+            "inboxes": "https://example.api.frontapp.com/teammates/tea_mfoko/inboxes",
+            "conversations": "https://example.api.frontapp.com/teammates/tea_mfoko/conversations"
+          }
+        },
+        "id": "tea_mfoko",
+        "email": "jon@example.com",
+        "username": "jon",
+        "first_name": "jon",
+        "last_name": "deo",
+        "is_admin": true,
+        "is_available": true,
+        "is_blocked": false,
+        "type": "user",
+        "custom_fields": {}
+      },
+      "recipient": {
+        "_links": {
+          "related": {
+            "contact": "https://example.api.frontapp.com/contacts/crd_4x1iwyw"
+          }
+        },
+        "name": "jon deo",
+        "handle": "jondeo@gmail.com",
+        "role": "to"
+      },
+      "tags": [
+        {
+          "_links": {
+            "self": "https://example.api.frontapp.com/tags/tag_6958vc",
+            "related": {
+              "conversations": "https://example.api.frontapp.com/tags/tag_6958vc/conversations",
+              "owner": "https://example.api.frontapp.com/teammates/tea_mfoko",
+              "parent_tag": null,
+              "children": null
+            }
+          },
+          "id": "tag_6958vc",
+          "name": "Inbox",
+          "highlight": null,
+          "description": null,
+          "is_private": true,
+          "is_visible_in_conversation_lists": false,
+          "updated_at": 1758518633.403,
+          "created_at": 1758518633.403
+        },
+        {
+          "_links": {
+            "self": "https://example.api.frontapp.com/tags/tag_695n8o",
+            "related": {
+              "conversations": "https://example.api.frontapp.com/tags/tag_695n8o/conversations",
+              "owner": "https://example.api.frontapp.com/teams/tim_8t9ew",
+              "parent_tag": null,
+              "children": null
+            }
+          },
+          "id": "tag_695n8o",
+          "name": "YELLOW_STAR",
+          "highlight": null,
+          "description": null,
+          "is_private": false,
+          "is_visible_in_conversation_lists": false,
+          "updated_at": 1758532572.491,
+          "created_at": 1758531672.777
+        },
+        {
+          "_links": {
+            "self": "https://example.api.frontapp.com/tags/tag_695n6w",
+            "related": {
+              "conversations": "https://example.api.frontapp.com/tags/tag_695n6w/conversations",
+              "owner": "https://example.api.frontapp.com/teams/tim_8t9ew",
+              "parent_tag": null,
+              "children": null
+            }
+          },
+          "id": "tag_695n6w",
+          "name": "CHAT",
+          "highlight": null,
+          "description": null,
+          "is_private": false,
+          "is_visible_in_conversation_lists": false,
+          "updated_at": 1758532572.5,
+          "created_at": 1758531672.726
+        }
+      ],
+      "links": [
+        {
+          "_links": {
+            "self": "https://example.api.frontapp.com/links/top_isetpk"
+          },
+          "id": "top_isetpk",
+          "name": "test update link",
+          "type": "web",
+          "external_url": "https://example.com/",
+          "custom_fields": {}
+        }
+      ],
+      "custom_fields": {},
+      "created_at": 1758531757.285,
+      "waiting_since": 1758534767,
+      "is_private": false,
+      "scheduled_reminders": [],
+      "metadata": {}
+    },
+    "outputSchema": null
+  },
+  {
+    "piece": "@activepieces/piece-front",
+    "version": "0.2.2",
+    "trigger": "newInboundMessage",
+    "display_name": "New Inbound Message",
+    "description": "Fires when a new message is received in a shared inbox.",
+    "strategy": "POLLING",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "inbox_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "The ID of the inbox to monitor for new inbound messages.",
+        "display_name": "Inbox ID"
+      }
+    },
+    "sampleData": {
+      "_links": {
+        "self": "https://api.example.com/events/evt_dummy1234"
+      },
+      "id": "evt_dummy1234",
+      "type": "inbound",
+      "emitted_at": 1700000000,
+      "conversation": {
+        "_links": {
+          "self": "https://api.example.com/conversations/cnv_dummy5678",
+          "related": {
+            "events": "https://api.example.com/conversations/cnv_dummy5678/events",
+            "followers": "https://api.example.com/conversations/cnv_dummy5678/followers",
+            "messages": "https://api.example.com/conversations/cnv_dummy5678/messages",
+            "comments": "https://api.example.com/conversations/cnv_dummy5678/comments",
+            "inboxes": "https://api.example.com/conversations/cnv_dummy5678/inboxes",
+            "last_message": "https://api.example.com/messages/msg_dummy9012"
+          }
+        },
+        "id": "cnv_dummy5678",
+        "subject": "dummy subject",
+        "status": "open",
+        "status_id": "sts_dummy0001",
+        "status_category": "unresolved",
+        "ticket_ids": [
+          "tkt_dummy1111"
+        ],
+        "assignee": "John Doe",
+        "recipient": {
+          "_links": {
+            "related": {
+              "contact": "https://api.example.com/contacts/crd_dummy2222"
+            }
+          },
+          "name": "Jane Doe",
+          "handle": "jane.doe@example.com",
+          "role": "to"
+        },
+        "tags": [
+          "urgent",
+          "test"
+        ],
+        "links": [
+          "https://example.com"
+        ],
+        "custom_fields": {
+          "priority": "high"
+        },
+        "created_at": 1700001000,
+        "waiting_since": 1700000500,
+        "is_private": false,
+        "scheduled_reminders": [
+          1700002000
+        ],
+        "metadata": {
+          "source": "API"
+        }
+      },
+      "source": {
+        "_meta": {
+          "type": "inboxes"
+        },
+        "data": [
+          {
+            "_links": {
+              "self": "https://api.example.com/inboxes/inb_dummy3333",
+              "related": {
+                "channels": "https://api.example.com/inboxes/inb_dummy3333/channels",
+                "conversations": "https://api.example.com/inboxes/inb_dummy3333/conversations",
+                "teammates": "https://api.example.com/inboxes/inb_dummy3333/teammates",
+                "owner": "https://api.example.com/teams/tim_dummy4444"
+              }
+            },
+            "id": "inb_dummy3333",
+            "name": "Dummy Inbox",
+            "is_private": true,
+            "is_public": false,
+            "custom_fields": {},
+            "address": "dummy@example.com",
+            "send_as": "dummy@example.com",
+            "type": "gmail"
+          }
+        ]
+      },
+      "target": {
+        "_meta": {
+          "type": "message"
+        },
+        "data": {
+          "_links": {
+            "self": "https://api.example.com/messages/msg_dummy9012",
+            "related": {
+              "conversation": "https://api.example.com/conversations/cnv_dummy5678",
+              "message_seen": "https://api.example.com/messages/msg_dummy9012/seen"
+            }
+          },
+          "id": "msg_dummy9012",
+          "message_uid": "dummyuid1234567890",
+          "type": "email",
+          "is_inbound": true,
+          "created_at": 1700000100,
+          "blurb": "This is a dummy message generated for testing.",
+          "body": "This is a dummy message body.<br>",
+          "text": "This is a dummy message text.\n",
+          "error_type": null,
+          "version": "1.0",
+          "subject": "dummy message subject",
+          "draft_mode": false,
+          "metadata": {
+            "importance": "low"
+          },
+          "author": {
+            "name": "Dummy Sender",
+            "email": "sender@example.com"
+          },
+          "recipients": [
+            {
+              "_links": {
+                "related": {
+                  "contact": "https://api.example.com/contacts/crd_dummy5555"
+                }
+              },
+              "name": "Recipient One",
+              "handle": "recipient1@example.com",
+              "role": "from"
+            },
+            {
+              "_links": {
+                "related": {
+                  "contact": "https://api.example.com/contacts/crd_dummy6666"
+                }
+              },
+              "name": "Recipient Two",
+              "handle": "recipient2@example.com",
+              "role": "to"
+            }
+          ],
+          "attachments": [
+            "file1.pdf",
+            "image1.png"
+          ],
+          "signature": "Best regards, Dummy Sender",
+          "is_draft": false
+        }
+      }
+    },
+    "outputSchema": null
+  },
+  {
+    "piece": "@activepieces/piece-front",
+    "version": "0.2.2",
+    "trigger": "newOutboundMessage",
+    "display_name": "New Outbound Message",
+    "description": "Fires when a message is sent or replied to in Front.",
+    "strategy": "POLLING",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "inbox_id": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "The ID of the inbox to monitor for new inbound messages.",
+        "display_name": "Inbox ID"
+      }
+    },
+    "sampleData": {
+      "_links": {
+        "self": "https://api.example.com/events/evt_dummy1234"
+      },
+      "id": "evt_dummy1234",
+      "type": "outbound",
+      "emitted_at": 1700000000,
+      "conversation": {
+        "_links": {
+          "self": "https://api.example.com/conversations/cnv_dummy5678",
+          "related": {
+            "events": "https://api.example.com/conversations/cnv_dummy5678/events",
+            "followers": "https://api.example.com/conversations/cnv_dummy5678/followers",
+            "messages": "https://api.example.com/conversations/cnv_dummy5678/messages",
+            "comments": "https://api.example.com/conversations/cnv_dummy5678/comments",
+            "inboxes": "https://api.example.com/conversations/cnv_dummy5678/inboxes",
+            "last_message": "https://api.example.com/messages/msg_dummy9012"
+          }
+        },
+        "id": "cnv_dummy5678",
+        "subject": "unsubscribe",
+        "status": "archived",
+        "status_id": "sts_dummy0001",
+        "status_category": "resolved",
+        "ticket_ids": [],
+        "assignee": null,
+        "recipient": {
+          "_links": {
+            "related": {
+              "contact": "https://api.example.com/contacts/crd_dummy2222"
+            }
+          },
+          "name": "",
+          "handle": "unsubscribe_dummy@example.com",
+          "role": "to"
+        },
+        "tags": [],
+        "links": [],
+        "custom_fields": {},
+        "created_at": 1700001000,
+        "waiting_since": 1700000000,
+        "is_private": false,
+        "scheduled_reminders": [],
+        "metadata": {}
+      },
+      "source": {
+        "_meta": {
+          "type": "inboxes"
+        },
+        "data": [
+          {
+            "_links": {
+              "self": "https://api.example.com/inboxes/inb_dummy3333",
+              "related": {
+                "channels": "https://api.example.com/inboxes/inb_dummy3333/channels",
+                "conversations": "https://api.example.com/inboxes/inb_dummy3333/conversations",
+                "teammates": "https://api.example.com/inboxes/inb_dummy3333/teammates",
+                "owner": "https://api.example.com/teams/tim_dummy4444"
+              }
+            },
+            "id": "inb_dummy3333",
+            "name": "Dummy Inbox",
+            "is_private": false,
+            "is_public": true,
+            "custom_fields": {},
+            "address": "dummy@example.com",
+            "send_as": "dummy@example.com",
+            "type": "gmail"
+          }
+        ]
+      },
+      "target": {
+        "_meta": {
+          "type": "message"
+        },
+        "data": {
+          "_links": {
+            "self": "https://api.example.com/messages/msg_dummy9012",
+            "related": {
+              "conversation": "https://api.example.com/conversations/cnv_dummy5678",
+              "message_seen": "https://api.example.com/messages/msg_dummy9012/seen"
+            }
+          },
+          "id": "msg_dummy9012",
+          "message_uid": "dummyuid1234567890",
+          "type": "email",
+          "is_inbound": false,
+          "created_at": 1700000000,
+          "blurb": "This message was automatically generated.",
+          "body": "This message was automatically generated.<br>",
+          "text": "This message was automatically generated.\n",
+          "error_type": null,
+          "version": null,
+          "subject": "unsubscribe",
+          "draft_mode": null,
+          "metadata": {},
+          "author": null,
+          "recipients": [
+            {
+              "_links": {
+                "related": {
+                  "contact": "https://api.example.com/contacts/crd_dummy5555"
+                }
+              },
+              "name": "Dummy Sender",
+              "handle": "sender@example.com",
+              "role": "from"
+            },
+            {
+              "_links": {
+                "related": {
+                  "contact": "https://api.example.com/contacts/crd_dummy2222"
+                }
+              },
+              "name": "",
+              "handle": "unsubscribe_dummy@example.com",
+              "role": "to"
+            }
+          ],
+          "attachments": [],
+          "signature": null,
+          "is_draft": false
+        }
+      }
+    },
+    "outputSchema": null
+  },
+  {
+    "piece": "@activepieces/piece-front",
+    "version": "0.2.2",
+    "trigger": "newTagAddedToMessage",
+    "display_name": "New Tag Added to Message",
+    "description": "Fires when a tag is applied to a conversation.",
+    "strategy": "POLLING",
+    "auth_kinds": [
+      "SECRET_TEXT"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "conversation_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Select the conversation",
+        "display_name": "Conversation ID",
+        "refreshers": [],
+        "refresh_on_search": false
+      }
+    },
+    "sampleData": {
+      "_links": {
+        "self": "https://api.example.com/events/evt_dummy1234"
+      },
+      "id": "evt_dummy1234",
+      "type": "tag",
+      "emitted_at": 1700000000,
+      "conversation": {
+        "_links": {
+          "self": "https://api.example.com/conversations/cnv_dummy5678",
+          "related": {
+            "events": "https://api.example.com/conversations/cnv_dummy5678/events",
+            "followers": "https://api.example.com/conversations/cnv_dummy5678/followers",
+            "messages": "https://api.example.com/conversations/cnv_dummy5678/messages",
+            "comments": "https://api.example.com/conversations/cnv_dummy5678/comments",
+            "inboxes": "https://api.example.com/conversations/cnv_dummy5678/inboxes",
+            "last_message": "https://api.example.com/messages/msg_dummy9012"
+          }
+        },
+        "id": "cnv_dummy5678",
+        "subject": "Re: test",
+        "status": "assigned",
+        "status_id": "sts_dummy0001",
+        "status_category": "open",
+        "ticket_ids": [
+          "SU-2"
+        ],
+        "assignee": {
+          "_links": {
+            "self": "https://api.example.com/teammates/tea_dummy1",
+            "related": {
+              "inboxes": "https://api.example.com/teammates/tea_dummy1/inboxes",
+              "conversations": "https://api.example.com/teammates/tea_dummy1/conversations"
+            }
+          },
+          "id": "tea_dummy1",
+          "email": "dummy.sender@example.com",
+          "username": "dummyuser",
+          "first_name": "Dummy",
+          "last_name": "User",
+          "is_admin": true,
+          "is_available": true,
+          "is_blocked": false,
+          "type": "user",
+          "custom_fields": {}
+        },
+        "recipient": {
+          "_links": {
+            "related": {
+              "contact": "https://api.example.com/contacts/crd_dummy2222"
+            }
+          },
+          "name": "Dummy Recipient",
+          "handle": "recipient@example.com",
+          "role": "to"
+        },
+        "tags": [
+          {
+            "_links": {
+              "self": "https://api.example.com/tags/tag_dummy1",
+              "related": {
+                "conversations": "https://api.example.com/tags/tag_dummy1/conversations",
+                "owner": "https://api.example.com/teammates/tea_dummy1",
+                "parent_tag": null,
+                "children": null
+              }
+            },
+            "id": "tag_dummy1",
+            "name": "Inbox",
+            "highlight": null,
+            "description": null,
+            "is_private": true,
+            "is_visible_in_conversation_lists": false,
+            "updated_at": 1700000100,
+            "created_at": 1700000100
+          },
+          {
+            "_links": {
+              "self": "https://api.example.com/tags/tag_dummy2",
+              "related": {
+                "conversations": "https://api.example.com/tags/tag_dummy2/conversations",
+                "owner": "https://api.example.com/teams/team_dummy1",
+                "parent_tag": null,
+                "children": null
+              }
+            },
+            "id": "tag_dummy2",
+            "name": "YELLOW_STAR",
+            "highlight": null,
+            "description": null,
+            "is_private": false,
+            "is_visible_in_conversation_lists": false,
+            "updated_at": 1700000200,
+            "created_at": 1700000150
+          },
+          {
+            "_links": {
+              "self": "https://api.example.com/tags/tag_dummy3",
+              "related": {
+                "conversations": "https://api.example.com/tags/tag_dummy3/conversations",
+                "owner": "https://api.example.com/teams/team_dummy1",
+                "parent_tag": null,
+                "children": null
+              }
+            },
+            "id": "tag_dummy3",
+            "name": "CHAT",
+            "highlight": null,
+            "description": null,
+            "is_private": false,
+            "is_visible_in_conversation_lists": false,
+            "updated_at": 1700000250,
+            "created_at": 1700000150
+          }
+        ],
+        "links": [
+          {
+            "_links": {
+              "self": "https://api.example.com/links/link_dummy1"
+            },
+            "id": "link_dummy1",
+            "name": "test update link",
+            "type": "web",
+            "external_url": "https://example.com/",
+            "custom_fields": {}
+          }
+        ],
+        "custom_fields": {},
+        "created_at": 1700000050,
+        "waiting_since": 1700000500,
+        "is_private": false,
+        "scheduled_reminders": [],
+        "metadata": {}
+      },
+      "source": {
+        "_meta": {
+          "type": "api"
+        },
+        "data": null
+      },
+      "target": {
+        "_meta": {
+          "type": "tag"
+        },
+        "data": {
+          "_links": {
+            "self": "https://api.example.com/tags/tag_dummy3",
+            "related": {
+              "conversations": "https://api.example.com/tags/tag_dummy3/conversations",
+              "owner": "https://api.example.com/teams/team_dummy1",
+              "parent_tag": null,
+              "children": null
+            }
+          },
+          "id": "tag_dummy3",
+          "name": "CHAT",
+          "highlight": null,
+          "description": null,
+          "is_private": false,
+          "is_visible_in_conversation_lists": false,
+          "updated_at": 1700000250,
+          "created_at": 1700000150
+        }
+      }
+    },
+    "outputSchema": null
   },
   {
     "piece": "@activepieces/piece-google-calendar",
@@ -7041,6 +8035,136 @@
     }
   },
   {
+    "piece": "@activepieces/piece-klaviyo",
+    "version": "0.2.1",
+    "trigger": "newProfile",
+    "display_name": "New Profile",
+    "description": "Triggers when a new profile is created in Klaviyo.",
+    "strategy": "POLLING",
+    "auth_kinds": [
+      "SECRET_TEXT",
+      "OAUTH2"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {},
+    "sampleData": {
+      "id": "01JZTTZ2NNC8ZCP45SM4J84RG2",
+      "email": "sarah.mason@klaviyo-demo.com",
+      "phone_number": "+15005550006",
+      "external_id": null,
+      "first_name": "Sarah",
+      "last_name": "Mason",
+      "full_name": "Sarah Mason",
+      "organization": null,
+      "locale": null,
+      "title": "Regional Manager",
+      "image": null,
+      "created": "2025-07-10T18:53:32+00:00",
+      "updated": "2025-07-10T18:53:32+00:00",
+      "last_event_date": null,
+      "address1": null,
+      "address2": null,
+      "city": null,
+      "country": null,
+      "region": null,
+      "zip": null,
+      "timezone": null,
+      "ip": null,
+      "latitude": null,
+      "longitude": null
+    },
+    "outputSchema": null
+  },
+  {
+    "piece": "@activepieces/piece-klaviyo",
+    "version": "0.2.1",
+    "trigger": "profile_added_to_list_or_segment",
+    "display_name": "Profile Added to List/Segment",
+    "description": "Triggers when a profile is added to a specific list or segment.",
+    "strategy": "POLLING",
+    "auth_kinds": [
+      "SECRET_TEXT",
+      "OAUTH2"
+    ],
+    "auth": {
+      "kind": "SECRET_TEXT",
+      "props": {}
+    },
+    "props": {
+      "targetType": {
+        "type": "STATIC_DROPDOWN",
+        "required": true,
+        "description": "Monitor a list or segment for new profile additions.",
+        "display_name": "Target Type",
+        "options": [
+          {
+            "label": "List",
+            "value": "list"
+          },
+          {
+            "label": "Segment",
+            "value": "segment"
+          }
+        ]
+      },
+      "listId": {
+        "type": "DROPDOWN",
+        "required": false,
+        "description": "Select the list to monitor for new profile additions.",
+        "display_name": "List",
+        "refreshers": [
+          "auth",
+          "targetType"
+        ],
+        "refresh_on_search": false
+      },
+      "segmentId": {
+        "type": "DROPDOWN",
+        "required": false,
+        "description": "Select the segment to monitor for new profile additions.",
+        "display_name": "Segment",
+        "refreshers": [
+          "auth",
+          "targetType"
+        ],
+        "refresh_on_search": false
+      }
+    },
+    "sampleData": {
+      "id": "01JZTTZ2NNC8ZCP45SM4J84RG2",
+      "email": "sarah.mason@klaviyo-demo.com",
+      "phone_number": "+15005550006",
+      "external_id": null,
+      "first_name": "Sarah",
+      "last_name": "Mason",
+      "full_name": "Sarah Mason",
+      "organization": null,
+      "locale": null,
+      "title": "Regional Manager",
+      "image": null,
+      "created": "2025-07-10T18:53:32+00:00",
+      "updated": "2025-07-10T18:53:32+00:00",
+      "joined_group_at": "2025-07-16T10:00:00+00:00",
+      "last_event_date": null,
+      "address1": null,
+      "address2": null,
+      "city": null,
+      "country": null,
+      "region": null,
+      "zip": null,
+      "timezone": null,
+      "ip": null,
+      "latitude": null,
+      "longitude": null,
+      "target_type": "list",
+      "target_id": "RB89mt"
+    },
+    "outputSchema": null
+  },
+  {
     "piece": "@activepieces/piece-microsoft-dynamics-365-business-central",
     "version": "0.3.0",
     "trigger": "new-or-updated-record",
@@ -9179,6 +10303,66 @@
     "outputSchema": null
   },
   {
+    "piece": "@activepieces/piece-posthog",
+    "version": "0.6.1",
+    "trigger": "new_event",
+    "display_name": "New Event",
+    "description": "Triggers when a new event is captured in PostHog",
+    "strategy": "POLLING",
+    "auth_kinds": [
+      "CUSTOM_AUTH"
+    ],
+    "auth": {
+      "kind": "CUSTOM_AUTH",
+      "props": {
+        "personal_api_key": {
+          "type": "SECRET_TEXT",
+          "required": true,
+          "description": "Your PostHog personal API key",
+          "display_name": "Personal API Key"
+        },
+        "project_id": {
+          "type": "SHORT_TEXT",
+          "required": true,
+          "description": "Your PostHog project ID (found in project settings URL)",
+          "display_name": "Project ID"
+        },
+        "api_host": {
+          "type": "SHORT_TEXT",
+          "required": false,
+          "description": "Base URL for private API calls (default: https://us.posthog.com)",
+          "display_name": "API Host",
+          "default": "https://us.posthog.com"
+        },
+        "ingestion_host": {
+          "type": "SHORT_TEXT",
+          "required": false,
+          "description": "Base URL for event capture (default: https://us.i.posthog.com)",
+          "display_name": "Ingestion Host",
+          "default": "https://us.i.posthog.com"
+        }
+      }
+    },
+    "props": {
+      "event_name": {
+        "type": "SHORT_TEXT",
+        "required": false,
+        "description": "Filter by specific event name (leave empty for all events)",
+        "display_name": "Event Name Filter"
+      }
+    },
+    "sampleData": {
+      "id": "1",
+      "event": "pageview",
+      "distinct_id": "user_123",
+      "timestamp": "2024-01-01T00:00:00Z",
+      "properties": {
+        "$current_url": "https://example.com"
+      }
+    },
+    "outputSchema": null
+  },
+  {
     "piece": "@activepieces/piece-quickbooks",
     "version": "0.3.3",
     "trigger": "new_bill",
@@ -9928,6 +11112,365 @@
     },
     "props": {},
     "sampleData": {},
+    "outputSchema": null
+  },
+  {
+    "piece": "@activepieces/piece-trello",
+    "version": "0.7.1",
+    "trigger": "deadline",
+    "display_name": "Card Deadline",
+    "description": "Triggers at a specified time before a card deadline.",
+    "strategy": "POLLING",
+    "auth_kinds": [
+      "BASIC_AUTH"
+    ],
+    "auth": {
+      "kind": "BASIC_AUTH",
+      "props": {}
+    },
+    "props": {
+      "board_id": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "List of boards",
+        "display_name": "Boards",
+        "refreshers": [],
+        "refresh_on_search": false
+      },
+      "list_id_opt": {
+        "type": "DROPDOWN",
+        "required": false,
+        "description": "Get lists from a board",
+        "display_name": "Lists",
+        "refreshers": [
+          "board_id"
+        ],
+        "refresh_on_search": false
+      },
+      "time_unit": {
+        "type": "STATIC_DROPDOWN",
+        "required": true,
+        "description": "Select unit for time before due",
+        "display_name": "Time unit",
+        "default": "hours",
+        "options": [
+          {
+            "label": "Minutes",
+            "value": "minutes"
+          },
+          {
+            "label": "Hours",
+            "value": "hours"
+          }
+        ]
+      },
+      "time_before_due": {
+        "type": "NUMBER",
+        "required": true,
+        "description": "How long before the due date the trigger should run (use with time unit)",
+        "display_name": "Time before due",
+        "default": 24
+      }
+    },
+    "sampleData": null,
+    "outputSchema": {
+      "fields": [
+        {
+          "key": "id",
+          "label": "Card ID"
+        },
+        {
+          "key": "name",
+          "label": "Name"
+        },
+        {
+          "key": "desc",
+          "label": "Description"
+        },
+        {
+          "key": "url",
+          "label": "URL",
+          "format": "url"
+        },
+        {
+          "key": "shortUrl",
+          "label": "Short URL",
+          "format": "url"
+        },
+        {
+          "key": "closed",
+          "label": "Archived",
+          "format": "boolean"
+        },
+        {
+          "key": "due",
+          "label": "Due Date",
+          "format": "datetime"
+        },
+        {
+          "key": "dueComplete",
+          "label": "Due Complete",
+          "format": "boolean"
+        },
+        {
+          "key": "dateLastActivity",
+          "label": "Last Activity",
+          "format": "datetime"
+        },
+        {
+          "key": "idBoard",
+          "label": "Board ID"
+        },
+        {
+          "key": "idList",
+          "label": "List ID"
+        },
+        {
+          "key": "idMembers",
+          "label": "Member IDs"
+        },
+        {
+          "key": "idChecklists",
+          "label": "Checklist IDs"
+        },
+        {
+          "key": "labels",
+          "label": "Labels",
+          "labelKey": "name",
+          "listItems": [
+            {
+              "key": "id",
+              "label": "Label ID"
+            },
+            {
+              "key": "name",
+              "label": "Name"
+            },
+            {
+              "key": "color",
+              "label": "Color"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "piece": "@activepieces/piece-twilio",
+    "version": "0.7.0",
+    "trigger": "new_call",
+    "display_name": "New Call",
+    "description": "Triggers when a call completes (incoming or outgoing).",
+    "strategy": "POLLING",
+    "auth_kinds": [
+      "BASIC_AUTH"
+    ],
+    "auth": {
+      "kind": "BASIC_AUTH",
+      "props": {}
+    },
+    "props": {},
+    "sampleData": {
+      "account_sid": "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "answered_by": "machine_start",
+      "api_version": "2010-04-01",
+      "caller_name": "callerid1",
+      "date_created": "Fri, 18 Oct 2019 17:00:00 +0000",
+      "date_updated": "Fri, 18 Oct 2019 17:01:00 +0000",
+      "direction": "outbound-api",
+      "duration": "4",
+      "end_time": "Fri, 18 Oct 2019 17:03:00 +0000",
+      "forwarded_from": "calledvia1",
+      "from": "+13051416799",
+      "from_formatted": "(305) 141-6799",
+      "group_sid": "GPdeadbeefdeadbeefdeadbeefdeadbeef",
+      "parent_call_sid": "CAdeadbeefdeadbeefdeadbeefdeadbeef",
+      "phone_number_sid": "PNdeadbeefdeadbeefdeadbeefdeadbeef",
+      "price": "-0.200",
+      "price_unit": "USD",
+      "sid": "CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "start_time": "Fri, 18 Oct 2019 17:02:00 +0000",
+      "status": "completed",
+      "subresource_uris": {
+        "notifications": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Calls/CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Notifications.json",
+        "recordings": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Calls/CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Recordings.json",
+        "payments": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Calls/CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Payments.json",
+        "events": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Calls/CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Events.json",
+        "siprec": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Calls/CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Siprec.json",
+        "streams": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Calls/CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Streams.json",
+        "transcriptions": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Calls/CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Transcriptions.json",
+        "user_defined_message_subscriptions": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Calls/CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/UserDefinedMessageSubscriptions.json",
+        "user_defined_messages": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Calls/CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/UserDefinedMessages.json"
+      },
+      "to": "+13051913581",
+      "to_formatted": "(305) 191-3581",
+      "trunk_sid": "TKdeadbeefdeadbeefdeadbeefdeadbeef",
+      "uri": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Calls/CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json",
+      "queue_time": "1000"
+    },
+    "outputSchema": null
+  },
+  {
+    "piece": "@activepieces/piece-twilio",
+    "version": "0.7.0",
+    "trigger": "new_incoming_sms",
+    "display_name": "New Incoming SMS",
+    "description": "Triggers when the selected Twilio number receives an SMS.",
+    "strategy": "POLLING",
+    "auth_kinds": [
+      "BASIC_AUTH"
+    ],
+    "auth": {
+      "kind": "BASIC_AUTH",
+      "props": {}
+    },
+    "props": {
+      "phone_number": {
+        "type": "DROPDOWN",
+        "required": true,
+        "description": "Your Twilio number that receives the texts.",
+        "display_name": "Phone Number",
+        "refreshers": [],
+        "refresh_on_search": false
+      }
+    },
+    "sampleData": {
+      "body": "Hello",
+      "num_segments": "1",
+      "direction": "inbound",
+      "from": "+12184191735",
+      "date_updated": "Wed, 08 Feb 2023 01:40:51 +0000",
+      "price": null,
+      "error_message": null,
+      "uri": "/2010-04-01/Accounts/ACc0ea1238d61fe90d78a69a3de71d45619/Messages/SM8c3920d3f2ac481ba83e639a69dadd63.json",
+      "account_sid": "ACc0ea716d61fe90d78a123a3de71d45619",
+      "num_media": "0",
+      "to": "+15017122661",
+      "date_created": "Wed, 08 Feb 2023 01:40:50 +0000",
+      "status": "received",
+      "sid": "SM8c3920d3f2ac481ba83e639a69dadd63",
+      "date_sent": "Wed, 08 Feb 2023 01:40:51 +0000",
+      "messaging_service_sid": "MG88e323e6a88ce67ba3bf12e1bcb7e0b8",
+      "error_code": null,
+      "price_unit": "USD",
+      "api_version": "2010-04-01",
+      "subresource_uris": {
+        "media": "/2010-04-01/Accounts/ACc0ea716d61fe90d78a69a3de71d45619/Messages/SM8c3920d3f2ac481ba83e639a69dadd63/Media.json",
+        "feedback": "/2010-04-01/Accounts/ACc0ea716d61fe90d78a69a3de71d45619/Messages/SM8c3920d3f2ac481ba83e639a69dadd63/Feedback.json"
+      }
+    },
+    "outputSchema": null
+  },
+  {
+    "piece": "@activepieces/piece-twilio",
+    "version": "0.7.0",
+    "trigger": "new_phone_number",
+    "display_name": "New Phone Number",
+    "description": "Triggers when you add a new phone number to your account.",
+    "strategy": "POLLING",
+    "auth_kinds": [
+      "BASIC_AUTH"
+    ],
+    "auth": {
+      "kind": "BASIC_AUTH",
+      "props": {}
+    },
+    "props": {},
+    "sampleData": {
+      "sid": "PNXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+      "account_sid": "ACXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+      "friendly_name": "(555) 123-4567",
+      "phone_number": "+15551234567",
+      "voice_url": "https://demo.twilio.com/welcome/voice/",
+      "voice_method": "POST",
+      "sms_url": "https://demo.twilio.com/welcome/sms/",
+      "sms_method": "POST",
+      "date_created": "Thu, 28 Aug 2025 11:44:10 +0000",
+      "date_updated": "Thu, 28 Aug 2025 11:44:10 +0000",
+      "capabilities": {
+        "voice": true,
+        "sms": true,
+        "mms": true
+      },
+      "uri": "/2010-04-01/Accounts/ACXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX/IncomingPhoneNumbers/PNXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX.json"
+    },
+    "outputSchema": null
+  },
+  {
+    "piece": "@activepieces/piece-twilio",
+    "version": "0.7.0",
+    "trigger": "new_recording",
+    "display_name": "New Recording",
+    "description": "Triggers when a new call recording is added to your account.",
+    "strategy": "POLLING",
+    "auth_kinds": [
+      "BASIC_AUTH"
+    ],
+    "auth": {
+      "kind": "BASIC_AUTH",
+      "props": {}
+    },
+    "props": {},
+    "sampleData": {
+      "account_sid": "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "api_version": "2010-04-01",
+      "call_sid": "CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "conference_sid": "CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "channels": 1,
+      "date_created": "Fri, 14 Oct 2016 21:56:34 +0000",
+      "date_updated": "Fri, 14 Oct 2016 21:56:38 +0000",
+      "start_time": "Fri, 14 Oct 2016 21:56:34 +0000",
+      "price": "0.04",
+      "price_unit": "USD",
+      "duration": "4",
+      "sid": "REaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source": "StartConferenceRecordingAPI",
+      "status": "completed",
+      "error_code": null,
+      "uri": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Recordings/REaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json",
+      "subresource_uris": {
+        "add_on_results": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Recordings/REaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/AddOnResults.json",
+        "transcriptions": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Recordings/REaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Transcriptions.json"
+      },
+      "encryption_details": {
+        "encryption_public_key_sid": "CRaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "encryption_cek": "OV4h6zrsxMIW7h0Zfqwfn6TI2GCNl54KALlg8wn8YB8KYZhXt6HlgvBWAmQTlfYVeLWydMiCewY0YkDDT1xmNe5huEo9vjuKBS5OmYK4CZkSx1NVv3XOGrZHpd2Pl/5WJHVhUK//AUO87uh5qnUP2E0KoLh1nyCLeGcEkXU0RfpPn/6nxjof/n6m6OzZOyeIRK4Oed5+rEtjqFDfqT0EVKjs6JAxv+f0DCc1xYRHl2yV8bahUPVKs+bHYdy4PVszFKa76M/Uae4jFA9Lv233JqWcxj+K2UoghuGhAFbV/JQIIswY2CBYI8JlVSifSqNEl9vvsTJ8bkVMm3MKbG2P7Q==",
+        "encryption_iv": "8I2hhNIYNTrwxfHk"
+      },
+      "media_url": "http://api.twilio.com/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Recordings/REaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "outputSchema": null
+  },
+  {
+    "piece": "@activepieces/piece-twilio",
+    "version": "0.7.0",
+    "trigger": "new_transcription",
+    "display_name": "New Transcription",
+    "description": "Triggers when a new call recording transcription is completed.",
+    "strategy": "POLLING",
+    "auth_kinds": [
+      "BASIC_AUTH"
+    ],
+    "auth": {
+      "kind": "BASIC_AUTH",
+      "props": {}
+    },
+    "props": {},
+    "sampleData": {
+      "account_sid": "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "api_version": "2008-08-01",
+      "date_created": "Thu, 25 Aug 2011 20:59:45 +0000",
+      "date_updated": "Thu, 25 Aug 2011 20:59:45 +0000",
+      "duration": "10",
+      "price": "0.00000",
+      "price_unit": "USD",
+      "recording_sid": "REaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sid": "TRaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "completed",
+      "transcription_text": "Hi, this is Sam. Please call me back about my order.",
+      "type": "fast",
+      "uri": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Transcriptions/TRaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json"
+    },
     "outputSchema": null
   },
   {

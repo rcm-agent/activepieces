@@ -32,6 +32,24 @@ COPY packages/pieces/community/airtable/package.json ${LAMBDA_TASK_ROOT}/package
 COPY packages/pieces/community/jira-cloud/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/jira-cloud/package.json
 COPY packages/pieces/community/hubspot/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/hubspot/package.json
 COPY packages/pieces/community/zendesk/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/zendesk/package.json
+COPY packages/pieces/community/intercom/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/intercom/package.json
+COPY packages/pieces/community/twilio/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/twilio/package.json
+COPY packages/pieces/community/sendgrid/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/sendgrid/package.json
+COPY packages/pieces/community/resend/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/resend/package.json
+COPY packages/pieces/community/monday/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/monday/package.json
+COPY packages/pieces/community/calendly/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/calendly/package.json
+COPY packages/pieces/community/attio/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/attio/package.json
+COPY packages/pieces/community/klaviyo/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/klaviyo/package.json
+COPY packages/pieces/community/supabase/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/supabase/package.json
+COPY packages/pieces/community/trello/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/trello/package.json
+COPY packages/pieces/community/pagerduty/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/pagerduty/package.json
+COPY packages/pieces/community/sendinblue/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/sendinblue/package.json
+COPY packages/pieces/community/posthog/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/posthog/package.json
+COPY packages/pieces/community/front/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/front/package.json
+COPY packages/pieces/community/whatsapp/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/whatsapp/package.json
+COPY packages/pieces/community/woocommerce/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/woocommerce/package.json
+COPY packages/pieces/community/cal-com/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/cal-com/package.json
+COPY packages/pieces/community/coda/package.json ${LAMBDA_TASK_ROOT}/packages/pieces/community/coda/package.json
 RUN npm run check-versions \
   && rm -rf /var/lang/lib/node_modules/npm /var/lang/lib/node_modules/corepack /var/lang/bin/npm /var/lang/bin/npx /var/lang/bin/corepack /var/runtime/node_modules/@aws-sdk /usr/local/bin/aws-lambda-rie
 
