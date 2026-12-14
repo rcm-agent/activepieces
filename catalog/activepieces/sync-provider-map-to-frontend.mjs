@@ -11,19 +11,9 @@ const REPO_ROOT = path.resolve(SCRIPT_DIR, '..', '..');
 const EXTRACTOR_PATH = path.join(SCRIPT_DIR, 'extract-pilot-metadata.mjs');
 const SOURCE_ROOT = path.join(SCRIPT_DIR, 'generated', 'pilot');
 const SOURCE_INDEX_PATH = path.join(SOURCE_ROOT, 'index.json');
-const PROVIDER_MAP_OUTPUT_PATH = path.join(
-  SCRIPT_DIR,
-  'generated',
-  'provider-map',
-  'nango_provider_config_map.json',
-);
+const PROVIDER_MAP_OUTPUT_PATH = path.join(SCRIPT_DIR, 'generated', 'provider-map', 'nango_provider_config_map.json');
 const DEFAULT_FRONTEND_ROOT = path.resolve(REPO_ROOT, '..', 'basekey-frontend');
-const FRONTEND_TARGET_RELATIVE_PATH = path.join(
-  'src',
-  'generated',
-  'activepieces-nango-provider-map',
-  'index.ts',
-);
+const FRONTEND_TARGET_RELATIVE_PATH = path.join('src', 'generated', 'activepieces-nango-provider-map', 'index.ts');
 const SCHEMA_VERSION = 'activepieces-nango-provider-map.v1';
 const CATALOG_SCHEMA_VERSION = 'activepieces-catalog-candidate.v1';
 const RUNTIME_STATUS = 'candidate_only';
@@ -33,151 +23,67 @@ const FRONTEND_MARKERS = [
   path.join('src', 'lib', 'activepieces', 'nango.ts'),
 ];
 
-async function main() {
-  const options = parseArgs(process.argv.slice(2));
-  if (options.help) {
-    printHelp();
-    return;
-  }
+const assert = (condition, message) => { if (!condition) throw new Error(message); };
+const toRepoPath = (filePath) => path.relative(REPO_ROOT, filePath).split(path.sep).join('/');
 
-  const frontendRoot = path.resolve(
-    options.frontendRoot ?? process.env.BASEKEY_FRONTEND_ROOT ?? DEFAULT_FRONTEND_ROOT,
-  );
-  const frontendTargetPath = path.join(frontendRoot, FRONTEND_TARGET_RELATIVE_PATH);
+function requiredString(value, label) {
+  assert(typeof value === 'string' && value.trim(), `${label} must be a non-empty string.`);
+  return value.trim();
+}
 
-  // --only source writes this repository's map; --only frontend (a consumer's tree-landing row) writes only the
-  // frontend read model, from the committed pilot artifacts.
-  const writesSource = options.only !== 'frontend';
-  const writesFrontend = options.only !== 'source';
-  if (writesFrontend) {
-    await assertFrontendRoot(frontendRoot);
-  }
-  if (writesSource && (options.check || options.skipGenerate)) {
-    runExtractor('check');
-  } else if (writesSource) {
-    runExtractor('generate');
-    runExtractor('check');
-  }
-
-  const providerMap = await buildProviderMap();
-  validateProviderMap(providerMap);
-  const providerMapJson = stableJson(providerMap);
-  const frontendModule = renderFrontendModule(providerMap);
-
-  if (options.check) {
-    if (writesSource) await assertCurrent(PROVIDER_MAP_OUTPUT_PATH, providerMapJson);
-    if (writesFrontend) await assertCurrent(frontendTargetPath, frontendModule);
-    console.log(
-      `Generated Nango provider map is current for ${providerMap.provider_config_count} Activepieces pieces.`,
-    );
-    return;
-  }
-
-  if (writesSource) {
-    await fs.mkdir(path.dirname(PROVIDER_MAP_OUTPUT_PATH), { recursive: true });
-    await fs.writeFile(PROVIDER_MAP_OUTPUT_PATH, providerMapJson);
-  }
-  if (writesFrontend) {
-    await fs.rm(path.dirname(frontendTargetPath), { recursive: true, force: true });
-    await fs.mkdir(path.dirname(frontendTargetPath), { recursive: true });
-    await fs.writeFile(frontendTargetPath, frontendModule);
-  }
-
-  console.log(
-    JSON.stringify(
-      {
-        status: 'synced',
-        source_artifact_path: toRepoPath(PROVIDER_MAP_OUTPUT_PATH),
-        frontend_root: frontendRoot,
-        frontend_target_path: path.relative(frontendRoot, frontendTargetPath).split(path.sep).join('/'),
-        provider_config_count: providerMap.provider_config_count,
-      },
-      null,
-      2,
-    ),
+function sortObjectKeys(value) {
+  if (Array.isArray(value)) return value.map(sortObjectKeys);
+  if (!value || typeof value !== 'object') return value;
+  return Object.fromEntries(
+    Object.entries(value)
+      .sort(([left], [right]) => left.localeCompare(right))
+      .map(([key, entry]) => [key, sortObjectKeys(entry)]),
   );
 }
 
 function parseArgs(args) {
-  const options = {
-    check: false,
-    frontendRoot: undefined,
-    help: false,
-    only: undefined,
-    skipGenerate: false,
-  };
-
+  const options = { check: false, frontendRoot: undefined, help: false, only: undefined, skipGenerate: false };
   for (let index = 0; index < args.length; index += 1) {
     const arg = args[index];
-    if (arg === '--help' || arg === '-h') {
-      options.help = true;
-      continue;
-    }
-    if (arg === '--check') {
-      options.check = true;
-      continue;
-    }
-    if (arg === '--only') {
-      const value = args[index + 1];
-      if (value !== 'source' && value !== 'frontend') {
-        throw new Error('--only takes source or frontend.');
-      }
+    if (arg === '--help' || arg === '-h') options.help = true;
+    else if (arg === '--check') options.check = true;
+    else if (arg === '--skip-generate') options.skipGenerate = true;
+    else if (arg === '--only') {
+      const value = args[++index];
+      assert(value === 'source' || value === 'frontend', '--only takes source or frontend.');
       options.only = value;
-      index += 1;
-      continue;
-    }
-    if (arg === '--skip-generate') {
-      options.skipGenerate = true;
-      continue;
-    }
-    if (arg === '--frontend-root') {
-      const value = args[index + 1];
-      if (!value || value.startsWith('--')) {
-        throw new Error('--frontend-root requires a path value.');
-      }
+    } else if (arg === '--frontend-root') {
+      const value = args[++index];
+      assert(value && !value.startsWith('--'), '--frontend-root requires a path value.');
       options.frontendRoot = value;
-      index += 1;
-      continue;
-    }
-    if (arg.startsWith('--frontend-root=')) {
+    } else if (arg.startsWith('--frontend-root=')) {
       options.frontendRoot = arg.slice('--frontend-root='.length);
-      if (!options.frontendRoot) {
-        throw new Error('--frontend-root requires a path value.');
-      }
-      continue;
+      assert(options.frontendRoot, '--frontend-root requires a path value.');
+    } else {
+      throw new Error(`Unknown argument "${arg}". Use --help for usage.`);
     }
-    throw new Error(`Unknown argument "${arg}". Use --help for usage.`);
   }
-
   return options;
 }
 
-function printHelp() {
-  console.log(`Usage: node catalog/activepieces/sync-provider-map-to-frontend.mjs [options]
-
-Generate the source-only Activepieces-to-Nango provider map and copy the
-generated TypeScript read model into the sibling basekey-frontend checkout.
-
-Options:
-  --frontend-root <path>  Target basekey-frontend checkout.
-                          Defaults to ../basekey-frontend or BASEKEY_FRONTEND_ROOT.
-  --check                 Fail if generated source/frontend artifacts are stale.
-  --skip-generate         Use existing extractor artifacts instead of regenerating.
-  --only source|frontend  Write or check only this repository's map, or only the frontend read model.
-  -h, --help              Show this help.
-`);
+function runExtractor(command) {
+  const result = spawnSync(process.execPath, [EXTRACTOR_PATH, command], { cwd: REPO_ROOT, stdio: 'inherit' });
+  if (result.error) throw result.error;
+  assert(result.status === 0, `Extractor command failed: ${command}`);
 }
 
-function runExtractor(command) {
-  const result = spawnSync(process.execPath, [EXTRACTOR_PATH, command], {
-    cwd: REPO_ROOT,
-    stdio: 'inherit',
-  });
-  if (result.error) {
-    throw result.error;
+async function readJson(filePath) {
+  let text;
+  try {
+    text = await fs.readFile(filePath, 'utf8');
+  } catch (error) {
+    if (error?.code === 'ENOENT') throw new Error(`Required generated artifact is missing: ${toRepoPath(filePath)}`);
+    throw error;
   }
-  if (result.status !== 0) {
-    throw new Error(`Extractor command failed: ${command}`);
+  try {
+    return JSON.parse(text);
+  } catch (error) {
+    throw new Error(`Generated artifact is not valid JSON: ${toRepoPath(filePath)}`, { cause: error });
   }
 }
 
@@ -185,29 +91,58 @@ async function assertFrontendRoot(frontendRoot) {
   for (const marker of FRONTEND_MARKERS) {
     const markerPath = path.join(frontendRoot, marker);
     try {
-      const stats = await fs.stat(markerPath);
-      if (!stats.isFile()) {
-        throw new Error(`${markerPath} is not a file.`);
-      }
+      assert((await fs.stat(markerPath)).isFile(), `${markerPath} is not a file.`);
     } catch (error) {
-      if (error?.code === 'ENOENT') {
-        throw new Error(`Frontend root is missing required marker ${marker}: ${frontendRoot}`);
-      }
+      if (error?.code === 'ENOENT') throw new Error(`Frontend root is missing required marker ${marker}: ${frontendRoot}`);
       throw error;
     }
   }
 }
 
+async function assertCurrent(filePath, expectedText) {
+  let actualText;
+  try {
+    actualText = await fs.readFile(filePath, 'utf8');
+  } catch (error) {
+    if (error?.code === 'ENOENT') throw new Error(`Generated artifact is missing: ${filePath}`);
+    throw error;
+  }
+  assert(actualText === expectedText, `Generated artifact is stale: ${filePath}`);
+}
+
 async function buildProviderMap() {
   const index = await readJson(SOURCE_INDEX_PATH);
-  assertCatalogIndex(index);
+  assert(index && typeof index === 'object' && !Array.isArray(index), 'Generated Activepieces index must be an object.');
+  assert(index.schema_version === CATALOG_SCHEMA_VERSION, `Generated Activepieces index schema_version mismatch: ${index.schema_version}`);
+  assert(index.runtime_status === RUNTIME_STATUS, 'Generated Activepieces index must be candidate_only.');
+  assert(Array.isArray(index.pieces) && index.pieces.length > 0, 'Generated Activepieces index must include a non-empty pieces array.');
 
+  const seenPackages = new Set();
   const providerConfigs = [];
-  for (const piece of index.pieces) {
-    const artifactPath = path.join(REPO_ROOT, piece.artifact_path);
-    const artifact = await readJson(artifactPath);
-    const providerConfig = buildProviderConfig({ indexPiece: piece, artifact });
-    providerConfigs.push(providerConfig);
+  for (const indexPiece of index.pieces) {
+    const artifact = await readJson(path.join(REPO_ROOT, indexPiece.artifact_path));
+    const packageName = requiredString(indexPiece.package_name, 'index package_name');
+    assert(requiredString(artifact.package?.name, `${packageName} artifact package.name`) === packageName, `Package mismatch between index and artifact for ${packageName}.`);
+    assert(CANONICAL_PACKAGE_PATTERN.test(packageName), `Provider map package_name must be an exact Activepieces package name: ${packageName}`);
+    assert(!seenPackages.has(packageName), `Provider map has duplicate package_name ${packageName}.`);
+    seenPackages.add(packageName);
+    assert(artifact.runtime_status === RUNTIME_STATUS && indexPiece.runtime_status === RUNTIME_STATUS, `${packageName} must be candidate_only in index and artifact.`);
+    assert(indexPiece.environment === 'production' || indexPiece.environment === 'sandbox', `${packageName} environment must be production or sandbox, got ${indexPiece.environment}.`);
+    const logoUrl = requiredString(artifact.piece?.logo_url, `${packageName} logo_url`);
+    assert(logoUrl.startsWith('https://'), `${packageName} logo_url must be an https URL.`);
+    assert(Array.isArray(indexPiece.auth_types) && indexPiece.auth_types.length > 0, `${packageName} auth_types must be a non-empty string array.`);
+
+    providerConfigs.push(sortObjectKeys({
+      auth_types: indexPiece.auth_types.map((item) => requiredString(item, `${packageName} auth_types`)),
+      display_name: requiredString(indexPiece.display_name, `${packageName} display_name`),
+      environment: indexPiece.environment,
+      logo_url: logoUrl,
+      package_name: packageName,
+      package_version: requiredString(indexPiece.package_version, `${packageName} package_version`),
+      piece_slug: requiredString(indexPiece.slug, `${packageName} slug`),
+      runtime_status: RUNTIME_STATUS,
+      source_artifact_path: requiredString(indexPiece.artifact_path, `${packageName} artifact_path`),
+    }));
   }
 
   return sortObjectKeys({
@@ -223,102 +158,6 @@ async function buildProviderMap() {
   });
 }
 
-function assertCatalogIndex(index) {
-  if (!index || typeof index !== 'object' || Array.isArray(index)) {
-    throw new Error('Generated Activepieces index must be an object.');
-  }
-  if (index.schema_version !== CATALOG_SCHEMA_VERSION) {
-    throw new Error(`Generated Activepieces index schema_version mismatch: ${index.schema_version}`);
-  }
-  if (index.runtime_status !== RUNTIME_STATUS) {
-    throw new Error('Generated Activepieces index must be candidate_only.');
-  }
-  if (!Array.isArray(index.pieces) || index.pieces.length === 0) {
-    throw new Error('Generated Activepieces index must include a non-empty pieces array.');
-  }
-}
-
-function buildProviderConfig({ indexPiece, artifact }) {
-  const packageName = requiredString(indexPiece.package_name, 'index package_name');
-  const artifactPackageName = requiredString(artifact.package?.name, `${packageName} artifact package.name`);
-  if (artifactPackageName !== packageName) {
-    throw new Error(`Package mismatch between index and artifact for ${packageName}.`);
-  }
-  if (!CANONICAL_PACKAGE_PATTERN.test(packageName)) {
-    throw new Error(`Provider map package_name must be an exact Activepieces package name: ${packageName}`);
-  }
-  if (artifact.runtime_status !== RUNTIME_STATUS || indexPiece.runtime_status !== RUNTIME_STATUS) {
-    throw new Error(`${packageName} must be candidate_only in index and artifact.`);
-  }
-
-  const artifactPath = requiredString(indexPiece.artifact_path, `${packageName} artifact_path`);
-
-  return sortObjectKeys({
-    auth_types: requiredStringArray(indexPiece.auth_types, `${packageName} auth_types`),
-    display_name: requiredString(indexPiece.display_name, `${packageName} display_name`),
-    environment: requiredEnvironment(indexPiece.environment, packageName),
-    logo_url: requiredLogoUrl(artifact.piece?.logo_url, packageName),
-    package_name: packageName,
-    package_version: requiredString(indexPiece.package_version, `${packageName} package_version`),
-    piece_slug: requiredString(indexPiece.slug, `${packageName} slug`),
-    runtime_status: RUNTIME_STATUS,
-    source_artifact_path: artifactPath,
-  });
-}
-
-function requiredEnvironment(value, packageName) {
-  if (value !== 'production' && value !== 'sandbox') {
-    throw new Error(`${packageName} environment must be production or sandbox, got ${value}.`);
-  }
-  return value;
-}
-
-function requiredLogoUrl(value, packageName) {
-  const logoUrl = requiredString(value, `${packageName} logo_url`);
-  if (!logoUrl.startsWith('https://')) {
-    throw new Error(`${packageName} logo_url must be an https URL.`);
-  }
-  return logoUrl;
-}
-
-function validateProviderMap(providerMap) {
-  if (providerMap.schema_version !== SCHEMA_VERSION) {
-    throw new Error('Provider map schema_version mismatch.');
-  }
-  if (providerMap.runtime_status !== RUNTIME_STATUS) {
-    throw new Error('Provider map must be candidate_only.');
-  }
-  if (!Array.isArray(providerMap.provider_configs) || providerMap.provider_configs.length === 0) {
-    throw new Error('Provider map must include provider_configs.');
-  }
-  if (providerMap.provider_config_count !== providerMap.provider_configs.length) {
-    throw new Error('Provider map count mismatch.');
-  }
-
-  const seenPackages = new Set();
-  for (const config of providerMap.provider_configs) {
-    validateProviderConfig(config);
-    if (seenPackages.has(config.package_name)) {
-      throw new Error(`Provider map has duplicate package_name ${config.package_name}.`);
-    }
-    seenPackages.add(config.package_name);
-  }
-}
-
-function validateProviderConfig(config) {
-  const packageName = requiredString(config.package_name, 'provider config package_name');
-  if (!CANONICAL_PACKAGE_PATTERN.test(packageName)) {
-    throw new Error(`Provider config package_name is not canonical: ${packageName}`);
-  }
-  requiredString(config.source_artifact_path, `${packageName} source_artifact_path`);
-  requiredString(config.display_name, `${packageName} display_name`);
-  requiredEnvironment(config.environment, packageName);
-  requiredString(config.piece_slug, `${packageName} piece_slug`);
-  if (config.runtime_status !== RUNTIME_STATUS) {
-    throw new Error(`${packageName} runtime_status must be candidate_only.`);
-  }
-}
-
 function renderFrontendModule(providerMap) {
   const records = providerMap.provider_configs.map((config) => sortObjectKeys({
     authTypes: config.auth_types,
@@ -331,7 +170,6 @@ function renderFrontendModule(providerMap) {
     runtimeStatus: config.runtime_status,
     sourceArtifactPath: config.source_artifact_path,
   }));
-
   return [
     '// Generated by activepieces-catalog/catalog/activepieces/sync-provider-map-to-frontend.mjs.',
     '// Do not edit manually.',
@@ -346,72 +184,63 @@ function renderFrontendModule(providerMap) {
   ].join('\n');
 }
 
-async function assertCurrent(filePath, expectedText) {
-  let actualText;
-  try {
-    actualText = await fs.readFile(filePath, 'utf8');
-  } catch (error) {
-    if (error?.code === 'ENOENT') {
-      throw new Error(`Generated artifact is missing: ${filePath}`);
-    }
-    throw error;
-  }
-  if (actualText !== expectedText) {
-    throw new Error(`Generated artifact is stale: ${filePath}`);
-  }
-}
+async function main() {
+  const options = parseArgs(process.argv.slice(2));
+  if (options.help) {
+    console.log(`Usage: node catalog/activepieces/sync-provider-map-to-frontend.mjs [options]
 
-async function readJson(filePath) {
-  let text;
-  try {
-    text = await fs.readFile(filePath, 'utf8');
-  } catch (error) {
-    if (error?.code === 'ENOENT') {
-      throw new Error(`Required generated artifact is missing: ${toRepoPath(filePath)}`);
-    }
-    throw error;
-  }
-  try {
-    return JSON.parse(text);
-  } catch (error) {
-    throw new Error(`Generated artifact is not valid JSON: ${toRepoPath(filePath)}`, { cause: error });
-  }
-}
+Generate the source-only Activepieces-to-Nango provider map and copy the
+generated TypeScript read model into the sibling basekey-frontend checkout.
 
-function requiredString(value, label) {
-  if (typeof value !== 'string' || !value.trim()) {
-    throw new Error(`${label} must be a non-empty string.`);
+Options:
+  --frontend-root <path>  Target basekey-frontend checkout.
+                          Defaults to ../basekey-frontend or BASEKEY_FRONTEND_ROOT.
+  --check                 Fail if generated source/frontend artifacts are stale.
+  --skip-generate         Use existing extractor artifacts instead of regenerating.
+  --only source|frontend  Write or check only this repository's map, or only the frontend read model.
+  -h, --help              Show this help.
+`);
+    return;
   }
-  return value.trim();
-}
 
-function requiredStringArray(value, label) {
-  if (!Array.isArray(value) || value.length === 0) {
-    throw new Error(`${label} must be a non-empty string array.`);
+  const frontendRoot = path.resolve(options.frontendRoot ?? process.env.BASEKEY_FRONTEND_ROOT ?? DEFAULT_FRONTEND_ROOT);
+  const frontendTargetPath = path.join(frontendRoot, FRONTEND_TARGET_RELATIVE_PATH);
+  // --only source writes this repository's map; --only frontend (a consumer's tree-landing row) writes only the
+  // frontend read model, from the committed pilot artifacts.
+  const writesSource = options.only !== 'frontend';
+  const writesFrontend = options.only !== 'source';
+  if (writesFrontend) await assertFrontendRoot(frontendRoot);
+  if (writesSource && (options.check || options.skipGenerate)) runExtractor('check');
+  else if (writesSource) { runExtractor('generate'); runExtractor('check'); }
+
+  const providerMap = await buildProviderMap();
+  const providerMapJson = `${JSON.stringify(sortObjectKeys(providerMap), null, 2)}\n`;
+  const frontendModule = renderFrontendModule(providerMap);
+
+  if (options.check) {
+    if (writesSource) await assertCurrent(PROVIDER_MAP_OUTPUT_PATH, providerMapJson);
+    if (writesFrontend) await assertCurrent(frontendTargetPath, frontendModule);
+    console.log(`Generated Nango provider map is current for ${providerMap.provider_config_count} Activepieces pieces.`);
+    return;
   }
-  return value.map((item) => requiredString(item, label));
-}
 
-function stableJson(value) {
-  return `${JSON.stringify(sortObjectKeys(value), null, 2)}\n`;
-}
-
-function sortObjectKeys(value) {
-  if (Array.isArray(value)) {
-    return value.map((entry) => sortObjectKeys(entry));
+  if (writesSource) {
+    await fs.mkdir(path.dirname(PROVIDER_MAP_OUTPUT_PATH), { recursive: true });
+    await fs.writeFile(PROVIDER_MAP_OUTPUT_PATH, providerMapJson);
   }
-  if (!value || typeof value !== 'object') {
-    return value;
+  if (writesFrontend) {
+    await fs.rm(path.dirname(frontendTargetPath), { recursive: true, force: true });
+    await fs.mkdir(path.dirname(frontendTargetPath), { recursive: true });
+    await fs.writeFile(frontendTargetPath, frontendModule);
   }
-  return Object.fromEntries(
-    Object.entries(value)
-      .sort(([left], [right]) => left.localeCompare(right))
-      .map(([key, entry]) => [key, sortObjectKeys(entry)]),
-  );
-}
 
-function toRepoPath(filePath) {
-  return path.relative(REPO_ROOT, filePath).split(path.sep).join('/');
+  console.log(JSON.stringify({
+    status: 'synced',
+    source_artifact_path: toRepoPath(PROVIDER_MAP_OUTPUT_PATH),
+    frontend_root: frontendRoot,
+    frontend_target_path: path.relative(frontendRoot, frontendTargetPath).split(path.sep).join('/'),
+    provider_config_count: providerMap.provider_config_count,
+  }, null, 2));
 }
 
 // Node runs a symlinked script under its real path (a consumer's tree landing reaches this repo through a symlink).
