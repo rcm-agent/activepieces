@@ -45,11 +45,10 @@ function syncPieces({ runnerRoot = defaultRunnerRoot, repositoryRoot = resolve(r
     const entryLines = [];
     for (const spec of specs) {
       const resolved = resolveInstalledPiece({ runnerRoot, require, spec });
-      for (const action of resolved.actions) {
-        const authField = spec.authType ? `, authType: ${jsSingle(spec.authType)}` : '';
-        entryLines.push(`  { piece: ${jsSingle(spec.piece)}, action: ${jsSingle(action)}, exportName: ${jsSingle(resolved.exportName)}, forkDirectory: ${jsSingle(spec.slug)}${authField} },`);
-        actionCount += 1;
-      }
+      const authField = spec.authType ? `, authType: ${jsSingle(spec.authType)}` : '';
+      const actionsList = resolved.actions.map(jsSingle).join(', ');
+      entryLines.push(`  { slug: ${jsSingle(spec.slug)}, exportName: ${jsSingle(resolved.exportName)}${authField}, actions: [${actionsList}] },`);
+      actionCount += resolved.actions.length;
     }
     updates.push({
       path: join(runnerRoot, 'catalog.mjs'),
